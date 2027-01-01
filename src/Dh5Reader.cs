@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.Numerics;
 using VoK.Sdk;
 using VoK.Sdk.Ddo;
@@ -40,7 +40,7 @@ internal sealed class Dh5Reader : IDisposable {
     long socialAreaEpoch=-1;
     World? lastScan;
     string fullScanKey="";DateTime fullScanAt=DateTime.MinValue;Pin? fullEntrance; EntranceCandidate[] fullAreaPortals=[];
-    uint lastPortalProbeId; DateTime lastPortalProbeAt=DateTime.MinValue;
+    ulong lastPortalProbeId; DateTime lastPortalProbeAt=DateTime.MinValue;
     long lastScanEpoch=-1;
     uint lastScanImage;
     int partyMode;
@@ -511,7 +511,7 @@ internal sealed class Dh5Reader : IDisposable {
                 if(npc==null&&npcs.Count==0)npc=Engine.BestEntrance(cachedNpcs);
                 if(entrance==null&&doors.Count==0)entrance=Engine.BestEntrance(cachedDoors);
                 connections.AddRange(cachedAreas);
-                cacheStatus+=$" · {cached.Points.Length} usable local records";
+                cacheStatus+=$" Â· {cached.Points.Length} usable local records";
             }
             // Published static markers are usable beyond the client object-streaming radius.
             // They remain estimates and never overwrite a verified saved position.
@@ -679,3 +679,4 @@ internal sealed class Dh5Reader : IDisposable {
     void Publish(Snapshot value,long e){if(!disposed&&e==Volatile.Read(ref epoch))Volatile.Write(ref snapshot,value);}
     public void Dispose(){disposed=true;stop.Cancel();if(Volatile.Read(ref checkpoint) is {} entry)Persist(entry,true);Volatile.Write(ref snapshot,Snapshot.Empty("Disposed"));}
 }
+
