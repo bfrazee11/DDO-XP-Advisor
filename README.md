@@ -101,14 +101,3 @@ QuestFreeToPlay.tsv: 129 quest-level confirmations, from the DDO Wiki free-quest
 - Optional read-only locally cached Mapster area JSON adapter. Uses the sibling Mapster plugin's collector/areas cache and LocalAppData paths; fallback %LocalAppData%\DDO XP Advisor\MapsterCache\areas. No Mapster software, private APIs, map artwork, or runtime network access. If there is no verified position or usable estimate, the overlay explains why; no guessed route. Use Correct entrance position here and Confirm entrance position for future visits.
 - Resizable Advisor, mini and navigation windows; independent giver, entrance and area arrow colors; size, opacity, font scaling, heading/mirror calibration.
 
-## Build, community signing and install
-
-Requirements: Windows x64, .NET 10 SDK, the matching user-provided VoK.Sdk.dll (SDK file version 5.4.1.0), valid existing community entitlement, author signing key files, OpenSSL and Windows SDK SignTool.
-
-The process-only policy change is temporary for the current PowerShell session. The script checks the existing entitlement, public key fingerprint, SDK hash, runs model tests, builds the DLL and performs compiled assembly security checks before signing. If all succeed, use DH5's official Install from zip workflow on `dist\DDO-XP-Advisor-v0.1.16-community.zip`. Do not install this developer source ZIP. Preserve existing local profiles by keeping their directory.
-
-Plugin name: DDO XP Advisor. Plugin ID: 168f35dd-3984-4548-bdaf-88c0041dff84. The original entitlement and signature are included unchanged; no private signing key, password, certificate PFX or external plugin assets are included. The SDK is the supplied build reference only; it is not redistributed in the signed install ZIP. DH5 verifies the official authorization itself. For an unsigned build only, use .\build.ps1. Do not bypass a failed test, SDK mismatch or security check.
-
-Profiles and destinations: %LocalAppData%\DDO XP Advisor. Existing settings/run records, custom XP and remembered coordinates can be read; obsolete ownership and prerequisite override fields in old JSON are ignored. Back up the directory before manual edits. The plugin is read-only toward the game and does not upload quest history.
-
-Validation: the bundled SDK identifier/data/source audit passed; see STATIC-AUDIT.txt. A .NET 10 compiler and DH5 client were not available in this workspace, so C# compilation, model tests, signing and live game tests must run on the user's Windows PC. See TEST-PLAN.md.
