@@ -1,10 +1,10 @@
 # DDO XP Advisor 0.1.16 – Dungeon Helper 5
 
 <!-- xp-advisor-release-docs -->
-**[Download signed plugin](https://github.com/bfrazee11/DDO-XP-Advisor/releases/latest)** | [Release notes](RELEASE-NOTES.md) | [Release history](release-notes/) | [Publishing guide](README-PUBLISHING.md)
+**[Download signed plugin](https://github.com/bfrazee11/DDO-XP-Advisor/releases/latest)** | [Release notes](RELEASE-NOTES.md) | [Release history](release-notes/)
 
 
-**Developer source update.** Build and sign this ZIP on your Windows PC before installing it. This version keeps the same plugin ID and storage paths, so it is an update to the existing XP Advisor, not a second plugin.
+Download the signed community ZIP from the latest release and install it through Dungeon Helper 5.
 
 ## 0.1.16 – Expanded quest-giver and destination references
 
@@ -64,7 +64,7 @@
 
 - Arrow bearings interpolate per rendered frame on the shortest angular arc, including the 180-degree boundary. Target changes, missing headings, arrival and long frame gaps immediately reset smoothing. While guiding, SDK heading polls wait 80 ms rather than 200 ms; normal map/object scan caching remains in place. This smooths discrete reported headings but cannot recover measurements the SDK does not expose. Settings: Smooth arrow rotation (default on), Arrow smoothing (default 120 ms, 25–300 ms).
 - A physical teleport destination match now outranks a nearby display marker. Close to a known estimated entrance, a bounded full-entity lookup attempts to refine its coordinates. Unverified local marker positions are labeled as estimates rather than automatically saved as verified. If an arrow still points slightly left, positive Close entrance trim rotates only the quest-entrance arrow right, fading out between 10 and 25 world units (default 0; no assumed universal bias). At the actual doorway, use Correct entrance position here to save a manually confirmed point on that map; this takes priority over live object origins. No 3D navigation.
-- Native DH5 update source for the proposed public GitHub repository bfrazee11/DDO-XP-Advisor. Existing standalone signing remains usable; the optional Publish-Release.ps1 signs and publishes versioned releases and a detached update-feed signature from the author PC. Export-PublicSource.ps1 copies only reviewed public-source files; SDK and entitlement stay out of Git. See RELEASE-PIPELINE.md for one-time setup and release commands. The repo has not been created or published as part of this delivery; first manual install is needed for older copies to learn the update feed. MIT license applies to project-authored code; see THIRD-PARTY-NOTICE.txt.
+- Supports native Dungeon Helper 5 updates from signed GitHub releases.
 
 ## 0.1.9 completion filter fix
 
