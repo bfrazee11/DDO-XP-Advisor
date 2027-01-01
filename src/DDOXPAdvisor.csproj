@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
+  <PropertyGroup><EnableSourceLink>false</EnableSourceLink><EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <TargetFramework>net10.0</TargetFramework>
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>DDO.XPAdvisor</AssemblyName>
     <RootNamespace>DDO.XPAdvisor</RootNamespace>
-    <Version>0.1.18</Version>
+    <Version>0.2.0</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
@@ -28,4 +28,4 @@
   <Target Name="CheckSdk" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(Dh5SdkDir)/VoK.Sdk.dll')" Text="Set Dh5SdkDir to the folder containing VoK.Sdk.dll." />
   </Target>
-</Project>
+<ItemGroup><EmbeddedResource Include="QuestFavor.tsv" LogicalName="QuestFavor.tsv"/><EmbeddedResource Include="PatronMilestones.tsv" LogicalName="PatronMilestones.tsv"/><EmbeddedResource Include="WildernessSlayerMilestones.tsv" LogicalName="WildernessSlayerMilestones.tsv"/><EmbeddedResource Include="WildernessNavigation.tsv" LogicalName="WildernessNavigation.tsv"/><EmbeddedResource Include="WildernessDoors.tsv" LogicalName="WildernessDoors.tsv"/></ItemGroup></Project>

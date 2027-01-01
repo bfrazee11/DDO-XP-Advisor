@@ -13,7 +13,7 @@ internal static class NexusCatalog {
         using var reader=new StreamReader(stream);
         return reader.ReadToEnd().Split('\n',StringSplitOptions.RemoveEmptyEntries).Skip(1)
             .Select(x=>x.TrimEnd('\r').Split('\t')).Where(x=>x.Length==7&&int.TryParse(x[1],out _))
-            .Select(x=>new NexusQuest(x[0],int.Parse(x[1],System.Globalization.CultureInfo.InvariantCulture),x[2],x[3].Split('\u00B7',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries),x[4],x[5],x[6])).ToArray();
+            .Select(x=>new NexusQuest(x[0],int.Parse(x[1],System.Globalization.CultureInfo.InvariantCulture),x[2],x[3].Split('·',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries),x[4],x[5],x[6])).ToArray();
     }
     public static int Count=>Rows.Length;
     public static NexusQuest? Find(string name,int level){
@@ -23,7 +23,7 @@ internal static class NexusCatalog {
     public static string Summary(Quest q){
         var n=Find(q.Name,q.Key.Level);if(n==null)return "DDO Nexus: no quest-level reference; using the live journal.";
         bool npc=Engine.SameText(q.Npc,n.Npc),door=Engine.EntranceLabel(q.Entrance,n.Destination);
-        return $"DDO Nexus: giver {(n.Npc.Length>0?n.Npc:"unknown")} Â· entrance {(n.Destination.Length>0?n.Destination:"unknown")}"+(npc&&door?" (journal match)":" (journal labels may differ)");
+        return $"DDO Nexus: giver {(n.Npc.Length>0?n.Npc:"unknown")} · entrance {(n.Destination.Length>0?n.Destination:"unknown")}"+(npc&&door?" (journal match)":" (journal labels may differ)");
     }
     // The exact quest-level exterior is independent of the journal's dungeon label.
     // Do not discard a verified Harbor entrance just because the journal says Grove.
@@ -32,7 +32,7 @@ internal static class NexusCatalog {
         var known=EntranceCatalog.Find(q.Name,PreferJournal(n?.Destination??"",q.Entrance));
         if(n!=null&&!string.IsNullOrWhiteSpace(n.Exterior)){
             if(known!=null&&Engine.SameArea(known.Area,n.Exterior))
-                return known with{Door=(string.IsNullOrWhiteSpace(known.Door)||Engine.EntranceLabel(known.Door,n.Destination))?n.Destination:known.Door};
+                return known with{Door=string.IsNullOrWhiteSpace(n.Destination)?known.Door:n.Destination};
             return new(q.Name,n.Exterior,n.Destination,n.Source);
         }
         if(known!=null)return known;
@@ -43,4 +43,3 @@ internal static class NexusCatalog {
     }
     public static string EntranceArea(Quest q)=>ResolveEntrance(q)?.Area??"";
 }
-

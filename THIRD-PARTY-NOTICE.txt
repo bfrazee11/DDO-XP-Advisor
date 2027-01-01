@@ -21,3 +21,5 @@ saga Given by and Found in tables; source URLs are included.
 StaticMaps.txt and tools/MapEntranceUpdates.tsv include factual public map IDs,
 area IDs, normalized entrance marker positions and individual DDO Nexus source
 URLs. No map artwork, HTML, or Mapster cache records are redistributed.
+
+QuestFavor.tsv, PatronMilestones.tsv, WildernessNavigation.tsv and WildernessDoors.tsv contain factual reference labels, reward values and approximate marker locations. Sources are DDO Nexus and user-supplied community map references (credited where available). No original map image files are included. Marker positions are estimates, not validated walkable routes.

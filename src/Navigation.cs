@@ -4,7 +4,21 @@ namespace DDO.XPAdvisor;
 internal sealed class Navigation {
     public Quest? Target {get;private set;}
     public string AreaTarget {get;private set;}="";
-    bool seekNpc=true,seekEntrance;
+    bool seekNpc=true,seekEntrance,turnIn;
+    public WildernessPoint? WildernessTarget {get;private set;}
+    public bool TurnIn=>turnIn;
+    public MapPosition? CustomPoint {get;private set;}
+    uint customArea;
+    string customName="";
+    public void StartWaypoint(string area,string name,uint areaDid,MapPosition point){StartArea(area);CustomPoint=point;customArea=areaDid;customName=name;}
+    Pin? CustomPin(World w){
+        if(CustomPoint is not {Valid:true} p||w.MapPoint is not {Valid:true} here||p.Image!=here.Image||customArea!=w.Area||Math.Abs(p.Scale-here.Scale)>here.Scale*.02f)return null;
+        var point=w.Player+new System.Numerics.Vector3((p.X-here.X)/here.Scale,(here.Y-p.Y)/here.Scale,0);
+        return new(w.Area,w.Region,w.Instance,point,customName,DestinationKind.Entrance,"Manually saved map estimate");
+    }
+    public void Recalculate()=>ClearRoute();
+    public void StartWilderness(WildernessPoint p){StartArea(p.BaseArea);WildernessTarget=p;}
+    public void StartTurnIn(Quest q,Options options){Start(q,options);turnIn=true;seekNpc=true;seekEntrance=false;}
     string entranceArea="",catalogDoor="";
     TravelLink[] savedTravel=[];
     readonly List<string> routeHistory=[];
@@ -21,12 +35,12 @@ internal sealed class Navigation {
     string[] Avoid=>routeHistory.Count>1?routeHistory.Take(routeHistory.Count-1).ToArray():[];
 
     public bool Active=>Target!=null||AreaTarget.Length>0;
-    public void Start(Quest q,Options options){ClearRoute();Target=q;AreaTarget="";entranceArea=catalogDoor="";Refresh(q,options);}
+    public void Start(Quest q,Options options){ClearRoute();turnIn=false;WildernessTarget=null;CustomPoint=null;Target=q;AreaTarget="";entranceArea=catalogDoor="";Refresh(q,options);}
     // Refresh from the current journal, not the copy captured when the recommendation was selected.
     public void Refresh(Quest q,Options options){
         if(Target?.Key!=q.Key)return;
         if(Engine.IsAccepted(Target!)!=Engine.IsAccepted(q)||seekNpc!=Engine.SeekNpc(q,options))ClearRoute();
-        Target=q;seekNpc=Engine.SeekNpc(q,options);seekEntrance=Engine.SeekEntrance(q,options);
+        Target=q;seekNpc=turnIn||Engine.SeekNpc(q,options);seekEntrance=!turnIn&&Engine.SeekEntrance(q,options);
         var known=NexusCatalog.ResolveEntrance(q);catalogDoor=NexusCatalog.PreferJournal(known?.Door??"",NexusCatalog.Find(q.Name,q.Key.Level)?.Destination);
         entranceArea=known?.Area??"";
     }
@@ -41,10 +55,10 @@ internal sealed class Navigation {
             .Select(d=>d.AreaName).GroupBy(Engine.AreaRouteKey).Select(g=>g.First()).Take(2).ToArray();
         entranceArea=areas.Length==1?areas[0]:"";
     }
-    public void StartArea(string area){ClearRoute();Target=null;AreaTarget=area.Trim();entranceArea=catalogDoor="";seekNpc=false;seekEntrance=false;}
-    public void Stop(){ClearRoute();Target=null;AreaTarget="";}
+    public void StartArea(string area){ClearRoute();turnIn=false;WildernessTarget=null;CustomPoint=null;Target=null;AreaTarget=area.Trim();entranceArea=catalogDoor="";seekNpc=false;seekEntrance=false;}
+    public void Stop(){ClearRoute();turnIn=false;WildernessTarget=null;CustomPoint=null;Target=null;AreaTarget="";}
     public bool WantsNpc=>Target!=null&&seekNpc;
-    public bool WantsEntrance=>Target!=null&&seekEntrance;
+    public bool WantsEntrance=>CustomPoint!=null||WildernessTarget!=null||Target!=null&&seekEntrance;
     static string[]? GiverAreas(Quest q){
         var n=NexusCatalog.Find(q.Name,q.Key.Level);
         // Keep each listed candidate when the journal and reference agree on the giver.
@@ -52,11 +66,13 @@ internal sealed class Navigation {
         return n!=null&&Engine.SameText(q.Npc,n.Npc)?n.GiverAreas:null;
     }
     public NavigationTarget? Request=>Target is {} q?new(q.Key.ToString(),q.Name,q.Npc,q.Location,catalogDoor.Length>0?catalogDoor:q.Entrance,
-        q.AliasDids.Append(q.Key.Did).Distinct().Where(id=>id!=0).ToArray(),false,Engine.IsAccepted(q),seekNpc,entranceArea,catalogDoor,q.DestinationDids?.ToArray(),GiverAreas(q),savedTravel,Avoid):
-        AreaTarget.Length>0?new(Engine.AreaRouteKey(AreaTarget),AreaTarget,"",AreaTarget,"",[],true,false,false,TravelLinks:savedTravel,AvoidAreas:Avoid):null;
+        q.AliasDids.Append(q.Key.Did).Distinct().Where(id=>id!=0).ToArray(),false,!turnIn&&Engine.IsAccepted(q),seekNpc,turnIn?"":entranceArea,catalogDoor,q.DestinationDids?.ToArray(),GiverAreas(q),savedTravel,Avoid):
+        AreaTarget.Length>0?new(WildernessTarget?.Key??(CustomPoint!=null?"WAYPOINT:"+customArea+":"+CustomPoint.Image+":"+CustomPoint.X+":"+CustomPoint.Y:Engine.AreaRouteKey(AreaTarget)),WildernessTarget?.Name??(CustomPoint!=null?customName:AreaTarget),"",AreaTarget,"",[],true,false,false,TravelLinks:savedTravel,AvoidAreas:Avoid):null;
     public bool MatchesWorld(World w)=>Request is {} r&&w.QuestKey==r.QuestKey&&w.Accepted==r.Accepted&&w.SeekNpc==r.SeekNpc&&Engine.SameTextOrEmpty(w.TargetEntranceArea,r.EntranceArea);
     public Pin? PinFor(World w,DestinationKind kind,IEnumerable<SavedDestination> saved){
         if(!MatchesWorld(w)||Request is not {} r)return null;
+        if(kind==DestinationKind.Entrance&&CustomPoint!=null)return CustomPin(w);
+        if(kind==DestinationKind.Entrance&&WildernessTarget is {} point)return WildernessNavigation.Pin(w,point);
         // Never allow cached/remembered NPC pins to reappear after acceptance.
         if(kind==DestinationKind.QuestGiver&&!WantsNpc||kind==DestinationKind.Entrance&&!WantsEntrance)return null;
         if(kind==DestinationKind.Entrance&&r.EntranceArea.Length>0&&!Engine.SameArea(w.AreaName,r.EntranceArea))return null;
@@ -74,12 +90,19 @@ internal sealed class Navigation {
     }
     public ArrowBearing? BearingFor(World w,DestinationKind kind,IEnumerable<SavedDestination> saved,Options options){
         var bearing=Engine.GuidanceBearing(w,PinFor(w,kind,saved),options);
+        if(bearing is {} measured)bearing=measured with{Arrived=measured.Distance<=Math.Clamp(options.ArrivalDistance,1,30)&&(measured.Estimated||Math.Abs(measured.HeightDifference)<=Math.Clamp(options.ArrivalDistance,1,30))};
         return kind==DestinationKind.Entrance&&bearing is {Arrived:false} b?
             b with{Direction=Engine.TrimEntranceDirection(b.Direction,b.Distance,options.NearEntranceTrimDegrees)}:bearing;
     }
     public string Status(World w,IEnumerable<SavedDestination> saved,Options? options=null){
         if(Request is not {} r)return "Select a quest or enter an area name.";
         if(!Engine.Fresh(w,DateTime.UtcNow)||!MatchesWorld(w))return w.Diagnostic.Length>0?w.Diagnostic:"Waiting for current map and destination data.";
+        if(CustomPoint!=null&&CustomPin(w)==null&&Engine.SameArea(w.AreaName,AreaTarget))return "Custom waypoint is on a different map sheet.";
+        if(WildernessTarget is {} point){
+            if(WildernessNavigation.SmallRoomMap(w,point))return "Inside the destination room. Advance manually when ready.";
+            if(WildernessNavigation.Pin(w,point) is {} pin)return "Estimated map waypoint: "+pin.Name+". Not a verified walkable route.";
+            if(Engine.SameArea(w.AreaName,point.BaseArea))return "No confirmed route on this map sheet. Check the doorway/map; advance manually if desired.";
+        }
         if(r.AreaOnly&&string.IsNullOrWhiteSpace(w.AreaDestination))return "You are in the requested area.";
         if(w.Forward==null&&!Engine.UsesCamera(w,options??new Options()))return "Camera and character heading unavailable; arrows paused.";
         var n=PinFor(w,DestinationKind.QuestGiver,saved);var e=PinFor(w,DestinationKind.Entrance,saved);var a=PinFor(w,DestinationKind.AreaEntrance,saved);

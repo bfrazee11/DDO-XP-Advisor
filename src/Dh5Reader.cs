@@ -89,7 +89,14 @@ internal sealed class Dh5Reader : IDisposable {
         _=Task.Run(Loop);
     }
     Task Reset(string status){Interlocked.Increment(ref epoch);Volatile.Write(ref snapshot,Snapshot.Empty(status));return Task.CompletedTask;}
-    public void SetWorldTarget(NavigationTarget? value)=>Volatile.Write(ref target,value);
+    public void RequestRouteRecheck(){Interlocked.Increment(ref areaEpoch);Volatile.Write(ref snapshot,Current with{World=World.Empty});}
+    int refreshMs=80;
+    public void SetRefresh(int ms)=>Volatile.Write(ref refreshMs,Math.Clamp(ms,80,1000));
+    public void SetWorldTarget(NavigationTarget? value){
+        var prior=Volatile.Read(ref target);
+        Volatile.Write(ref target,value);
+        if(prior?.QuestKey!=value?.QuestKey||prior?.Accepted!=value?.Accepted||prior?.SeekNpc!=value?.SeekNpc||prior?.EntranceArea!=value?.EntranceArea)RequestRouteRecheck();
+    }
     static bool Equal(string? a,string? b)=>string.Equals(a?.Trim(),b?.Trim(),StringComparison.OrdinalIgnoreCase);
     static string StatusCode(RawQuest r)=>r.StatusCode.HasValue?((QuestStatus)unchecked((uint)r.StatusCode.Value)).ToString():"";
     static string HighestDifficulty(RawQuest r)=>r.Highest.HasValue?((DifficultyType)r.Highest.Value).ToString():"";
@@ -198,7 +205,7 @@ internal sealed class Dh5Reader : IDisposable {
         return new(new(r.Did,r.Level),r.Name,r.Arc,giver,giverArea,door,Status(r),r.Status,m.Read,
             r.Level<20?m.Base:m.EpicBase,m.Minutes,m.NonDungeon,
             m.Aliases.Concat(r.JournalDid is uint j&&j!=0?new[]{j}:Array.Empty<uint>()).Distinct().ToArray(),
-            raid,slayer,active,m.Wilderness,r.Progress,r.Goal,m.DestinationDids,CompletionEvidence(r),r.Npc,r.Location,r.Entrance,m.Bestower);
+            raid,slayer,active,m.Wilderness,r.Progress,r.Goal,m.DestinationDids,CompletionEvidence(r),r.Npc,r.Location,r.Entrance,m.Bestower,r.Favor,journalCode);
     }
     static readonly DdoProperty[] PortalQuestFields=[DdoProperty.Teleport_Quest,DdoProperty.Teleport_DungeonQuest,DdoProperty.Teleport_DefaultQuest,DdoProperty.Teleport_QuestList,DdoProperty.Dungeon_PortalQuestList,DdoProperty.Teleport_DungeonQuestInfo];
     static readonly DdoProperty[] PortalFields=[DdoProperty.PortalDestination,DdoProperty.PortalPlaceName,DdoProperty.Teleport_Destination,DdoProperty.DoorPortal_Destination,DdoProperty.Teleport_Destination_1,DdoProperty.Teleport_Destination_2,DdoProperty.Teleport_Destination_3,DdoProperty.Teleport_Destination_4,DdoProperty.Teleport_Destination_5,DdoProperty.Teleport_Destination_6,DdoProperty.Teleport_Destination_Epic,DdoProperty.Teleport_DestinationOverride];
@@ -435,7 +442,7 @@ internal sealed class Dh5Reader : IDisposable {
             // The simple entity list contains weenie metadata, but some map-note/portal fields
             // exist only on the instance. Query the public full-entity snapshot less often, only
             // for an unresolved entrance in the appropriate area. Never send a game action.
-            string scanKey=$"{req.QuestKey}|{map.AreaDid}|{region}|{instance}|{req.Accepted}|{req.SeekNpc}|{req.EntranceArea}|{string.Join(",",areaCandidates)}|{outdoor}|{(outdoor?0u:playerBlock.GetValueOrDefault())}|{(outdoor?(ushort)0:playerCell.GetValueOrDefault())}";
+            string scanKey=$"{scanEpoch}|{req.QuestKey}|{map.AreaDid}|{region}|{instance}|{req.Accepted}|{req.SeekNpc}|{req.EntranceArea}|{string.Join(",",areaCandidates)}|{outdoor}|{(outdoor?0u:playerBlock.GetValueOrDefault())}|{(outdoor?(ushort)0:playerCell.GetValueOrDefault())}";
             if(fullScanKey!=scanKey){fullScanKey=scanKey;fullScanAt=DateTime.MinValue;fullEntrance=null;fullAreaPortals=[];}
             Vector3? staticPoint=null;
             if(sheet!=null&&located&&loc!=null&&staticDoor!=null){
@@ -644,7 +651,7 @@ internal sealed class Dh5Reader : IDisposable {
                     if(journal.Key!=key||journal.Epoch!=e)continue;
                     rawRows=journal.Rows;cache.Clear();lastMetadataRetry=DateTime.UtcNow;
                     rows=rawRows.Select(ToQuest).GroupBy(q=>q.Key).Where(g=>g.Count()==1).Select(g=>g.First()).ToArray();
-                    fresh=rows.Length>0;state=fresh?$"Journal loaded: {rows.Length} quests":"No usable quest records; reopen journal";
+                    session.ObserveJournal(rows);fresh=rows.Length>0;state=fresh?$"Journal loaded: {rows.Length} quests":"No usable quest records; reopen journal";
                 }
                 if(fresh&&rawRows.Length>0&&(DateTime.UtcNow-lastMetadataRetry).TotalSeconds>30&&rows.Any(q=>!q.MetadataRead)){
                     // A weenie may not have been cached in the client at the first compendium event.
@@ -685,7 +692,7 @@ internal sealed class Dh5Reader : IDisposable {
                 if(area!=Volatile.Read(ref areaEpoch))world=World.Empty;
                 if(e==Volatile.Read(ref epoch)&&key==IdentityNow())Publish(new(world.Valid&&!string.IsNullOrWhiteSpace(world.AreaName)?character with{Area=world.AreaName}:character,rows,fresh,state,world,DateTime.UtcNow,session.Summary),e);
             }catch(Exception ex){Publish(Snapshot.Empty("Read error: "+ex.GetType().Name),e);}
-            try{await Task.Delay(Volatile.Read(ref target)==null?500:80,stop.Token).ConfigureAwait(false);}catch(OperationCanceledException){break;}
+            try{await Task.Delay(Volatile.Read(ref target)==null?500:Volatile.Read(ref refreshMs),stop.Token).ConfigureAwait(false);}catch(OperationCanceledException){break;}
         }
         SaveSession(true);
     }

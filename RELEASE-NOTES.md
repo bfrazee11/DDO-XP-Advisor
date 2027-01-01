@@ -1,9 +1,16 @@
-# DDO XP Advisor v0.1.18
+# DDO XP Advisor v0.2.0
 
-- Cross-referenced known missing entrances against DDO Nexus public-area and wilderness map markers. Added usable map references for 168 of the 278 previously unresolved quest-level records (487 of the original 597 named records now mapped).
-- Added 26 area/map sheets, 131 yellow entrance marker locations and two documented Saltmarsh interaction points. More complete navigation in Korthos Village, the Harbor, Marketplace, the House enclaves, Barovia, Catacombs, Necropolis, Delera's Graveyard, Morgrave University and other areas.
-- Requires matching map image AND area ID for new sheets, including the Harbor/Inspired Quarter shared map image. Correct Castle Ravenloft quest-specific entrance association.
-- Keeps public-hub quest giver guidance separate from doorway guidance. Accepted quests still guide to entrances; live and verified saved locations take priority.
-- Includes a source-level entrance update audit. Missing or ambiguous locations are not guessed. No 3D pathing or access requirements; no changes to XP and session tracking.
+## Changes
+- Expanded recommendation level range to 40 levels on either side, plus an all-levels toggle.
+- Mode drop-down, separate Settings window, themed main window, compact view, integrated session XP footer.
+- Character-specific guide editor and progress, step conditions, optional wilderness stops, repeat counts, shareable guide JSON, manual navigation, and journal/report-driven quest stages.
+- Route recheck invalidates live and full object-scan caches; entrance stage uses the latest journal acceptance state. Fixed canonical Housekeeping door label mismatch.
+- Favor-prioritized list, patron filter and known milestone totals; favorites, blacklists and difficulty ratings.
+- Approximate wilderness map marker catalog, King's Forest user-map estimates, selected known exterior-to-interior transitions; Barovia explorer destinations excluded.
+- Arrow overlays: adjustment of arrival distance, three styles, optional arrow-only details, refresh frequency, and inactivity hint.
+- Local backup/restore, session analytical summaries, personal best times, observed life duration.
 
-AI-assisted development. Offline structural checks passed; live position estimates and DH5 compilation/signing require local validation.
+## Important limitations
+- DH5 journal update events determine how quickly automatic quest stage transitions and inferred turn-in counts can occur. Reopening the game quest journal may be necessary. No automatic input or in-game bug reporting.
+- Approximate markers are straight-line directional targets, not a verified walking path. Unknown room/door pairings (including several Lamordia and Darklake interiors) remain unverified; named exterior waypoints are listed separately. Composite interiors are not projected across disconnected rooms. Wilderness objective completion is manual.
+- Level XP thresholds are manually configurable because verified automatic thresholds were unavailable. Some analytics and advanced optimization are not yet implemented. No live DH5 playtest was performed.

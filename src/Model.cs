@@ -21,7 +21,7 @@ public sealed record Quest(
     QuestKey Key, string Name, string Adventure, string Npc, string Location, string Entrance,
     Completion Status, string JournalStatus, bool MetadataRead, int? BaseXp, double? Minutes, bool NonDungeon,
     IReadOnlyList<uint> AliasDids, bool IsRaid=false, bool IsSlayer=false, bool? JournalAccepted=null,
-    WildernessKind Wilderness=WildernessKind.None, uint? ObjectiveProgress=null, uint? ObjectiveGoal=null, IReadOnlyList<uint>? DestinationDids=null, string CompletionEvidence="", string? RawNpc=null, string? RawGiverArea=null, string? RawEntrance=null, string MetadataNpc="") {
+    WildernessKind Wilderness=WildernessKind.None, uint? ObjectiveProgress=null, uint? ObjectiveGoal=null, IReadOnlyList<uint>? DestinationDids=null, string CompletionEvidence="", string? RawNpc=null, string? RawGiverArea=null, string? RawEntrance=null, string MetadataNpc="", int? CurrentFavor=null,string JournalCode="") {
     public Tier Tier => Key.Level < 20 ? DDO.XPAdvisor.Tier.Heroic : Key.Level < 30 ? DDO.XPAdvisor.Tier.Epic : DDO.XPAdvisor.Tier.Legendary;
 }
 public sealed record ExperienceTotals(long? Heroic,long? Epic,long? Legendary) {
@@ -31,7 +31,7 @@ public sealed record Character(string Server, ulong Id, string Name, int Level, 
 public sealed record SessionQuest(DateTime At,string Name,int? Level,string Difficulty,int? TotalXp,int? ReaperXp,double? Minutes) {
     public double? XpPerMinute=>TotalXp is >=0&&Minutes is double m&&double.IsFinite(m)&&m>0?TotalXp.Value/m:null;
 }
-public sealed record SessionSummary(Guid Id,DateTime Started,DateTime UpdatedAt,DateTime? EndedAt,long CharacterXp,bool HasCounter,bool CounterAvailable,long QuestXp,long ReaperXp,int Reports,SessionQuest[] Quests) {
+public sealed record SessionSummary(Guid Id,DateTime Started,DateTime UpdatedAt,DateTime? EndedAt,long CharacterXp,bool HasCounter,bool CounterAvailable,long QuestXp,long ReaperXp,int Reports,SessionQuest[] Quests,int TurnedIn=0) {
     public double ElapsedMinutes(DateTime now)=>Math.Max(0,((EndedAt??now)-Started).TotalMinutes);
     public double? XpPerMinute(DateTime now)=>HasCounter&&ElapsedMinutes(now)>0?CharacterXp/ElapsedMinutes(now):null;
 }
@@ -48,13 +48,21 @@ public sealed class SessionTracker {
     Guid sessionId;
     bool hasCounter,available;
     long characterXp,questXp,reaperXp;
-    int reports;
+    int reports,turnedIn;
+    readonly Dictionary<QuestKey,bool> accepted=[];
+    public void ObserveJournal(IEnumerable<Quest> rows){
+        foreach(var q in rows.Where(q=>!Engine.ExcludedType(q))){
+            if(q.JournalAccepted is not bool active)continue;
+            if(accepted.TryGetValue(q.Key,out bool prior)&&prior&&!active&&(Engine.SameText(q.JournalCode,"Completed")||Engine.SameText(q.JournalStatus,"Turned In")))turnedIn++;
+            accepted[q.Key]=active;
+        }
+    }
     readonly List<SessionQuest> quests=[];
     readonly HashSet<SessionQuest> seen=[];
     SessionQuest[]? cached;
     public void Reset(){
         server=null;id=0;life=null;lastLevel=0;counter=null;started=updated=default;sessionId=Guid.Empty;
-        hasCounter=available=false;characterXp=questXp=reaperXp=0;reports=0;
+        hasCounter=available=false;characterXp=questXp=reaperXp=0;reports=turnedIn=0;accepted.Clear();
         quests.Clear();seen.Clear();cached=null;
     }
     public bool NeedsNewSession(Character c)=>server!=c.Server||id!=c.Id||c.Level<lastLevel||(life.HasValue&&c.Life.HasValue&&life!=c.Life);
@@ -89,7 +97,7 @@ public sealed class SessionTracker {
         if(quests.Count>1000)quests.RemoveAt(0);
         cached=null;return true;
     }
-    public SessionSummary? Summary=>server==null?null:new(sessionId,started,updated,null,characterXp,hasCounter,available,questXp,reaperXp,reports,cached??=quests.ToArray());
+    public SessionSummary? Summary=>server==null?null:new(sessionId,started,updated,null,characterXp,hasCounter,available,questXp,reaperXp,reports,cached??=quests.ToArray(),turnedIn);
 }
 public sealed record SessionArchiveResult(SessionSummary[] Sessions,int Unreadable);
 public sealed class SessionArchiveStore(string root) {
@@ -147,6 +155,15 @@ public sealed record Snapshot(Character? Character, Quest[] Quests, bool Journal
     public static Snapshot Empty(string status="Waiting for character") => new(null,[],false,status,World.Empty,DateTime.MinValue);
 }
 public sealed class Options {
+    public AdvisorView View=AdvisorView.Recommended;
+    public UiTheme Theme=UiTheme.Ocean;
+    public ArrowStyle ArrowStyle=ArrowStyle.Triangle;
+    public bool Compact,ArrowOnly,GroupByArea,AutoGuide=true,HideArrowInQuest=true;
+    public float ArrivalDistance=2.5f;
+    public int RefreshMs=80;
+    public long NextLevelXpTarget,LevelCapXpTarget;
+    public string FavorPatron="All";
+    public bool FavorOnlyGain=true;
     public Difficulty Difficulty = Difficulty.Reaper;
     public int Skull = 1;
     public Goal Goal = Goal.LevelXP;
@@ -155,6 +172,7 @@ public sealed class Options {
     public Tier Tier = Tier.Heroic;
     public int LevelOverride = 0, Below = 2, Above = 6, XpGoal = 0;
     // New range controls default to all allowed levels even with an older saved profile.
+    public bool AllQuestLevels=false;
     public int LevelBelow=2, LevelAbove=6, ExactQuestLevel=0, MinimumXpPerMinute=0, MaximumTripMinutes=0;
     public bool OnlyCurrentArea=false, OnlyAccepted=false, ShowWildernessTab=true;
     public bool BestReaperAtLevel=false, ReaperAdjustedLevel=false, SagaOnly=false, FreeToPlayOnly=false;
@@ -179,12 +197,19 @@ public sealed class QuestOverride {
     public uint Did;
     public int Level;
     public string Name = "";
-    public bool Favourite;
+    public bool Favourite,Blacklisted;
+    public int Rating;
     public double? Minutes;
     public int? NormalXp, HardXp, EliteXp, ReaperBaseXp;
 }
 public sealed class Profile {
     public Options Settings = new();
+    public List<LevelGuide> Guides=[];
+    public Dictionary<Guid,GuideProgress> GuideProgresses=[];
+    public Guid ActiveGuide;
+    public DateTime LifeStarted;
+    public List<double> PriorLifeMinutes=[];
+    public GuideProgress Progress(LevelGuide g){if(!GuideProgresses.TryGetValue(g.Id,out var progress))GuideProgresses[g.Id]=progress=new();return progress;}
     public List<Run> Runs = [];
     public List<Run> PastRuns = [];
     public List<QuestOverride> Overrides = [];
@@ -201,6 +226,8 @@ public sealed class Profile {
     public void ResetLife() {
         // Retain timing only for previous lives; never use past awards for current-life estimates.
         ConfirmedCompletion.Clear();
+        if(LifeStarted!=default)PriorLifeMinutes.Add(Math.Max(0,(DateTime.UtcNow-LifeStarted).TotalMinutes));
+        LifeStarted=DateTime.UtcNow;
         PastRuns.AddRange(Runs);if(PastRuns.Count>5000)PastRuns.RemoveRange(0,PastRuns.Count-5000);
         Runs.Clear();
     }
@@ -300,7 +327,7 @@ public static class Engine {
     }
     public static string EntranceAreaFor(Quest q)=>NexusCatalog.EntranceArea(q);
 
-    public static (int Min,int Max) LevelRange(Character c,Options s)=>(Math.Max(1,c.Level-Math.Clamp(s.LevelBelow,0,2)),c.Level+Math.Clamp(s.LevelAbove,0,6));
+    public static (int Min,int Max) LevelRange(Character c,Options s)=>s.AllQuestLevels?(1,100):(Math.Max(1,c.Level-Math.Clamp(s.LevelBelow,0,100)),Math.Min(100,c.Level+Math.Clamp(s.LevelAbove,0,100)));
     public static bool LevelMatches(Quest q,Character c,Options s){
         if(s.BestReaperAtLevel)return q.Key.Level==(s.ReaperAdjustedLevel?c.Level-2:c.Level);
         var (min,max)=LevelRange(c,s);
@@ -370,7 +397,7 @@ public static class Engine {
             .Where(q=>MatchesSearch(q,filter)&&MatchesSaga(q,s)&&(!s.FreeToPlayOnly||SeedData.IsFreeToPlay(q.Name,q.Key.Level)))
             .Where(q=>!s.OnlyAccepted||IsAccepted(q))
             .Where(q=>!s.OnlyCurrentArea||SameArea(c.Area,q.Location)||SameArea(c.Area,q.Entrance)||SameArea(c.Area,EntranceAreaFor(q)))
-            .Where(q=>all||!HideAsCompleted(q,p))
+            .Where(q=>all||(!HideAsCompleted(q,p)&&p.Find(q.Key)?.Blacklisted!=true))
             .Select(q=>Score(q,p,c.Level))
             .Where(r=>s.MinimumXpPerMinute<=0||EffectiveRate(r) is double rate&&rate>=s.MinimumXpPerMinute)
             .Where(r=>s.MaximumTripMinutes<=0||r.Minutes is double minutes&&minutes+Math.Clamp(s.TravelMinutes,0,60)<=s.MaximumTripMinutes);
@@ -461,7 +488,7 @@ public static class Engine {
     internal static uint? CatalogDestination(MapMarker? marker,NavigationTarget req,bool knownExterior)=>
         knownExterior&&marker is {Door:true,Did:>0}&&marker.Quests.Any(q=>SameText(q,req.Name))?marker.Did:null;
     public static double HorizontalDistance(Vector3 a,Vector3 b)=>Vector2.Distance(new(a.X,a.Y),new(b.X,b.Y));
-    public static bool IsEstimatedPin(Pin pin)=>MapsterCache.IsCached(pin)||StaticMapCatalog.IsEstimate(pin)||(pin.Source.Contains("entrance marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("area portal marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("saved map estimate",StringComparison.OrdinalIgnoreCase));
+    public static bool IsEstimatedPin(Pin pin)=>MapsterCache.IsCached(pin)||StaticMapCatalog.IsEstimate(pin)||(pin.Source.Contains("entrance marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("area portal marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("saved map estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("Wilderness map estimate",StringComparison.OrdinalIgnoreCase));
     public static bool ShouldRefineEntrance(Pin? entrance,Vector3 player,bool staticReady,Vector3? staticPoint)=>
         entrance!=null?IsEstimatedPin(entrance)&&HorizontalDistance(entrance.Position,player)<=45:
         !staticReady||staticPoint is Vector3 point&&HorizontalDistance(point,player)<=45;
@@ -559,11 +586,19 @@ public sealed class Store {
     public Profile Load(Character c) {
         var path=PathFor(c); if(!File.Exists(path))return new();
         var p=JsonSerializer.Deserialize<Profile>(File.ReadAllText(path),Json)??throw new InvalidDataException("Profile is empty.");
-        if(p.Settings==null||p.Runs==null||p.PastRuns==null||p.Overrides==null||p.ConfirmedCompletion==null||
+        if(p.Settings==null||p.Runs==null||p.PastRuns==null||p.Overrides==null||p.ConfirmedCompletion==null||p.Guides==null||p.GuideProgresses==null||p.PriorLifeMinutes==null||p.Guides.Any(g=>g==null||g.Steps==null||g.Steps.Any(x=>x==null))||p.GuideProgresses.Values.Any(g=>g==null||g.Done==null)||
             p.Overrides.Any(o=>o==null)||p.Runs.Any(r=>r==null)||p.PastRuns.Any(r=>r==null))throw new InvalidDataException("Invalid profile fields.");
         return p;
     }
     public void Save(Character c,Profile p)=>Write(PathFor(c),p);
+    public static string ExportProfile(Profile p)=>JsonSerializer.Serialize(p,Json);
+    public static Profile ImportProfile(string json){
+        if(json.Length>5_000_000)throw new InvalidDataException("Profile too large.");
+        var p=JsonSerializer.Deserialize<Profile>(json,Json)??throw new InvalidDataException("Empty profile.");
+        if(p.Settings==null||p.Runs==null||p.PastRuns==null||p.Overrides==null||p.ConfirmedCompletion==null||p.Guides==null||p.GuideProgresses==null||p.PriorLifeMinutes==null||
+        p.Guides.Any(g=>g==null||g.Steps==null||g.Steps.Any(x=>x==null))||p.GuideProgresses.Values.Any(g=>g==null||g.Done==null))throw new InvalidDataException("Invalid profile.");
+        return p;
+    }
     public List<SavedDestination> LoadDestinations(){
         var f=Path.Combine(Root,"destinations.json");if(!File.Exists(f))return [];
         var entries=JsonSerializer.Deserialize<List<SavedDestination>>(File.ReadAllText(f),Json)??throw new InvalidDataException("Missing destinations.");

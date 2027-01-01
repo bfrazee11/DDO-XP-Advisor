@@ -1,0 +1,8 @@
+AreaTier	Door	Exterior	Interior	Width	Height	LeftPercent	TopPercent	SmallRoom	Objectives
+Wheloon Prison	Bookstore	4103C04D	4103D588	720	1113	32.553	33.673	yes	Find Oriphaun's 16th Journal
+Wheloon Prison	Shar Manor	4103C04D	4103D587	720	1113	24.028	49.051	yes	Find Oriphaun's Eighth Journal;Find Oriphaun's 17th Journal
+Wheloon Prison (Epic)	Bookstore	4103C04D	4103D588	720	1113	32.553	33.673	yes	Find Tyvrus's 16th Missive
+Wheloon Prison (Epic)	Shar Manor	4103C04D	4103D587	720	1113	24.028	49.051	yes	Find Tyvrus's 8th Missive;Find Tyvrus's 17th Missive
+The Cerulean Hills	Small Cavern (southwest near Orc prison)	4100C93D	4104CDD7	752	875	4.199	82.318	no	Rescue Talloak Stoutfield, Farmer
+The Storm Horns (Epic)	Northwest Cave	4103D447	4103CD34	3200	2200	32.117226996966636	42.77015371774362	no	Find Amskar's 43rd Journal;Find Amskar's 44th Journal
+The Storm Horns (Epic)	Central Cave	4103D447	4103CD34	3200	2200	60.94669489383215	43.28479515893441	no	Find Amskar's 22nd Journal;Find Amskar's 23rd Journal;Find Amskar's 24th Journal
