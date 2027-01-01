@@ -1,0 +1,19 @@
+The MIT license applies to project-authored source code and documentation. It does
+not grant rights in Dungeons & Dragons Online, Dungeon Helper or third-party
+materials. DDO and its names are owned by their respective rights holders.
+The user-supplied VoK.Sdk.dll is a private build reference, intentionally excluded
+from public source exports and signed releases. Obtain it from authorized DH5
+developer resources or your installed SDK, subject to its terms.
+Quest/XP, pack, saga and map-coordinate tables contain factual reference data
+with source URLs in the tables and README. DDO Nexus, DDO Wiki, and Standing
+Stone Games are separate third-party sources; their site/asset rights are not
+relicensed here. Mapster program code and game/map artwork are not redistributed.
+Only the signed official community entitlement and author public key are included
+in authorized signed plugin releases (not the public source export).
+
+WildernessXp.tsv: base XP award facts from DDO Nexus individual Wilderness pages,
+with source URL per record. No map art or site layout is included.
+
+QuestLocations.tsv and QuestBestowerAudit.tsv: factual DDO Nexus individual quest
+Bestowed By, Found In and Destination Area fields, supplemented by exact-tier
+saga Given by and Found in tables; source URLs are included.
