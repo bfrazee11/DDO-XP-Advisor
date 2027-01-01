@@ -105,13 +105,6 @@ QuestFreeToPlay.tsv: 129 quest-level confirmations, from the DDO Wiki free-quest
 
 Requirements: Windows x64, .NET 10 SDK, the matching user-provided VoK.Sdk.dll (SDK file version 5.4.1.0), valid existing community entitlement, author signing key files, OpenSSL and Windows SDK SignTool.
 
-Extract into a fresh folder. In PowerShell:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-.\build-and-sign-community.ps1 -SigningDir "C:\Users\blake\Desktop\Signing folder"
-```
-
 The process-only policy change is temporary for the current PowerShell session. The script checks the existing entitlement, public key fingerprint, SDK hash, runs model tests, builds the DLL and performs compiled assembly security checks before signing. If all succeed, use DH5's official Install from zip workflow on `dist\DDO-XP-Advisor-v0.1.16-community.zip`. Do not install this developer source ZIP. Preserve existing local profiles by keeping their directory.
 
 Plugin name: DDO XP Advisor. Plugin ID: 168f35dd-3984-4548-bdaf-88c0041dff84. The original entitlement and signature are included unchanged; no private signing key, password, certificate PFX or external plugin assets are included. The SDK is the supplied build reference only; it is not redistributed in the signed install ZIP. DH5 verifies the official authorization itself. For an unsigned build only, use .\build.ps1. Do not bypass a failed test, SDK mismatch or security check.
