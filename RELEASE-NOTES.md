@@ -1,12 +1,9 @@
-# DDO XP Advisor v0.1.16
+# DDO XP Advisor v0.1.18
 
-## Quest giver and entrance database expansion
+- Cross-referenced known missing entrances against DDO Nexus public-area and wilderness map markers. Added usable map references for 168 of the 278 previously unresolved quest-level records (487 of the original 597 named records now mapped).
+- Added 26 area/map sheets, 131 yellow entrance marker locations and two documented Saltmarsh interaction points. More complete navigation in Korthos Village, the Harbor, Marketplace, the House enclaves, Barovia, Catacombs, Necropolis, Delera's Graveyard, Morgrave University and other areas.
+- Requires matching map image AND area ID for new sheets, including the Harbor/Inspired Quarter shared map image. Correct Castle Ravenloft quest-specific entrance association.
+- Keeps public-hub quest giver guidance separate from doorway guidance. Accepted quests still guide to entrances; live and verified saved locations take priority.
+- Includes a source-level entrance update audit. Missing or ambiguous locations are not guessed. No 3D pathing or access requirements; no changes to XP and session tracking.
 
-- Added 381 quest-giver references from DDO Nexus individual quest pages and exact-tier saga tables, bringing offline NPC coverage to 544 of 808 quest-level entries.
-- Separates Bestowed By (NPC), Found In (pickup areas), Destination Area (entrance name) and independently verified exterior map.
-- Displays all listed quest giver areas, including alternate pickup hubs; supports documented alternative routes before accepting a quest.
-- After quest acceptance, uses the destination label for entrance guidance instead of routing to the NPC. Does not infer the physical entrance map from a giver location.
-- Added source-linked references for 527 destination labels and 330 exterior maps, with a full 808-entry audit. 264 NPC names and 478 exterior maps remain unresolved offline.
-- Retains live journal and SDK fallbacks, existing XP features, session history, wilderness tracking, customizable smooth 2D arrows and signed update workflow. No eligibility or content-access checks.
-
-This plugin was developed with AI assistance. Source references may be incomplete or inaccurate. In-game feedback is appreciated.
+AI-assisted development. Offline structural checks passed; live position estimates and DH5 compilation/signing require local validation.

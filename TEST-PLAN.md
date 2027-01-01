@@ -1,4 +1,4 @@
-# XP Advisor 0.1.16 verification
+# XP Advisor 0.1.17 verification
 
 ## Windows build and automated test
 Run build-and-sign-community.ps1 from this extracted folder with the existing private author signing directory. The script runs the model test harness before making the DLL and stops if any test, SDK check or assembly security check fails. Verify the final signed filename is DDO-XP-Advisor-v0.1.14-community.zip. Static source audit: python tools/audit_sdk.py. Static results do not certify compilation or live behavior.
@@ -84,3 +84,20 @@ Automated C# model tests run with the Windows build/sign script. The offline sou
 - Treasure Hunt: start in either listed pickup area before accepting; verify local NPC guidance, then accept and navigate to The Treasury in the Borderlands.
 - Confirm Housekeeping and Rosemary's Ballad still route from the Grove to their independent exterior maps.
 - When the exact source lacks an NPC or exterior, verify no fabricated reference is shown; live labels or confirmed pins may fill gaps.
+
+
+## 0.1.17 navigation regression
+- In Snapping Line Inn choose Swim at Your Own Risk, before and after acceptance. Check exact Saltmarsh exit matching; select the exit if no metadata is available. If still unresolved, confirm its physical position and check guidance from another cell on the same map.
+- Recheck village quests Heyton's Rest, The Cannith Crystal, Storehouse's Secret and the wilderness quests after acceptance. Check correct area/door labels and no spurious giver arrow.
+- Test return links and different floor/map rejection. Run History should be absent, Session XP history retained.
+- Offline audit covers only previously named entrances; compare known marker and exterior data without guessing missing doors.
+
+
+## v0.1.18 public/wilderness map regression
+
+- In Korthos Village accept Heyton's Rest, The Cannith Crystal, and The Storehouse's Secret separately, and confirm the entrance arrow resolves the matching crypt/hall/storehouse marker even outside loaded-object range.
+- Check Housekeeping while in the Harbor and while inside the Grove. The Harbor map marker must not be treated as a marker in the Grove. Check a different quest in the Inspired Quarter; it must not share Harbor positions despite the identical map image ID.
+- Check An Invitation to Dinner against A Raven at the Door (main castle versus servant's entrance).
+- In Saltmarsh, check Hole in the Ground and Campsite as named interaction estimates, not physical door detections.
+- Before accepting a public-hub quest, ensure a doorway is not offered as an NPC location unless the exact names match; after acceptance the entrance arrow is expected.
+- Verify rows in tools/MapEntranceUpdates.tsv against live positions. Estimates are not automatically saved and the old manual correction feature remains.

@@ -134,7 +134,6 @@ internal sealed class AdvisorUi : IDisposable {
                     if(ImGui.BeginTabItem("Quest data")){QuestData(snap);ImGui.EndTabItem();}
                     if(ImGui.BeginTabItem("Navigation")){NavigationTab(snap);ImGui.EndTabItem();}
                     if(s.ShowWildernessTab&&ImGui.BeginTabItem("Wilderness")){Wilderness(snap);ImGui.EndTabItem();}
-                    if(ImGui.BeginTabItem("Run history")){History(snap);ImGui.EndTabItem();}
                     if(ImGui.BeginTabItem("Settings")){Settings();ImGui.EndTabItem();}
                     if(ImGui.BeginTabItem("Session XP")){SessionTab(snap);ImGui.EndTabItem();}
                     ImGui.EndTabBar();
@@ -536,17 +535,9 @@ internal sealed class AdvisorUi : IDisposable {
         }
         string label=kind switch{DestinationKind.AreaEntrance=>w.AreaDestination,DestinationKind.QuestGiver=>req.Npc.Length>0?req.Npc:req.Name+" - quest giver",_=>req.CatalogEntrance.Length>0?req.CatalogEntrance:req.Entrance.Length>0?req.Entrance:req.Name+" - entrance"};
         string key=kind==DestinationKind.AreaEntrance?Engine.AreaRouteKey(w.AreaDestination):req.QuestKey;
-        var record=new SavedDestination(key,kind,w.Area,w.Region,w.Player,w.AreaName,label,false,w.LandblockRaw,w.OutdoorGrid,w.CellId,kind is DestinationKind.Entrance or DestinationKind.AreaEntrance,kind==DestinationKind.AreaEntrance);
+        var record=new SavedDestination(key,kind,w.Area,w.Region,w.Player,w.AreaName,label,false,w.LandblockRaw,w.OutdoorGrid,w.CellId,kind is DestinationKind.Entrance or DestinationKind.AreaEntrance,kind==DestinationKind.AreaEntrance,w.MapPoint);
         var updated=destinations.Where(d=>!(d.QuestKey==record.QuestKey&&d.Kind==record.Kind&&d.Area==record.Area&&d.Region==record.Region)).Append(record).ToList();
         try{store.SaveDestinations(updated);destinations=updated;nav.UpdateSaved(destinations);message="Destination saved for future visits.";}catch(Exception ex){message="Destination save failed: "+ex.Message;}
-    }
-    void History(Snapshot snap){
-        ImGui.TextWrapped("Completed XP reports on this life. The party mode is the mode selected when the report arrived. Refresh the journal after turn-in to update completion status.");
-        foreach(var r in profile.Runs.OrderByDescending(r=>r.At).Take(150)){
-            string n=snap.Quests.FirstOrDefault(q=>q.Key==r.Key)?.Name??r.Key.ToString();
-            ImGui.TextUnformatted($"{r.At.ToLocalTime():g} · {n} · {r.Difficulty} {(r.Difficulty==Difficulty.Reaper?r.Skull:0)}");
-            ImGui.TextUnformatted($"XP {r.TotalXp?.ToString("N0")??"?"} | RXP {r.ReaperXp?.ToString("N0")??"?"} | {r.Minutes:0.0}m | {r.Party}");
-        }
     }
     void SessionTab(Snapshot snap){
         if(snap.Character is not {} c)return;

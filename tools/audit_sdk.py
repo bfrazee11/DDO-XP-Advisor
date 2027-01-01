@@ -95,7 +95,7 @@ assert sum(bool(r['Destination']) for r in locations)==527
 assert sum(' · ' in r['Giver areas'] for r in locations)==152
 with (root/'QuestBestowerAudit.tsv').open(encoding='utf-8') as f: bestowers=list(csv.DictReader(f,delimiter='\t'))
 assert len(bestowers)==808 and {(r['Quest'].casefold(),r['Level']) for r in bestowers}==quest_keys
-assert sum(bool(r['NPC']) for r in bestowers)==544 and sum(bool(r['Exterior area (independent reference)']) for r in bestowers)==330
+assert sum(bool(r['NPC']) for r in bestowers)==544 and sum(bool(r['Exterior area (independent reference)']) for r in bestowers)==520
 assert {(r['Quest'],r['Level'],r['NPC']) for r in bestowers if r['NPC']}=={(r['Quest'],r['Level'],r['NPC']) for r in locations if r['NPC']}
 print('PASS: 597 exact quest-level records; 544 NPCs, 527 destination labels, 152 multi-area pickup records; full 808-row audit.')
 cache=(root/'src/MapsterCache.cs').read_text()
@@ -104,13 +104,14 @@ assert 'point.Type is "Waypoint" or "AdventureArea"' in reader and 'Engine.IsEst
 assert 'MapCoordinates.Outdoor' in reader and 'LandblockX' in reader and 'LandblockY' in reader
 print('PASS: read-only Mapster JSON adapter; waypoint/area/NPC type restrictions, cached pins not saved as verified, outdoor grid coordinates.')
 static_rows=[line.split('|') for line in (root/'src/StaticMaps.txt').read_text(encoding='utf-8').splitlines()]
-assert len(static_rows)==52 and len({r[2] for r in static_rows})==52
+assert len(static_rows)==78 and len({(r[2],r[1].split('@')[-1] if '@' in r[1] else '') for r in static_rows})==78
+assert len({r[2] for r in static_rows})==77
 static_markers=[(r[2],p.split('~')) for r in static_rows for p in r[6:]]
 assert all(len(m)==6 and 0<=float(m[3])<=100 and 0<=float(m[4])<=100 for _,m in static_markers)
-assert sum(m[0]=='D' for _,m in static_markers)==215
+assert sum(m[0]=='D' for _,m in static_markers)==346 and sum(m[0]=='I' for _,m in static_markers)==2
 assert any(image=='0x4100C93D' and m[1:]==['Abandoned Mine Shaft','70033C1D','33.826','58.668','Heart of the Problem'] for image,m in static_markers)
 assert 'StaticMapCatalog.CurrentArea' in reader and 'StaticMapCatalog.CeruleanPosition' in reader and 'StaticMapCatalog.IsEstimate(pin)' in allsource
-print('PASS: 52 exact map image IDs; 215 static entrance markers; source names, bounds and Cerulean marker checked; static estimates not auto-saved.')
+print('PASS: 78 area/map sheets, 77 distinct image IDs; 346 yellow static entrance markers and 2 interaction estimates; source names, bounds and Cerulean marker checked; static estimates not auto-saved.')
 model=(root/'src/Model.cs').read_text()
 completion=model.split('public static Completion ClassifyJournalCompletion',1)[1].split('public static bool? JournalAcceptance',1)[0]
 assert '"Solo"' not in completion and 'favor is >0' in completion and 'SameText(code,"Completed")' in completion
@@ -143,11 +144,11 @@ assert 'Queue<string[]>' in routes and 'SavedLinks' in routes and 'avoid' in rou
 assert 'Export live quest route audit' in ui and 'LiveAudit' in routes
 with (root/'src/AreaConnections.tsv').open(encoding='utf-8') as f:
     links=list(csv.DictReader(f,delimiter='\t'))
-assert len(links)==65 and all(l['From'] and l['To'] and l['From']!=l['To'] and l['Source'].startswith('https://') for l in links)
+assert len(links)==67 and all(l['From'] and l['To'] and l['From']!=l['To'] and l['Source'].startswith('https://') for l in links)
 with (root/'QuestRouteAudit.tsv').open(encoding='utf-8') as f:
     audited=list(csv.DictReader(f,delimiter='\t'))
 assert len(audited)==808 and {(r['Quest'].casefold(),r['Level']) for r in audited}==quest_keys
-print('PASS: 65 documented directed travel links and all 808 quest-level audit rows; graph source and live export structures checked.')
+print('PASS: 67 documented directed travel links and all 808 quest-level audit rows; graph source and live export structures checked.')
 
 
 with (root/'src/WildernessXp.tsv').open(encoding='utf-8') as f:
@@ -167,6 +168,21 @@ assert 'ResolveEntrance' in nexus and 'QuestEntranceByDoor' in nexus and 'NexusC
 assert 'namedEntranceNpc' in reader and 'Quest_QuestBestower' in reader and 'm.Bestower' in reader
 assert 'Raw journal entrance' in routes and 'SDK metadata NPC' in routes
 assert all(r['Exterior area']=='The Harbor' for r in audited if r['Quest']=='Housekeeping') and sum(r['Quest']=='Housekeeping' for r in audited)==2
-assert sum(bool(r['Exterior area']) for r in audited)==330
+assert sum(bool(r['Exterior area']) for r in audited)==520
 print('PASS: independent exterior resolver, exact yellow-marker label fallback, Housekeeping both tiers in Harbor, SDK NPC fallback, and raw audit columns checked structurally.')
+assert 'lastPortalProbeId' in reader and 'ulong lastPortalProbeId' in reader
+assert 'MatchesDestinationRef' in reader and 'RawUInt32' in reader and 'KnownAreaName' in reader
+assert 'MapPosition' in model and 'saved map estimate' in model and 'w.MapPoint' in ui
+assert 'BeginTabItem("Run history")' not in ui and 'BeginTabItem("Session XP")' in ui
+with (root/'tools/KnownDoorwayAudit.tsv').open(encoding='utf-8') as f: known_doors=list(csv.DictReader(f,delimiter='\t'))
+assert len(known_doors)==628 and all(r['Known entrance'] for r in known_doors)
+assert sum(r['Offline audit status'].startswith('Static map marker') for r in known_doors)==518
+assert any(r['Quest']=="Heyton's Rest" and r['Known exterior']=='Korthos Village' for r in known_doors)
+assert any(r['Quest']=='The Cannith Crystal' and r['Known exterior']=='Korthos Village' for r in known_doors)
+with (root/'tools/MapEntranceUpdates.tsv').open(encoding='utf-8') as f: updates=list(csv.DictReader(f,delimiter='\t'))
+assert len(updates)==168 and len({(r['Quest'],r['Level']) for r in updates})==168
+assert all(r['Map source'].startswith('https://ddonexus.com/') and 0<=float(r['Left percent'])<=100 and 0<=float(r['Top percent'])<=100 for r in updates)
+assert 'FindImage(map.MapImageId,map.AreaDid)' in reader and 'sheet.AreaDid!=liveArea' in allsource
+print('PASS: 168 previously named entrance records now have sourced map estimates; area IDs scope shared map images and missing labels remain unresolved.')
+print('PASS: known-doorway-only audit, Saltmarsh area identities, Korthos entry areas, verified same-map saved-position fallback and Session XP retained.')
 print('NOTE: identifier audit only. C# overload binding, compilation, signing and live game behavior require Windows/.NET 10/DH5.')

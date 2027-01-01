@@ -323,6 +323,29 @@ Check(multiReq.GiverAreas?.Length==2&&Engine.AreaDestinations(multiReq,"The Gate
 Check(Engine.AreaDestinations(multiReq with{Area=""},"The Harbor","The Harbor").Length>0,"Missing primary pickup area can route to documented alternatives");
 multiNav.Refresh(multiPickup with{JournalAccepted=true},new Options());
 Check(!multiNav.Request!.SeekNpc&&multiNav.Request.EntranceArea=="The Borderlands","Acceptance switches from pickup alternatives to independently documented entrance");
+// 0.1.17: Saltmarsh inn identity, Korthos village entrances and safe indoor map estimates.
+Check(StaticMapCatalog.KnownAreaName(0x700357A5)=="Saltmarsh"&&StaticMapCatalog.CurrentArea(0x700357AB,0x41053E81,"Saltmarsh","Saltmarsh")=="The Snapping Line Inn","Exact independent Saltmarsh and inn area identities override stale area labels");
+var swimQuest=Make(150007,3) with{Name="Swim at Your Own Risk",Npc="Sauriv",Location="Saltmarsh",Entrance="Thousand Teeth's Lair",JournalAccepted=false};
+var swimNav=new Navigation();swimNav.Start(swimQuest,new Options());var swimReq=swimNav.Request!;
+Check(Engine.AreaDestinations(swimReq,"The Snapping Line Inn","The Snapping Line Inn").First()=="Saltmarsh","Swim quest uses one documented inn-to-wilderness transition");
+Check(Engine.AreaDestinations(swimReq,"Saltmarsh","Saltmarsh").Length==0,"After inn exit, no spurious return to inn");
+swimNav.Refresh(swimQuest with{JournalAccepted=true},new Options());
+Check(swimNav.Request!.EntranceArea=="Saltmarsh"&&!swimNav.Request.SeekNpc,"Accepted swim quest routes to wilderness entrance rather than Sauriv");
+Check(RouteCatalog.KnownLink("Korthos Island","Korthos Village")&&RouteCatalog.KnownLink("Saltmarsh","The Snapping Line Inn"),"Documented reverse public transitions");
+foreach(var name in new[]{"Heyton's Rest","The Cannith Crystal","The Storehouse's Secret"}){
+    var starter=Make(150008,1) with{Name=name,Location="Korthos Village",JournalAccepted=true};
+    var starterNav=new Navigation();starterNav.Start(starter,new Options());var starterReq=starterNav.Request!;
+    Check(starterReq.EntranceArea=="Korthos Village"&&Engine.AreaDestinations(starterReq,"Korthos Village","Korthos Village").Length==0,$"{name}: local village doorway, not a separate travel area");
+}
+Check(Engine.AreaGoal(new NavigationTarget("unknown","Unknown","NPC","Town","A Named Door",[],Accepted:true,SeekNpc:false))=="","Door label without independent exterior is not a travel area");
+var indoorNow=DateTime.UtcNow;
+var innWorld=new World(StaticMapCatalog.SnappingLineInnArea,3,1,true,Vector3.Zero,Vector2.UnitY,"The Snapping Line Inn","inn",null,null,indoorNow,AreaDestination:"Saltmarsh",LandblockRaw:123,CellId:5,MapPoint:new(StaticMapCatalog.SnappingLineInnImage,2,100,100));
+var manualInnExit=new SavedDestination(Engine.AreaRouteKey("Saltmarsh"),DestinationKind.AreaEntrance,innWorld.Area,innWorld.Region,new(1,2,3),innWorld.AreaName,"Saltmarsh",LandblockRaw:456,CellId:6,PreferManual:true,TravelVerified:true,MapPoint:new(StaticMapCatalog.SnappingLineInnImage,2,140,80));
+var innEstimate=Engine.ResolvePin(innWorld,"inn",DestinationKind.AreaEntrance,[manualInnExit],indoorNow);
+Check(innEstimate is {} estimate&&Engine.IsEstimatedPin(estimate)&&estimate.Position==new Vector3(20,10,0),"Manually confirmed inn exit usable across interior cells on identical map image");
+Check(Engine.ResolvePin(innWorld with{MapPoint=new(1,2,100,100)},"inn",DestinationKind.AreaEntrance,[manualInnExit],indoorNow)==null,"No projection across different indoor map images");
+Check(Engine.ResolvePin(innWorld,"inn",DestinationKind.AreaEntrance,[manualInnExit with{Observed=true}],indoorNow)==null,"Only manually confirmed points project across cells");
+Check(Engine.GenericDoorLabel("Door")&&!Engine.GenericDoorLabel("Door Guard"),"Generic door selection can request metadata without matching arbitrary NPC names");
 var nexusHeart=NexusCatalog.Find("Heart of the Problem",3);
 Check(NexusCatalog.Count>=150&&nexusHeart is {Npc:"Capstone",Destination:"Abandoned Mine Shaft",Exterior:"The Cerulean Hills"},"DDO Nexus exact quest and level reference resolves reported quest");
 Check(NexusCatalog.Find("Home Sweet Sewer",3) is {Npc:"Scrag",Destination:"Scrag's Sewer"}&&NexusCatalog.Find("Missing in Action",3) is {Npc:"Ulcana Braddock"},"Public hub quests included in cross-reference");
@@ -354,11 +377,21 @@ Check(!Engine.SameCoordinateFrame(frameWorld,oldPoint)&&Engine.SameCoordinateFra
 Check(!Engine.SameCoordinateFrame(frameWorld with{OutdoorGrid=false,CellId=1},framePoint with{OutdoorGrid=false,LandblockRaw=258}),"Indoor saved point from different cell rejected");
 // 0.1.7: exact map identity, static entrances beyond loaded objects and safe stage fallback.
 var cerulean=StaticMapCatalog.FindImage(StaticMapCatalog.CeruleanImage)!;
-Check(StaticMapCatalog.SheetCount==52&&StaticMapCatalog.DoorCount==215&&cerulean.Markers.Count(m=>m.Door)==6,"Static map resource: 52 images, 215 yellow entrance markers including all six Cerulean doors");
+Check(StaticMapCatalog.SheetCount==78&&StaticMapCatalog.DoorCount==348&&cerulean.Markers.Count(m=>m.Door)==6,"Static map resource: 78 area/map sheets, 348 entrance/interaction markers including all six Cerulean doors");
 Check(StaticMapCatalog.CurrentArea(0x70007434,0,"The Harbor","The Harbor")=="The Cerulean Hills"&&
       StaticMapCatalog.CurrentArea(999,cerulean.Image,"The Harbor","The Harbor")=="The Cerulean Hills","Known live map image/area takes precedence over stale social area");
 Check(Engine.AreaDestinations(heartReq,"The Cerulean Hills","The Harbor").First()=="The Cerulean Hills"&&Engine.AreaDestinations(heartReq,"The Harbor","The Cerulean Hills").Length==0,"Map identity overrides stale social location in route decisions");
 var staticMine=StaticMapCatalog.Entrance(cerulean,heartReq)!;
+var harborSheet=StaticMapCatalog.FindImage(0x41009FE2,0x700029A2)!;
+var inspiredSheet=StaticMapCatalog.FindImage(0x41009FE2,0x7000D609)!;
+Check(harborSheet.Area=="The Harbor"&&inspiredSheet.Area=="The Inspired Quarter"&&StaticMapCatalog.FindImage(0x41009FE2,0x700357AB)==null&&StaticMapCatalog.FindImage(0x41009FE2)==null,"Shared map image is scoped to exact public area ID");
+Check(StaticMapCatalog.QuestEntrance("Heyton's Rest","Heyton Family Crypt") is {Area:"Korthos Village",Door:"Heyton Family Crypt"},"Korthos village crypt has a sourced public map marker");
+Check(StaticMapCatalog.QuestEntrance("Housekeeping","The Hut from Beyond") is {Area:"The Harbor",Door:"Hut from Beyond"},"Housekeeping has a sourced Harbor doorway");
+Check(StaticMapCatalog.QuestEntrance("A Raven at the Door","Castle Ravenloft") is {Area:"The Land of Barovia",Door:"Castle Ravenloft, Servant's Door"},"Barovia quest-specific association selects servant door rather than main castle");
+var publicDoor=StaticMapCatalog.Entrance(harborSheet,heartReq with{Name="Housekeeping",Entrance="The Hut from Beyond",CatalogEntrance="Hut from Beyond",EntranceArea="The Harbor"})!;
+Check(publicDoor!=null&&StaticMapCatalog.Project(harborSheet,publicDoor,harborSheet.Image,harborSheet.Scale,100,100,Vector3.Zero,0x7000D609)==null&&StaticMapCatalog.Project(harborSheet,publicDoor,harborSheet.Image,harborSheet.Scale,100,100,Vector3.Zero,0x700029A2)!=null,"Public map projection rejects wrong area even when the image matches");
+Check(StaticMapCatalog.FindImage(0x41053C06)!.Markers.Any(m=>m.Interaction&&m.Name=="Hole in the Ground"),"Saltmarsh interaction estimate is separately identified");
+
 Check(staticMine is {Name:"Abandoned Mine Shaft",Did:0x70033C1D},"Exact quest association selects Abandoned Mine Shaft");
 var rosemaryReq=heartReq with{Name="Rosemary's Ballad",Entrance="Hargrove Family Farm",CatalogEntrance="Hargrove Family Farm"};
 var rosemaryDoor=StaticMapCatalog.Entrance(cerulean,rosemaryReq);

@@ -3,12 +3,15 @@ using System.Numerics;
 
 namespace DDO.XPAdvisor;
 
-// Factual map-marker names and normalized locations from DDO Nexus wilderness pages.
+// Factual map-marker names and normalized locations from DDO Nexus public and wilderness map pages.
 // No map images, game assets, movement automation or 3D drawing.
-internal sealed record MapMarker(bool Door,string Name,uint Did,float Left,float Top,string[] Quests);
-internal sealed record MapSheet(string Area,string Slug,uint Image,int Width,int Height,float Scale,MapMarker[] Markers);
+internal sealed record MapMarker(bool Door,string Name,uint Did,float Left,float Top,string[] Quests,bool Interaction=false);
+internal sealed record MapSheet(string Area,string Slug,uint Image,int Width,int Height,float Scale,MapMarker[] Markers,uint AreaDid=0);
 internal static class StaticMapCatalog {
     public const uint CeruleanArea=0x70007434,CeruleanImage=0x4100C93D;
+    // Observed independent area IDs in local Mapster records; inn ID also reported by user.
+    public const uint SaltmarshArea=0x700357A5,SnappingLineInnArea=0x700357AB,SnappingLineInnImage=0x41053E81;
+    public static string KnownAreaName(uint area)=>area switch{CeruleanArea=>"The Cerulean Hills",SaltmarshArea=>"Saltmarsh",SnappingLineInnArea=>"The Snapping Line Inn",_=>""};
     const string Source="DDO Nexus static";
     static readonly MapSheet[] Sheets=Read();
     static readonly Dictionary<string,(MapSheet Sheet,MapMarker Marker)[]> DoorLookup=Sheets
@@ -28,11 +31,13 @@ internal static class StaticMapCatalog {
             var markers=new List<MapMarker>();
             foreach(var field in row.Skip(6)){
                 var p=field.Split('~');
-                if(p.Length!=6||p[0] is not ("D" or "W")||string.IsNullOrWhiteSpace(p[1])||!Number(p[3],out float x)||!Number(p[4],out float y)||x<0||x>100||y<0||y>100)continue;
+                if(p.Length!=6||p[0] is not ("D" or "W" or "I")||string.IsNullOrWhiteSpace(p[1])||!Number(p[3],out float x)||!Number(p[4],out float y)||x<0||x>100||y<0||y>100)continue;
                 Hex(p[2],out uint door);
-                markers.Add(new(p[0]=="D",p[1],door,x,y,p[5].Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries)));
+                markers.Add(new(p[0]!="W",p[1],door,x,y,p[5].Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries),p[0]=="I"));
             }
-            result.Add(new(BaseArea(row[0]),row[1],image,width,height,scale,markers.ToArray()));
+            var source=row[1].Split('@'); uint areaDid=0;
+            if(source.Length>1&&!Hex(source[1],out areaDid))continue;
+            result.Add(new(BaseArea(row[0]),source[0],image,width,height,scale,markers.ToArray(),areaDid));
         }
         return result.ToArray();
     }
@@ -43,13 +48,13 @@ internal static class StaticMapCatalog {
             if(area.EndsWith(suffix,StringComparison.OrdinalIgnoreCase))return area[..^suffix.Length];
         return area;
     }
-    public static MapSheet? FindImage(uint image){
-        var sheets=Sheets.Where(s=>s.Image==image).Take(2).ToArray();
+    public static MapSheet? FindImage(uint image,uint area=0){
+        var sheets=Sheets.Where(s=>s.Image==image&&(s.AreaDid==0||area!=0&&s.AreaDid==area)).Take(2).ToArray();
         return sheets.Length==1?sheets[0]:null;
     }
     public static string CurrentArea(uint area,uint image,string sdk,string social){
-        if(FindImage(image) is {} sheet)return sheet.Area;
-        if(area==CeruleanArea)return "The Cerulean Hills";
+        if(FindImage(image,area) is {} sheet)return sheet.Area;
+        if(KnownAreaName(area) is {Length:>0} known)return known;
         return !string.IsNullOrWhiteSpace(sdk)?BaseArea(sdk):social;
     }
     // If multiple maps contain the same doorway, the exterior can still be identified.
@@ -61,7 +66,7 @@ internal static class StaticMapCatalog {
         if(matches.Length==0||!matches.All(x=>Engine.SameArea(x.Sheet.Area,matches[0].Sheet.Area)))return null;
         var first=matches[0];
         string door=matches.All(x=>Engine.EntranceLabel(x.Marker.Name,first.Marker.Name))?first.Marker.Name:"";
-        return new(quest,first.Sheet.Area,door,"https://ddonexus.com/Wilderness/"+first.Sheet.Slug);
+        return new(quest,first.Sheet.Area,door,MapSource(first.Sheet));
     }
     // A separate exact quest-level destination label can identify an otherwise
     // unlinked yellow marker. Require one exterior across all matching maps.
@@ -69,8 +74,9 @@ internal static class StaticMapCatalog {
         if(!Engine.EntranceLabel(destination,destination)||!DoorLookup.TryGetValue(Engine.EntranceLabelKey(destination),out var matches))return null;
         if(matches.Length==0||!matches.All(x=>Engine.SameArea(x.Sheet.Area,matches[0].Sheet.Area)))return null;
         var first=matches[0];
-        return new(quest,first.Sheet.Area,first.Marker.Name,"https://ddonexus.com/Wilderness/"+first.Sheet.Slug);
+        return new(quest,first.Sheet.Area,first.Marker.Name,MapSource(first.Sheet));
     }
+    static string MapSource(MapSheet sheet)=>"https://ddonexus.com/"+(sheet.Slug.StartsWith("Map/")||sheet.Slug.StartsWith("Wilderness/")?sheet.Slug:"Wilderness/"+sheet.Slug);
     public static MapMarker? Entrance(MapSheet sheet,NavigationTarget req){
         if(req.AreaOnly||req.EntranceArea.Length>0&&!Engine.SameArea(sheet.Area,BaseArea(req.EntranceArea)))return null;
         var associated=sheet.Markers.Where(m=>m.Door&&m.Quests.Any(q=>Engine.SameText(q,req.Name))).ToArray();
@@ -100,12 +106,12 @@ internal static class StaticMapCatalog {
         if(px< -5||px>sheet.Width+5||py< -5||py>sheet.Height+5)return null;
         return player+new Vector3(globalTarget.X-globalPlayer.X,globalTarget.Y-globalPlayer.Y,0);
     }
-    public static Vector3? Project(MapSheet sheet,MapMarker marker,uint liveImage,float liveScale,int playerX,int playerY,Vector3 player){
-        if(liveImage!=sheet.Image||!float.IsFinite(liveScale)||liveScale<=0||Math.Abs(liveScale-sheet.Scale)>sheet.Scale*.02f||
+    public static Vector3? Project(MapSheet sheet,MapMarker marker,uint liveImage,float liveScale,int playerX,int playerY,Vector3 player,uint liveArea=0){
+        if(liveImage!=sheet.Image||(sheet.AreaDid!=0&&sheet.AreaDid!=liveArea)||!float.IsFinite(liveScale)||liveScale<=0||Math.Abs(liveScale-sheet.Scale)>sheet.Scale*.02f||
             playerX<0||playerY<0||playerX>sheet.Width||playerY>sheet.Height||!Engine.Valid(player))return null;
         var destination=Pixel(sheet,marker);
         return player+new Vector3((destination.X-playerX)/sheet.Scale,(playerY-destination.Y)/sheet.Scale,0);
     }
-    public static string Label(bool calibrated,DestinationKind kind)=>Source+(kind==DestinationKind.QuestGiver?" pickup estimate":calibrated?" calibrated map":" map estimate");
+    public static string Label(bool calibrated,DestinationKind kind,bool interaction=false)=>Source+(interaction?" interaction estimate":kind==DestinationKind.QuestGiver?" pickup estimate":calibrated?" calibrated map":" map estimate");
     public static bool IsEstimate(Pin pin)=>pin.Source.StartsWith(Source,StringComparison.Ordinal);
 }

@@ -1,0 +1,629 @@
+Quest	Level	Known entrance	Known exterior	Offline audit status	Matching static markers	Map image IDs	Source
+Caged Beast	1	Shunned Cavern	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Heyton's Rest	1	Heyton Family Crypt	Korthos Village	Static map marker matches exact exterior + label/quest	1	0x41029274	https://ddonexus.com/Map/Korthos_Village/Map1
+Necromancer's Doom	1	Decrepit Catacombs	Korthos Island	Static map marker matches exact exterior + label/quest	1	0x41029273	https://ddonexus.com/Wilderness/Korthos_Island
+Obstructing the Orcs	1	Orc Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Redemption	1	Abandoned Cannith Manufactury	Korthos Island	Static map marker matches exact exterior + label/quest	1	0x41029273	https://ddonexus.com/Wilderness/Korthos_Island
+Sacrifices	1	Cannith Aqueduct	Korthos Island	Static map marker matches exact exterior + label/quest	1	0x41029273	https://ddonexus.com/Wilderness/Korthos_Island
+Stopping the Sahuagin	1	Underground Complex	Korthos Island	Static map marker matches exact exterior + label/quest	1	0x41029273	https://ddonexus.com/Wilderness/Korthos_Island
+The Bugbear Bandits	1	Bugbear Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+The Cannith Crystal	1	Korthos Hall	Korthos Village	Static map marker matches exact exterior + label/quest	1	0x41029274	https://ddonexus.com/Map/Korthos_Village/Map1
+The Collaborator	1	The Wavecrest Tavern		Named door; exterior not independently documented	0		
+The Hobgoblin Horde	1	Hobgoblin Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+The Storehouse's Secret	1	Village Storehouse	Korthos Village	Static map marker matches exact exterior + label/quest	1	0x41029274	https://ddonexus.com/Map/Korthos_Village/Map1
+Thwarting the Threat	1	The Wavecrest Tavern		Named door; exterior not independently documented	0		
+Treasure Hunt	1	The Treasury	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Violent Delights	1	Gnoll Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Watch Your Step	1	Kobold Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Arachnophobia	2	Jorn Family Crypt	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Bringing the Light	2	Gamblers' Den	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Durk's Got A Secret	2	Den of the Kobold Brothers	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Garrison's Missing Pack	2	The Scavenger's Warren	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Haverdasher	2	Eyegouger's Basement	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Information is Key	2	Osgood's Basement	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Misery's Peak	2	Misery's Peak	Korthos Island	Static map marker matches exact exterior + label/quest	1	0x41029273	https://ddonexus.com/Wilderness/Korthos_Island
+Protect Baudry's Interests	2	Cartamon's Shipping Warehouse	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Recovering the Lost Tome	2	Fallowcrest Library	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Retrieve the Stolen Goods	2	Hazadill's Shipping Warehouse	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Stealthy Repossession	2	Cultists' Shrine	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Stop Hazadill's Shipment	2	Hazadill's Shipping Warehouse	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+The Kobolds' New Ringleader	2	Bonebite Hideout	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+The Miller's Debt	2	Miller Tarrigan's House	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+The Smuggler's Warehouse	2	Smuggler's Warehouse	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Total Chaos	2	Temple of Evil Chaos	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Walk the Butcher's Path	2	The Butcher's Path	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Back to Basics	3	Ruined Tower Basement	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Danger at Dunwater	3	Lizardfolk Lair	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Down You Go	3	Hole in the Ground	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Endgame: Marguerite	3	Eastern Catacombs	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+First Strike	3	Outer Splinterskull Fortress	Tangleroot Gorge	Static map marker matches exact exterior + label/quest	1	0x4100A07A	https://ddonexus.com/Wilderness/Tangleroot_Gorge
+Heart of the Problem	3	Abandoned Mine Shaft	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+Home Sweet Sewer	3	Scrag's Sewer	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Housekeeping	3	Hut from Beyond	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Kobold Assault	3	Gladewatch Outpost		Named door; exterior not independently documented	0		
+Missing in Action	3	The Foul Chambers	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Redfang the Unruled	3	Redfang's Nesting Grounds	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Rest for the Night	3	Campsite	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Return to the Sanctuary	3	The Sanctuary	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+Rosemary's Ballad	3	Hargrove Family Farm	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+Setting the Wards: The Lower Cathedral	3	Lower Cathedral	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+Sleeping with the Fishes	3	Stormreach Fish Market		Named door; exterior not independently documented	0		
+Swim at Your Own Risk	3	Thousand Teeth's Lair	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+The Captives	3	Grul Tribe Outpost	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+The Cloven-jaw Scourge: Blockade	3	The Kobolds' Blockade	The Steam Tunnels	Static map marker matches exact exterior + label/quest	1	0x41009FC9	https://ddonexus.com/Map/The_Steam_Tunnels/Map1
+The Crypt of Gerard Dryden	3	Dryden Family Tomb	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+The Final Enemy	3	Sahuagin Fortress	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+The Friar's Niece	3	The Sanctuary	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+The Haunting of Saltmarsh	3	The Haunted House	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+The Hijacked Haul	3	Marsh Shipwreck	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+The Hobgoblins' Captives	3	Outer Splinterskull Fortress	Tangleroot Gorge	Static map marker matches exact exterior + label/quest	1	0x4100A07A	https://ddonexus.com/Wilderness/Tangleroot_Gorge
+The Home of Memory	3	Sepulchre of the Ancients	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+The Kobold's Den: Rescuing Arlos	3	Clan Gnashtooth's Lair	The Waterworks	Static map marker matches exact exterior + label/quest	1	0x41009F99	https://ddonexus.com/Wilderness/The_Waterworks
+The Kobolds' Den: Clan Gnashtooth	3	Clan Gnashtooth's Lair	The Waterworks	Static map marker matches exact exterior + label/quest	1	0x41009F99	https://ddonexus.com/Wilderness/The_Waterworks
+The Old Archives	3	Library Archives	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+The Sacred Bounty	3	Derelict Temple of Arawei	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+The Sacred Helm	3	Cloven-Jaw Stronghold	The Steam Tunnels	Static map marker matches exact exterior + label/quest	1	0x41009FC9	https://ddonexus.com/Map/The_Steam_Tunnels/Map1
+The Sunken Sewer	3	The Sunken Sewer	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+The Swiped Signet	3	Quickfoot Hideout	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Under the Cover of Darkness	3	On the Trail of the Smugglers		Named door; exterior not independently documented	0		
+What Sleeps Below	3	Crabbers' Cove	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Where There's Smoke...	3	To the Braza Farmstead	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+An Explosive Situation	4	Sharpwood's Warehouse	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Catastrophe	4	On the Trail of the \qDragon\q		Named door; exterior not independently documented	0		
+Come Out and Slay	4	The Tenements	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Dirty Laundry	4	The Shiny Shilling	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Endgame: The Archbishop's Fate	4	Dryden's Chamber	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+Freshen The Air	4	Troglodyte's Clutch		Named door; exterior not independently documented	0		
+Irestone Inlet	4	Irestone Inlet		Named door; exterior not independently documented	0		
+Proof is in the Poison	4	Vile Apothecary	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Rats in a Cage	4	The Battlemaster's Arenas		Named door; exterior not independently documented	0		
+Repossession	4	Goldstone Manor	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Rest for the Restless	4	Vault of the Restless	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Stand Your Ground	4	The Dragontail Saloon	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+The Bookbinder Rescue	4	The Binder Home	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+The Cloven-jaw Scourge: Caverns of Shaagh	4	Caverns of Shaagh		Named door; exterior not independently documented	0		
+The Covered Culvert	4	The Covered Culvert		Named door; exterior not independently documented	0		
+The Darkness and the Light	4	Temple of Shar		Named door; exterior not independently documented	0		
+The Depths of Darkness	4	Depths of Darkness	House Deneith Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE4	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Depths of Despair	4	Depths of Despair	House Deneith Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE4	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Knife's Edge	4	On the Trail of the Master Thief		Named door; exterior not independently documented	0		
+The Stormreaver Fresco	4	Lordsmarch Bank		Named door; exterior not independently documented	0		
+The Wizard's Labyrinth	4	Darstil's Tower		Named door; exterior not independently documented	0		
+Venn's Trail: Clan Tunnelworm	4	Clan Tunnelworm's Lair	The Waterworks	Static map marker matches exact exterior + label/quest	1	0x41009F99	https://ddonexus.com/Wilderness/The_Waterworks
+Venn's Trail: Venn's Fate	4	Clan Tunnelworm's Lair	The Waterworks	Static map marker matches exact exterior + label/quest	1	0x41009F99	https://ddonexus.com/Wilderness/The_Waterworks
+Whisperdoom's Spawn	4	Outer Splinterskull Fortress	Tangleroot Gorge	Static map marker matches exact exterior + label/quest	1	0x4100A07A	https://ddonexus.com/Wilderness/Tangleroot_Gorge
+Yarkuch's War-plans	4	Outer Splinterskull Fortress	Tangleroot Gorge	Static map marker matches exact exterior + label/quest	1	0x4100A07A	https://ddonexus.com/Wilderness/Tangleroot_Gorge
+A Frosty Reception	5	Bitterspine Palace	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+A Small Problem	5	Mammoth Valley	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Archer Point Defense	5	Archer Point		Named door; exterior not independently documented	0		
+Brood of Flame	5	Fire Caves	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+Combatting Corruption	5	Roots of the Blessed Tree	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Funhouse of Doom	5	The House of Tomfoolery		Named door; exterior not independently documented	0		
+Ghost of a Chance	5	Ghost of a Chance	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+Guard Duty	5	Aboard the 'Sea Witch'		Named door; exterior not independently documented	0		
+Halls of Shan-To-Kor	5	The Halls of Shan-To-Kor		Named door; exterior not independently documented	0		
+Make Believe	5	Viscount Xavier's Tower	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Partycrashers	5	Phiarlan Chapterhouse	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Prove Your Worth	5	Rackam's Trial	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+The Chamber of Insanity	5	Chamber of Insanity	House Kundarak Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE7	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+The Deadly Package: Agent of the Darguul	5	Inner Splinterskull Fortress		Named door; exterior not independently documented	0		
+The Deadly Package: The Stronghold Key	5	Outer Splinterskull Fortress	Tangleroot Gorge	Static map marker matches exact exterior + label/quest	1	0x4100A07A	https://ddonexus.com/Wilderness/Tangleroot_Gorge
+The Depths of Discord	5	Depths of Discord	House Deneith Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE4	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Depths of Doom	5	Depths of Doom	House Deneith Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE4	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Endless Revels	5	Cascading Springs Cottage	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Lair of Summoning	5	Lair of Summoning	House Kundarak Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE7	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+The Legend of the Lost Locket	5	Kelpie Lord's Grotto	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Legend of Two-Toed Tobias	5	The Legend of Two-Toed Tobias	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+The Mystery of Delera's Tomb	5	Delera's Antechamber	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Snitch	5	Golden Wing Side Entrance	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+The Stones Run Red	5	Fire Caves	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+Toil and Trouble	5	Mielikki's Grove		Named door; exterior not independently documented	0		
+Tomb of the Burning Heart	5	Tomb of the Burning Heart	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Crimson Heart	5	Tomb of the Crimson Heart	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Immortal Heart	5	Tomb of the Immortal Heart	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Sanguine Heart	5	Tomb of the Sanguine Heart	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Under the Big Top	5	The Traveling Troubadours	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Wake Me Up Inside	5	Wynwood Hall		Named door; exterior not independently documented	0		
+Witch Hunt	5	Fallmire Woods	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Caged Trolls	6	Emerald Claw's Laboratory		Named door; exterior not independently documented	0		
+Dead Predators	6	The Dead Halls	House Jorasco Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE6	https://ddonexus.com/Map/House_Jorasco_Enclave/Map1
+Devil Assault	6	Market Barracks	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Doom of the Witch-doctor: The Way to Zulkash	6	Outer Splinterskull Fortress	Tangleroot Gorge	Static map marker matches exact exterior + label/quest	1	0x4100A07A	https://ddonexus.com/Wilderness/Tangleroot_Gorge
+Doom of the Witch-doctor: Zulkash, Herald of Woe	6	Inner Splinterskull Fortress		Named door; exterior not independently documented	0		
+Dread Sea Scrolls	6	Northshore Wharves		Named door; exterior not independently documented	0		
+Gladewatch Outpost Defense	6	Gladewatch Outpost		Named door; exterior not independently documented	0		
+Immortality Lessons	6	Duskfall Overlook	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Memory Lapse	6	The Memory Library		Named door; exterior not independently documented	0		
+Mirra's Sleepless Nights	6	Parthilcar Tower Crypt	House Jorasco Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE6	https://ddonexus.com/Map/House_Jorasco_Enclave/Map1
+Needle in a Fey Stack	6	The Treasure Grove	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Purge the Heretics	6	Hidden Chapel	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Quid Pro Quo	6	Bitterspine Palace	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Redwillow's Ruins	6	Redwillow's Ruins	House Jorasco Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE6	https://ddonexus.com/Map/House_Jorasco_Enclave/Map1
+Return to Delera's Tomb	6	Delera's Tomb	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+Ruined Halls	6	Ruined Halls	House Kundarak Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE7	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+The Bloody Crypt	6	The Bloody Crypt	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+The Bounty Hunter	6	Knave's Hollow		Named door; exterior not independently documented	0		
+The Icemount Curse	6	Icemount Lodge	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Iron Mines: Freeing Achka	6	The Iron Mines	Sorrowdusk Isle	Static map marker matches exact exterior + label/quest	1	0x41009EA6	https://ddonexus.com/Wilderness/Sorrowdusk_Isle
+The Iron Mines: Justice for Grust	6	The Iron Mines	Sorrowdusk Isle	Static map marker matches exact exterior + label/quest	1	0x41009EA6	https://ddonexus.com/Wilderness/Sorrowdusk_Isle
+The Knight Who Cried Windmill	6	Saffron Hill	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Price of Freedom	6	Brimstone Boulder Prison		Named door; exterior not independently documented	0		
+The Promise of Fire	6	The Reliquary of Flame	Searing Heights	Static map marker matches exact exterior + label/quest	1	0x4101C984	https://ddonexus.com/Wilderness/Searing_Heights
+The Thornwright	6	The Thornwright's Workshop	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Troglodytes' Get	6	Garl's Tomb	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+Valak's Mausoleum	6	Valak's Mausoleum	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+All Hail the King	7	Bamboo Grove	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Bargain of Blood	7	The Bargain Bazaar	Searing Heights	Static map marker matches exact exterior + label/quest	1	0x4101C984	https://ddonexus.com/Wilderness/Searing_Heights
+Bullywugs and Booby Traps	7	Bullywugs and Booby Traps	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Captive of the Hidden God	7	Journey to the Isle of Dread		Named door; exterior not independently documented	0		
+Free Delera	7	Delera's Tomb	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+Old Grey Garl	7	Garl's Tomb	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+One Dame Thing After Another	7	Hunters Hollow	Court of the Wild Hunt	Static map marker matches exact exterior + label/quest	1	0x41054DA4	https://ddonexus.com/Map/Court_of_the_Wild_Hunt/Map1
+Plundering Pirates' Point	7	Plundering Pirates' Point	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Spiders and Flies	7	Spiders and Flies	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Storm the Beaches	7	Mistral Island		Named door; exterior not independently documented	0		
+The Black Loch	7	The Black Loch		Named door; exterior not independently documented	0		
+The Grey Moon's Den: Extermination	7	Grey Moon's Den	Sorrowdusk Isle	Static map marker matches exact exterior + label/quest	1	0x41009EA6	https://ddonexus.com/Wilderness/Sorrowdusk_Isle
+The Grey Moon's Den: The Trollish Scourge	7	Grey Moon's Den	Sorrowdusk Isle	Static map marker matches exact exterior + label/quest	1	0x41009EA6	https://ddonexus.com/Wilderness/Sorrowdusk_Isle
+The Last Move: The Way to Yarkuch	7	Outer Splinterskull Fortress	Tangleroot Gorge	Static map marker matches exact exterior + label/quest	1	0x4100A07A	https://ddonexus.com/Wilderness/Tangleroot_Gorge
+The Last Move: Yarkuch's Last Stand	7	Inner Splinterskull Fortress		Named door; exterior not independently documented	0		
+The Missing Party	7	Delera's Reliquary	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Stone Crypt Chronicle	7	The Stone Crypt Chronicle	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+The Tide Turns	7	Sentinels Tower	House Deneith Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE4	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Trouble with Tar Pits	7	The Trouble with Tar Pits	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Through the Tulgey Wood	7	Tulgey Wood	Court of the Wild Hunt	Static map marker matches exact exterior + label/quest	1	0x41054DA4	https://ddonexus.com/Map/Court_of_the_Wild_Hunt/Map1
+Trials of the Triceratops	7	Trials of the Triceratops	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Whispers of Return	7	Whispers of Return	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Wild Thing	7	Wild Thing	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+A Light in the Attic	8	On the Trail of the Mysterious Light	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+A Miner Sacrifice	8	Pulstein Mine	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Beneath the City Streets	8	Dead Man's Crossing	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Cold Snap	8	Isles of Agony	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+Ends and Means	8	Schloss Aubrecker - The Return	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+Fall of the Forbidden Temple	8	Fall of the Forbidden Temple	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Locked Away (Part One)	8	Ludendorf Asylum - Main Building	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Locked Away (Part Two)	8	Ludendorf Asylum - Main Building	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Secret of the Slavers' Stockade	8	Slavers' Stockade		Named door; exterior not independently documented	0		
+Slave Pits of the Undercity	8	The Forsaken Temple		Named door; exterior not independently documented	0		
+Snowfall and Sunlight	8	Schloss Mordenheim	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+Special Delivery	8	Ludendorf University	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Spies in the House	8	The Blood Road	House Deneith Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE4	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Body Snatchers	8	Crumbling Tenements	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+The Proper Authorities	8	Schloss Aubrecker - Reception	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+The Temple Outpost: Captives of the Cult	8	The Temple Outpost	Sorrowdusk Isle	Static map marker matches exact exterior + label/quest	1	0x41009EA6	https://ddonexus.com/Wilderness/Sorrowdusk_Isle
+The Temple Outpost: The Libram of the Six	8	The Temple Outpost	Sorrowdusk Isle	Static map marker matches exact exterior + label/quest	1	0x41009EA6	https://ddonexus.com/Wilderness/Sorrowdusk_Isle
+The Wish	8	Temple Pass	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Thrall of the Necromancer	8	Necromancer's Lair	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+ToEE: Air Node	8	Lower Temple of Elemental Evil, Node of Air	Temple Grounds	Static map marker matches exact exterior + label/quest	1	0x41057731	https://ddonexus.com/Map/Temple_Grounds/Map1
+ToEE: Depths of the Temple	8	Temple Depths	Temple Grounds	Static map marker matches exact exterior + label/quest	1	0x41057731	https://ddonexus.com/Map/Temple_Grounds/Map1
+ToEE: Earth Node	8	Lower Temple of Elemental Evil, Node of Earth	Temple Grounds	Static map marker matches exact exterior + label/quest	1	0x41057731	https://ddonexus.com/Map/Temple_Grounds/Map1
+Tomb of the Shadow Lord	8	Tomb of the Shadow Lord	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Zoo Creeper	8	Ludendorf Zoological Gardens	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+Entering the Gate Chamber	9	The Southern Ruins	The Ruins of Threnal	Static map marker matches exact exterior + label/quest	1	0x4102973F	https://ddonexus.com/Map/The_Ruins_of_Threnal/Map1
+Fathom the Depths	9	Ancient Ziggurat	The Red Fens	Static map marker matches exact exterior + label/quest	1	0x4102CEFE	https://ddonexus.com/Wilderness/The_Red_Fens
+Gateway to Khyber	9	Blackheart Encampment		Named door; exterior not independently documented	0		
+Haywire Foundry	9	Haywire Foundry	House Kundarak Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE7	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+Into the Deep	9	The Deeps		Named door; exterior not independently documented	0		
+The Claw of Vulkoor	9	Claw Canyon	The Red Fens	Static map marker matches exact exterior + label/quest	1	0x4102CEFE	https://ddonexus.com/Wilderness/The_Red_Fens
+The Fane of the Six: Cleansing the Temple	9	Sorrowdusk Temple	Sorrowdusk Isle	Static map marker matches exact exterior + label/quest	1	0x41009EA6	https://ddonexus.com/Wilderness/Sorrowdusk_Isle
+The Fane of the Six: Fall of the Prelate	9	Temple Side Entrance	Sorrowdusk Isle	Static map marker matches exact exterior + label/quest	1	0x41009EA6	https://ddonexus.com/Wilderness/Sorrowdusk_Isle
+The Keeper's Sanctuary	9	Keeper's Sanctuary	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Last Stand	9	Refuge of the Ancestors	The Red Fens	Static map marker matches exact exterior + label/quest	1	0x4102CEFE	https://ddonexus.com/Wilderness/The_Red_Fens
+The Library of Threnal	9	Library of Threnal	The Ruins of Threnal	Static map marker matches exact exterior + label/quest	1	0x4102973F	https://ddonexus.com/Map/The_Ruins_of_Threnal/Map1
+The Missing Expedition	9	The Southern Ruins	The Ruins of Threnal	Static map marker matches exact exterior + label/quest	1	0x4102973F	https://ddonexus.com/Map/The_Ruins_of_Threnal/Map1
+The Shadow Crypt	9	The Shadow Crypt	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+White Plume Mountain	9	Beneath White Plume Mountain	The Gatekeepers' Grove	Static map marker matches exact exterior + label/quest	1	0x4104FCEA	https://ddonexus.com/Map/The_Gatekeepers_Grove/Map1
+An Invitation to Dinner	10	Castle Ravenloft	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Bring Me the Head of Ghola-Fan!	10	Ghola Fan's Compound	Restless Isles	Static map marker matches exact exterior + label/quest	1	0x4100A596	https://ddonexus.com/Wilderness/Restless_Isles
+Death House	10	Death House	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Fresh-baked Dreams	10	Old Bonegrinder	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Into the Mists	10	Old Svalich Road		Named door; exterior not independently documented	0		
+Reclamation	10	Mineshaft IV	Ataraxia's Haven	Static map marker matches exact exterior + label/quest	1	0x4100D36E	https://ddonexus.com/Wilderness/Ataraxias_Haven
+Slavers of the Shrieking Mines	10	Shrieking Mines	Restless Isles	Static map marker matches exact exterior + label/quest	1	0x4100A596	https://ddonexus.com/Wilderness/Restless_Isles
+Sykros' Jewel	10	Smuggler's Hollow	Ataraxia's Haven	Static map marker matches exact exterior + label/quest	1	0x4100D36E	https://ddonexus.com/Wilderness/Ataraxias_Haven
+The Chamber of Rahmat	10	Tomb of the Physician	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+A Blood Pact	11	The Sanguine Labyrinth	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+A Long Way to Mushrooms	11	Myconid Cave	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+A Raven at the Door	11	Castle Ravenloft, Servant's Door	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+An Offering of Blood	11	Vulkoor Spiral	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+And the Dead Shall Rise...	11	Spire of Validus	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+Back to the Abyss	11	Evacuated Duergar Forge	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Demon in the Rough	11	Mantol-Derith	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Flocked Together	11	The Gallery of Angels	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+For Want of a Heart	11	On a Goristro's Trail	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+From Beyond the Grave	11	Penitent's Rest	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+Hideous to Behold	11	Karazikar's Maw	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+If It Wasn't For Bad Luck	11	Abandoned Dwarven Temple	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Mad Tea Party	11	Wachterhaus	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Maraud the Mines	11	Firebrand Mines	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+Oath of Vengeance	11	Argynvostholt	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Purge the Fallen Shrine	11	Fallen Shrine	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+Raid the Vulkoorim	11	Vulkoorim Creche	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+Raiding the Raiders	11	Drow Raiders' Camp	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Sealed in Amber	11	The Amber Temple	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Stealing from Sorcere	11	Sorcere	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+The Chamber of Kourush	11	Tomb of the Astrologer	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+The Fetid Wedding	11	Araumycos's Domain	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+The Price of an Egg	11	The Wormwrithings	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Tomb of the Blighted	11	Tomb of the Blighted	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Forbidden	11	Tomb of the Forbidden	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Tormented	11	Tomb of the Tormented	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Unhallowed	11	Tomb of the Unhallowed	The Necropolis	Static map marker matches exact exterior + label/quest	1	0x4100A2D6	https://ddonexus.com/Map/The_Necropolis/Map1
+Tower of Vengeance	11	The Road to Vizeran's Tower	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Against the Demon Queen	12	Court of Lailat	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+Chains of Flame	12	The Burning City	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+Eye Know Whodunnit	12	Crawben Bix's Construction Site		Named door; exterior not independently documented	0		
+Ravens' Bane	12	The Ruins of Berez	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Seizing the Dawn	12	Canyon of the Eternal Sun		Named door; exterior not independently documented	0		
+Sunrise	12	The Abbey of Saint Markovia	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+The Chamber of Raiyum	12	Tomb of the Wizard-King	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+The Final Vintage	12	The Wizard of Wines	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Wrath of the Earth	12	Yester Hill	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+A Cry for Help	13	Rakshasa Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Book Burning	13	Burning Library	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Death Hosts This Banquet	13	Tyrintar's Hall	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Demon Assault	13	Amrath's Anchor		Named door; exterior not independently documented	0		
+Feast or Famine	13	Orc Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Foundation of Discord	13	Aurum Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Oghma's Song	13	The House of Song	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Portal to Below	13	On the Trail of Drow Kidnappers	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Secrets of the Red Wizards	13	The Irithlium	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Seeds of Decay	13	Temple to Moander		Named door; exterior not independently documented	0		
+The Archons' Trial	13	Citadel of the Dawn		Named door; exterior not independently documented	0		
+The Devil's Details	13	The Adamant Spire		Named door; exterior not independently documented	0		
+The House of Gems	13	The Onaglym	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+The Key to the Mythal	13	Ildrannath's Tower	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+The Maze of Madness	13	Minotaur Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+The Safehold	13	The Speculum	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	2	0x4105CCC9 · 0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+The Zulkir's Plan	13	Castle Cormanthor	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	2	0x4105CCC9 · 0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Times Long Past	13	The Temple to Labelas Enoreth	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Trial by Fire	13	Troll Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Voices of the Dead	13	The Burial Glen	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+A Cabal for One	14	Hobgoblin Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Desecrated Temple of Vol	14	Desecrated Temple of Vol	Orchard of the Macabre	Static map marker matches exact exterior + label/quest	1	0x4101F1B7	https://ddonexus.com/Wilderness/Orchard_of_the_Macabre
+Flesh Maker's Laboratory	14	Flesh Maker's Laboratory	Orchard of the Macabre	Static map marker matches exact exterior + label/quest	1	0x4101F1B7	https://ddonexus.com/Wilderness/Orchard_of_the_Macabre
+Ghosts of Perdition	14	Glacial Abyss	Orchard of the Macabre	Static map marker matches exact exterior + label/quest	1	0x4101F1B7	https://ddonexus.com/Wilderness/Orchard_of_the_Macabre
+Gianthold Tor	14	Gianthold Tor		Named door; exterior not independently documented	0		
+Inferno of the Damned	14	Inferno of the Damned	Orchard of the Macabre	Static map marker matches exact exterior + label/quest	1	0x4101F1B7	https://ddonexus.com/Wilderness/Orchard_of_the_Macabre
+Madstone Crater	14	Madstone Crater	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Subversion	14	Secure Storage Facility	The Twelve	Static map marker matches exact exterior + label/quest	1	0x41009FE3	https://ddonexus.com/Map/The_Twelve/Map1
+Tavern Brawl	14	The Portable Hole		Named door; exterior not independently documented	0		
+The Crucible	14	The Crucible	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+The Madness of Crowds	14	Outskirts of Stormreach		Named door; exterior not independently documented	0		
+The Prison of the Planes	14	The Prison of the Planes	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Toxic Treatment	14	Vulkoori Drow Village		Named door; exterior not independently documented	0		
+A Sharn Welcome	15	The Grandview Arms		Named door; exterior not independently documented	0		
+Best Laid Plans	15	Lower Dura		Named door; exterior not independently documented	0		
+Desire in the Dark	15	The Eastern Reaches	Tethyamar Mining Outpost	Static map marker matches exact exterior + label/quest	1	0x410425E1	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+Disciples of Shar	15	Storm Horns Foothills		Named door; exterior not independently documented	0		
+Escape Plan	15	Riverside Camp		Named door; exterior not independently documented	0		
+Fear Factory	15	Blode's Curio Shop	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Graveyard Shift	15	Tethyamar Mineshaft 214S	Tethyamar Mining Outpost	Static map marker matches exact exterior + label/quest	1	0x410425E1	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+In The Flesh	15	Harborview Lofts	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Just Business	15	Dava Gate		Named door; exterior not independently documented	0		
+Litany of the Dead	15	The Black Mausoleum		Named door; exterior not independently documented	0		
+Lost at Sea	15	Beneath the Thunder Sea		Named door; exterior not independently documented	0		
+Ruinous Schemes	15	The Depths - Temple Excavation	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Sinister Storage	15	Creative Objects Storage	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Smash and Burn	15	Boromar Smugglers' Safehouse	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Strike Back	15	Drow Stronghold	Tethyamar Mining Outpost	Static map marker matches exact exterior + label/quest	1	0x410425E1	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+The Same Old Song	15	Club Clawfoot		Named door; exterior not independently documented	0		
+The Wraithcallers	15	Wraithcallers' Temple	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Third Time's a Charm	15	Drow Camp	Tethyamar Mining Outpost	Static map marker matches exact exterior + label/quest	1	0x410425E1	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+Thralls of the Fungus Lord	15	Cogs Fighting Arena	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+To Curse the Sky	15	House Deneith Stronghold		Named door; exterior not independently documented	0		
+A Lesson in Deception	16	Warehouse District	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Army of Shadow	16	Netherese Recruiting Center	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Beyond the Rift	16	The Rift Between Worlds	The Demonweb (Epic)	Static map marker matches exact exterior + label/quest	1	0x41039011	https://ddonexus.com/Wilderness/The_Demonweb_(Epic)
+Blown Deadline	16	The Temple of Kol Korran		Named door; exterior not independently documented	0		
+Friends in Low Places	16	Drainage Culverts	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Let Sleeping Dust Lie	16	Crimson Foot Hive	Vale of Twilight	Static map marker matches exact exterior + label/quest	1	0x4101F8E6	https://ddonexus.com/Wilderness/Vale_of_Twilight
+No Refunds	16	Belgrave's Emporium		Named door; exterior not independently documented	0		
+Order in the Court!	16	Barington Worthridge's Apartment		Named door; exterior not independently documented	0		
+Rainbow in the Dark	16	Den of Obscurity	Vale of Twilight	Static map marker matches exact exterior + label/quest	1	0x4101F8E6	https://ddonexus.com/Wilderness/Vale_of_Twilight
+Reach for the Sky	16	Skyway Odeum		Named door; exterior not independently documented	0		
+Ritual Sacrifice	16	Twilight Canyon	Vale of Twilight	Static map marker matches exact exterior + label/quest	1	0x4101F8E6	https://ddonexus.com/Wilderness/Vale_of_Twilight
+Roll Call	16	Alcorin's Forge - Construct Maintenance	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Running with the Devils	16	Eladrin Stronghold	Vale of Twilight	Static map marker matches exact exterior + label/quest	1	0x4101F8E6	https://ddonexus.com/Wilderness/Vale_of_Twilight
+Scavenger Hunt	16	Sewer Access Point	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Security Detail	16	Abandoned Vaunt Office	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+The Coalescence Chamber	16	To the Fallen Temple	Vale of Twilight	Static map marker matches exact exterior + label/quest	1	0x4101F8E6	https://ddonexus.com/Wilderness/Vale_of_Twilight
+The Hand and the Eyes	16	Hidden Hand Headquarters		Named door; exterior not independently documented	0		
+The Magma Must Flow	16	Malfunctioning Lava Forge	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+The Spinner of Shadows	16	The Spinner's Prison	The Road to Tarath Marad	Static map marker matches exact exterior + label/quest	1	0x41031F9E	https://ddonexus.com/Map/The_Road_to_Tarath_Marad/Map1
+The Thrill of the Hunt	16	Merchant's Townhouse	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Three Paths to Battle	16	Repository of the Eye of Shavarath		Named door; exterior not independently documented	0		
+Through a Mirror Darkly	16	Oldstone Hall	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Enter the Kobold	17	Volcanic Mine	Mount Reysalon	Static map marker matches exact exterior + label/quest	1	0x41029741	https://ddonexus.com/Wilderness/Mount_Reysalon
+Finding Dorris	17	Finding Dorris	Sharn - Cliffside Docks District	Static map marker matches exact exterior + label/quest	1	0x4104B3CC	https://ddonexus.com/Map/Sharn_-_Cliffside_Docks_District/Map1
+Members Only	17	Cloudwrights' Club		Named door; exterior not independently documented	0		
+Monastery of the Scorpion	17	Ancient Monastery	Soami Gardens	Static map marker matches exact exterior + label/quest	1	0x4102973B	https://ddonexus.com/Wilderness/Soami_Gardens
+Outbreak	17	Eveningstar War Hospital	Eveningstar	Static map marker matches exact exterior + label/quest	1	0x410376A9	https://ddonexus.com/Map/Eveningstar/Map2
+Overgrowth	17	Uthe Lodge	Eveningstar	Static map marker matches exact exterior + label/quest	1	0x410376A9	https://ddonexus.com/Map/Eveningstar/Map2
+Prey on the Hunter	17	Dragon Sanctuary	Aussircaex's Valley	Static map marker matches exact exterior + label/quest	1	0x4102974C	https://ddonexus.com/Wilderness/Aussircaexs_Valley
+Safety in Numbers	17	Underlane Neighborhood, Rally Area		Named door; exterior not independently documented	0		
+Soul Survivor	17	Lyrandar Warship	Sharn - Cliffside Docks District	Static map marker matches exact exterior + label/quest	1	0x4104B3CC	https://ddonexus.com/Map/Sharn_-_Cliffside_Docks_District/Map1
+Stealer of Souls	17	Sorjek's Lair	Eerie Forest	Static map marker matches exact exterior + label/quest	1	0x4102973C	https://ddonexus.com/Wilderness/Eerie_Forest
+The Druid's Curse	17	Druid's Deep		Named door; exterior not independently documented	0		
+The Lord of Eyes	17	The Lower Arcanum	The Tower of the Twelve	Static map marker matches exact exterior + label/quest	1	0x4102F662	https://ddonexus.com/Map/The_Tower_of_the_Twelve/Map1
+The Lord of Stone	17	Deep Within Khyber		Named door; exterior not independently documented	0		
+The Offshore Account	17	Davyd Shelby Meeting		Named door; exterior not independently documented	0		
+The Sane Asylum	17	The Embers Asylum	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+The Underlane Assignment	17	Underlane Neighborhood, Investigation Area		Named door; exterior not independently documented	0		
+Thorn and Paw	17	Thorn Hollow		Named door; exterior not independently documented	0		
+A Stay at the Inn	18	The Old Man's Face Inn	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+Detour	18	Greenweald Lane	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+Dream Conspiracy	18	Sunken Parish	The Inspired Quarter	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Inspired_Quarter/Map1
+Enemy of My Enemy	18	Lower City Back Alleys	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Fashion Madness	18	Fashion Show Staging Area		Named door; exterior not independently documented	0		
+Finding the Path	18	Inspiration Center	The Inspired Quarter	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Inspired_Quarter/Map1
+Fred's First Date	18	Fred's First Date		Named door; exterior not independently documented	0		
+Grand Theft Aureon	18	The Tower of Aureon		Named door; exterior not independently documented	0		
+I Dream of Jeets	18	Jeets' Mind		Named door; exterior not independently documented	0		
+Law and Order	18	Plains of Shavarath	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Lost in the Swamp	18	Lost Souls' Swamp	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+Palace of Stone	18	Palace of Stone		Named door; exterior not independently documented	0		
+Paper Trail	18	On the Trail of the Manuscript	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Party 101	18	Hall of the Arcane Arts	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Rest Stop	18	Beckside Castle Ruins	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+Taken in Hand	18	Secret Hidden Hand Base	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Terminal Delirium	18	The Sleeping Spell Inn	The Twelve	Static map marker matches exact exterior + label/quest	1	0x41009FE3	https://ddonexus.com/Map/The_Twelve/Map1
+The Bark and the Blade	18	Mournlands Training Camp	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Devils to Pay	18	Perpetual Bond Student Loan Office	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The End of the Road	18	The Blooded Wood	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+The Evil We Know	18	Basilica of the Dark Six	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Mindsunder	18	Dar Qat Trade Mission	The Inspired Quarter	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Inspired_Quarter/Map1
+Turn the Page	18	Rare Books Room and Environs		Named door; exterior not independently documented	0		
+Vecna Denied	18	The Traveler's Astral Fortress	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Vecna Unleashed	18	Morgrave University Library		Named door; exterior not independently documented	0		
+What Dreams May Come	18	Morgrave University Dormitories	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+A Break In the Ice	19	Mountain Glacier	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+A New Invasion	19	Hall of the Third Legion	Devil Battlefield	Static map marker matches exact exterior + label/quest	1	0x4102AB8A	https://ddonexus.com/Wilderness/Devil_Battlefield
+Bastion of Power	19	The Iron Maw	Devil Battlefield	Static map marker matches exact exterior + label/quest	1	0x4102AB8A	https://ddonexus.com/Wilderness/Devil_Battlefield
+Blown to Bits	19	Armament Storage Facility	House Cannith Manufactury	Static map marker matches exact exterior + label/quest	1	0x410307C3	https://ddonexus.com/Wilderness/House_Cannith_Manufactury
+Breaking the Ranks	19	Netherese Central Camp	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+Genesis Point	19	Genesis Point	Devil Battlefield	Static map marker matches exact exterior + label/quest	1	0x4102AB8A	https://ddonexus.com/Wilderness/Devil_Battlefield
+Lines of Supply	19	Tumblerock Pass	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+Murder By Night	19	Eveningstar War Hospital	Eveningstar	Static map marker matches exact exterior + label/quest	1	0x410376A9	https://ddonexus.com/Map/Eveningstar/Map2
+Power Play	19	Cannith Power Works	House Cannith Manufactury	Static map marker matches exact exterior + label/quest	1	0x410307C3	https://ddonexus.com/Wilderness/House_Cannith_Manufactury
+Reclaiming Memories	19	Forgotten Ruins	Isle of Forgotten Dreams	Static map marker matches exact exterior + label/quest	1	0x4102B923	https://ddonexus.com/Map/Isle_of_Forgotten_Dreams/Map1
+Schemes of the Enemy	19	Syrania Conduit Floor	House Cannith Manufactury	Static map marker matches exact exterior + label/quest	1	0x410307C3	https://ddonexus.com/Wilderness/House_Cannith_Manufactury
+Sins of Attrition	19	Devils' Spine Citadel	Devil Battlefield	Static map marker matches exact exterior + label/quest	1	0x4102AB8A	https://ddonexus.com/Wilderness/Devil_Battlefield
+The Riddle	19	Dank Cave	Eveningstar	Static map marker matches exact exterior + label/quest	1	0x410376A9	https://ddonexus.com/Map/Eveningstar/Map2
+The Tracker's Trap	19	Yarrow Glade	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+The Weapons Shipment	19	Perdition Pass	Devil Battlefield	Static map marker matches exact exterior + label/quest	1	0x4102AB8A	https://ddonexus.com/Wilderness/Devil_Battlefield
+What Goes Up	19	Mountain Glacier	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+Wrath of the Flame	19	Adventurer's Camp	Devil Battlefield	Static map marker matches exact exterior + label/quest	1	0x4102AB8A	https://ddonexus.com/Wilderness/Devil_Battlefield
+A Small Problem	20	Mammoth Valley	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Bargain of Blood	20	The Bargain Bazaar	Searing Heights	Static map marker matches exact exterior + label/quest	1	0x4101C984	https://ddonexus.com/Wilderness/Searing_Heights
+Funhouse of Doom	20	The House of Tomfoolery		Named door; exterior not independently documented	0		
+Partycrashers	20	Phiarlan Chapterhouse	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+The Snitch	20	Golden Wing Side Entrance	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+The Tide Turns	20	Sentinels Tower	House Deneith Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE4	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+Under the Big Top	20	The Traveling Troubadours	House Phiarlan Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE5	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+An Offering of Blood	21	Vulkoor Spiral	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+Another Man's Treasure	21	Stormreach Dump		Named door; exterior not independently documented	0		
+Caged Beast	21	Shunned Cavern	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Devil Assault	21	Market Barracks	The Marketplace	Static map marker matches exact exterior + label/quest	1	0x41009FE1	https://ddonexus.com/Map/The_Marketplace/Map1
+Fathom the Depths	21	Ancient Ziggurat	The Red Fens	Static map marker matches exact exterior + label/quest	1	0x4102CEFE	https://ddonexus.com/Wilderness/The_Red_Fens
+Impossible Demands	21	Midler Farmhouse	The King's Forest	Static map marker matches exact exterior + label/quest	1	0x41036C5A	https://ddonexus.com/Map/The_Kings_Forest/Map1
+Kind of a Big Deal	21	Mondo Valley		Named door; exterior not independently documented	0		
+Obstructing the Orcs	21	Orc Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Spies in the House	21	The Blood Road	House Deneith Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE4	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Battle for Eveningstar	21	Eveningstar		Named door; exterior not independently documented	0		
+The Bugbear Bandits	21	Bugbear Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+The Claw of Vulkoor	21	Claw Canyon	The Red Fens	Static map marker matches exact exterior + label/quest	1	0x4102CEFE	https://ddonexus.com/Wilderness/The_Red_Fens
+The Hobgoblin Horde	21	Hobgoblin Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+The Last Stand	21	Refuge of the Ancestors	The Red Fens	Static map marker matches exact exterior + label/quest	1	0x4102CEFE	https://ddonexus.com/Wilderness/The_Red_Fens
+The Lost Thread	21	Abandoned Temple	The King's Forest	Static map marker matches exact exterior + label/quest	1	0x41036C5A	https://ddonexus.com/Map/The_Kings_Forest/Map1
+The Spinner of Shadows	21	The Spinner's Prison	The Road to Tarath Marad	Static map marker matches exact exterior + label/quest	1	0x41031F9E	https://ddonexus.com/Map/The_Road_to_Tarath_Marad/Map1
+The Unquiet Graves	21	Deep Glen Graveyard	The King's Forest	Static map marker matches exact exterior + label/quest	1	0x41036C5A	https://ddonexus.com/Map/The_Kings_Forest/Map1
+Treasure Hunt	21	The Treasury	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Violent Delights	21	Gnoll Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Watch Your Step	21	Kobold Caves	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Against the Demon Queen	22	Court of Lailat	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+Chains of Flame	22	The Burning City	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+Don't Drink the Water	22	The Eveningstar Well	Eveningstar	Static map marker matches exact exterior + label/quest	1	0x410376A9	https://ddonexus.com/Map/Eveningstar/Map2
+Haywire Foundry	22	Haywire Foundry	House Kundarak Enclave	Static map marker matches exact exterior + label/quest	1	0x41009FE7	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+In The Belly of the Beast	22	Secret Caverns	The Underdark (Epic)	Static map marker matches exact exterior + label/quest	1	0x41037AED	https://ddonexus.com/Wilderness/The_Underdark_(Epic)
+The Chamber of Raiyum	22	Tomb of the Wizard-King	Sands of Menechtarun	Static map marker matches exact exterior + label/quest	1	0x4100B6AB	https://ddonexus.com/Wilderness/Sands_of_Menechtarun
+The House of Broken Chains	22	House Avithoul	Sschindylryn (Epic)	Static map marker matches exact exterior + label/quest	1	0x41038D88	https://ddonexus.com/Wilderness/Sschindylryn_(Epic)
+The House of Death Undone	22	House Szind	Sschindylryn (Epic)	Static map marker matches exact exterior + label/quest	1	0x41038D88	https://ddonexus.com/Wilderness/Sschindylryn_(Epic)
+The House of Rusted Blades	22	House Dun'Robar	Sschindylryn (Epic)	Static map marker matches exact exterior + label/quest	1	0x41038D88	https://ddonexus.com/Wilderness/Sschindylryn_(Epic)
+The Portal Opens	22	Sschindylryn Ziggurat	Sschindylryn (Epic)	Static map marker matches exact exterior + label/quest	1	0x41038D88	https://ddonexus.com/Wilderness/Sschindylryn_(Epic)
+Total Chaos	22	Temple of Evil Chaos	The Borderlands	Static map marker matches exact exterior + label/quest	1	0x4104C5F5	https://ddonexus.com/Wilderness/The_Borderlands
+Endgame: Marguerite	23	Eastern Catacombs	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+Endgame: The Archbishop's Fate	23	Dryden's Chamber	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+Memory Lapse	23	The Memory Library		Named door; exterior not independently documented	0		
+Outbreak	23	Eveningstar War Hospital	Eveningstar	Static map marker matches exact exterior + label/quest	1	0x410376A9	https://ddonexus.com/Map/Eveningstar/Map2
+Overgrowth	23	Uthe Lodge	Eveningstar	Static map marker matches exact exterior + label/quest	1	0x410376A9	https://ddonexus.com/Map/Eveningstar/Map2
+Reclaiming the Rift	23	The Rift Between Worlds	The Demonweb (Epic)	Static map marker matches exact exterior + label/quest	1	0x41039011	https://ddonexus.com/Wilderness/The_Demonweb_(Epic)
+Return to the Sanctuary	23	The Sanctuary	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+Setting the Wards: The Lower Cathedral	23	Lower Cathedral	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+Setting the Wards: The Patriarchs' Crypt	23	The Patriarch's Crypt		Named door; exterior not independently documented	0		
+The Crypt of Gerard Dryden	23	Dryden Family Tomb	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+The Deal and the Demon	23	The Realm of Ruin	The Demonweb (Epic)	Static map marker matches exact exterior + label/quest	1	0x41039011	https://ddonexus.com/Wilderness/The_Demonweb_(Epic)
+The Friar's Niece	23	The Sanctuary	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+The Old Archives	23	Library Archives	The Catacombs	Static map marker matches exact exterior + label/quest	1	0x41009FC5	https://ddonexus.com/Map/The_Catacombs/Map1
+Trial By Fury	23	The Domain of Lord Grulemith	The Demonweb (Epic)	Static map marker matches exact exterior + label/quest	1	0x41039011	https://ddonexus.com/Wilderness/The_Demonweb_(Epic)
+A Cabal for One	24	Hobgoblin Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+A Cry for Help	24	Rakshasa Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+A Stay at the Inn	24	The Old Man's Face Inn	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+Detour	24	Greenweald Lane	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+Feast or Famine	24	Orc Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Foundation of Discord	24	Aurum Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Gianthold Tor	24	Gianthold Tor		Named door; exterior not independently documented	0		
+Lost in the Swamp	24	Lost Souls' Swamp	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+Madstone Crater	24	Madstone Crater	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Rest Stop	24	Beckside Castle Ruins	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+The Crucible	24	The Crucible	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+The End of the Road	24	The Blooded Wood	The High Road	Static map marker matches exact exterior + label/quest	1	0x41039D05	https://ddonexus.com/Wilderness/The_High_Road
+The Maze of Madness	24	Minotaur Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+The Prison of the Planes	24	The Prison of the Planes	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Trial by Fire	24	Troll Lair	Ruins of Gianthold	Static map marker matches exact exterior + label/quest	1	0x4100CB9F	https://ddonexus.com/Wilderness/Ruins_of_Gianthold
+Ghost of a Chance	25	Ghost of a Chance	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+Old Grey Garl	25	Garl's Tomb	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+Precious Cargo	25	Precious Cargo	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+Prove Your Worth	25	Rackam's Trial	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+The Legend of Two-Toed Tobias	25	The Legend of Two-Toed Tobias	Three-Barrel Cove	Static map marker matches exact exterior + label/quest	1	0x4100A072	https://ddonexus.com/Wilderness/Three-Barrel_Cove
+A Lesson in Deception	26	Warehouse District	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Army of Shadow	26	Netherese Recruiting Center	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Friends in Low Places	26	Drainage Culverts	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Terminal Delirium	26	The Sleeping Spell Inn	The Twelve	Static map marker matches exact exterior + label/quest	1	0x41009FE3	https://ddonexus.com/Map/The_Twelve/Map1
+The Thrill of the Hunt	26	Merchant's Townhouse	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+Through a Mirror Darkly	26	Oldstone Hall	Wheloon Prison	Static map marker matches exact exterior + label/quest	1	0x4103C04D	https://ddonexus.com/Wilderness/Wheloon_Prison
+A Break In the Ice	27	Mountain Glacier	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+Breaking the Ranks	27	Netherese Central Camp	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+Free Delera	27	Delera's Tomb	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+Lines of Supply	27	Tumblerock Pass	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+Return to Delera's Tomb	27	Delera's Tomb	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Missing Party	27	Delera's Reliquary	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Mystery of Delera's Tomb	27	Delera's Antechamber	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Promise of Fire	27	The Reliquary of Flame	Searing Heights	Static map marker matches exact exterior + label/quest	1	0x4101C984	https://ddonexus.com/Wilderness/Searing_Heights
+The Tracker's Trap	27	Yarrow Glade	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+Thrall of the Necromancer	27	Necromancer's Lair	Delera's Graveyard	Static map marker matches exact exterior + label/quest	1	0x4100A074	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+What Goes Up	27	Mountain Glacier	The Storm Horns	Static map marker matches exact exterior + label/quest	1	0x4103D447	https://ddonexus.com/Wilderness/The_Storm_Horns
+Toil and Trouble	28	Mielikki's Grove		Named door; exterior not independently documented	0		
+Desecrated Temple of Vol	29	Desecrated Temple of Vol	Orchard of the Macabre	Static map marker matches exact exterior + label/quest	1	0x4101F1B7	https://ddonexus.com/Wilderness/Orchard_of_the_Macabre
+Flesh Maker's Laboratory	29	Flesh Maker's Laboratory	Orchard of the Macabre	Static map marker matches exact exterior + label/quest	1	0x4101F1B7	https://ddonexus.com/Wilderness/Orchard_of_the_Macabre
+Ghosts of Perdition	29	Glacial Abyss	Orchard of the Macabre	Static map marker matches exact exterior + label/quest	1	0x4101F1B7	https://ddonexus.com/Wilderness/Orchard_of_the_Macabre
+Inferno of the Damned	29	Inferno of the Damned	Orchard of the Macabre	Static map marker matches exact exterior + label/quest	1	0x4101F1B7	https://ddonexus.com/Wilderness/Orchard_of_the_Macabre
+Subversion	30	Secure Storage Facility	The Twelve	Static map marker matches exact exterior + label/quest	1	0x41009FE3	https://ddonexus.com/Map/The_Twelve/Map1
+The Devil's Details	30	The Adamant Spire		Named door; exterior not independently documented	0		
+A Raven at the Door	31	Castle Ravenloft, Servant's Door	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Death House	31	Death House	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Desire in the Dark	31	The Eastern Reaches	Tethyamar Mining Outpost	Static map marker matches exact exterior + label/quest	1	0x410425E1	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+Fresh-baked Dreams	31	Old Bonegrinder	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Graveyard Shift	31	Tethyamar Mineshaft 214S	Tethyamar Mining Outpost	Static map marker matches exact exterior + label/quest	1	0x410425E1	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+Into the Mists	31	Old Svalich Road		Named door; exterior not independently documented	0		
+Mad Tea Party	31	Wachterhaus	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Oath of Vengeance	31	Argynvostholt	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Ravens' Bane	31	The Ruins of Berez	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Sealed in Amber	31	The Amber Temple	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Strike Back	31	Drow Stronghold	Tethyamar Mining Outpost	Static map marker matches exact exterior + label/quest	1	0x410425E1	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+Sunrise	31	The Abbey of Saint Markovia	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+The Final Vintage	31	The Wizard of Wines	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Third Time's a Charm	31	Drow Camp	Tethyamar Mining Outpost	Static map marker matches exact exterior + label/quest	1	0x410425E1	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+A Frosty Reception	32	Bitterspine Palace	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+An Invitation to Dinner	32	Castle Ravenloft	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Back to Basics	32	Ruined Tower Basement	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Best Laid Plans	32	Lower Dura		Named door; exterior not independently documented	0		
+Blown Deadline	32	The Temple of Kol Korran		Named door; exterior not independently documented	0		
+Combatting Corruption	32	Roots of the Blessed Tree	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Danger at Dunwater	32	Lizardfolk Lair	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Down You Go	32	Hole in the Ground	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Dread Sea Scrolls	32	Northshore Wharves		Named door; exterior not independently documented	0		
+Eye Know Whodunnit	32	Crawben Bix's Construction Site		Named door; exterior not independently documented	0		
+Finding Dorris	32	Finding Dorris	Sharn - Cliffside Docks District	Static map marker matches exact exterior + label/quest	1	0x4104B3CC	https://ddonexus.com/Map/Sharn_-_Cliffside_Docks_District/Map1
+Heart of the Problem	32	Abandoned Mine Shaft	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+House of Pain	32	Callestan		Named door; exterior not independently documented	0		
+Housekeeping	32	Hut from Beyond	The Harbor	Static map marker matches exact exterior + label/quest	1	0x41009FE2	https://ddonexus.com/Map/The_Harbor/Map1
+Immortality Lessons	32	Duskfall Overlook	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Just Business	32	Dava Gate		Named door; exterior not independently documented	0		
+Make Believe	32	Viscount Xavier's Tower	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Members Only	32	Cloudwrights' Club		Named door; exterior not independently documented	0		
+Needle in a Fey Stack	32	The Treasure Grove	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+No Refunds	32	Belgrave's Emporium		Named door; exterior not independently documented	0		
+One Dame Thing After Another	32	Hunters Hollow	Court of the Wild Hunt	Static map marker matches exact exterior + label/quest	1	0x41054DA4	https://ddonexus.com/Map/Court_of_the_Wild_Hunt/Map1
+Reach for the Sky	32	Skyway Odeum		Named door; exterior not independently documented	0		
+Rest for the Night	32	Campsite	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+Roll Call	32	Alcorin's Forge - Construct Maintenance	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Rosemary's Ballad	32	Hargrove Family Farm	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+Ruinous Schemes	32	The Depths - Temple Excavation	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Scavenger Hunt	32	Sewer Access Point	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Security Detail	32	Abandoned Vaunt Office	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Smash and Burn	32	Boromar Smugglers' Safehouse	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Soul Survivor	32	Lyrandar Warship	Sharn - Cliffside Docks District	Static map marker matches exact exterior + label/quest	1	0x4104B3CC	https://ddonexus.com/Map/Sharn_-_Cliffside_Docks_District/Map1
+Swim at Your Own Risk	32	Thousand Teeth's Lair	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+The Endless Revels	32	Cascading Springs Cottage	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Final Enemy	32	Sahuagin Fortress	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+The Haunting of Saltmarsh	32	The Haunted House	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+The Hijacked Haul	32	Marsh Shipwreck	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+The Home of Memory	32	Sepulchre of the Ancients	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+The Icemount Curse	32	Icemount Lodge	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Knight Who Cried Windmill	32	Saffron Hill	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Legend of the Lost Locket	32	Kelpie Lord's Grotto	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Magma Must Flow	32	Malfunctioning Lava Forge	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+The Offshore Account	32	Davyd Shelby Meeting		Named door; exterior not independently documented	0		
+The Sacred Bounty	32	Derelict Temple of Arawei	The Cerulean Hills	Static map marker matches exact exterior + label/quest	1	0x4100C93D	https://ddonexus.com/Wilderness/The_Cerulean_Hills
+The Thornwright	32	The Thornwright's Workshop	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+The Underlane Assignment	32	Underlane Neighborhood, Investigation Area		Named door; exterior not independently documented	0		
+The Wraithcallers	32	Wraithcallers' Temple	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Thralls of the Fungus Lord	32	Cogs Fighting Arena	The Cogs	Static map marker matches exact exterior + label/quest	1	0x41047CC8	https://ddonexus.com/Wilderness/The_Cogs
+Through the Tulgey Wood	32	Tulgey Wood	Court of the Wild Hunt	Static map marker matches exact exterior + label/quest	1	0x41054DA4	https://ddonexus.com/Map/Court_of_the_Wild_Hunt/Map1
+Under the Cover of Darkness	32	On the Trail of the Smugglers		Named door; exterior not independently documented	0		
+Wake Me Up Inside	32	Wynwood Hall		Named door; exterior not independently documented	0		
+What Sleeps Below	32	Crabbers' Cove	Saltmarsh	Static map marker matches exact exterior + label/quest	1	0x41053C06	https://ddonexus.com/Wilderness/Saltmarsh
+White Plume Mountain	32	Beneath White Plume Mountain	The Gatekeepers' Grove	Static map marker matches exact exterior + label/quest	1	0x4104FCEA	https://ddonexus.com/Map/The_Gatekeepers_Grove/Map1
+Witch Hunt	32	Fallmire Woods	The Feywild	Static map marker matches exact exterior + label/quest	1	0x410519A7	https://ddonexus.com/Wilderness/The_Feywild
+Wrath of the Earth	32	Yester Hill	The Land of Barovia	Static map marker matches exact exterior + label/quest	1	0x41045105	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+All Hail the King	33	Bamboo Grove	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Bullywugs and Booby Traps	33	Bullywugs and Booby Traps	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Plundering Pirates' Point	33	Plundering Pirates' Point	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Spiders and Flies	33	Spiders and Flies	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+The Stone Crypt Chronicle	33	The Stone Crypt Chronicle	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+The Trouble with Tar Pits	33	The Trouble with Tar Pits	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Trials of the Triceratops	33	Trials of the Triceratops	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Whispers of Return	33	Whispers of Return	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Wild Thing	33	Wild Thing	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Catastrophe	34	On the Trail of the \qDragon\q		Named door; exterior not independently documented	0		
+Enemy of My Enemy	34	Lower City Back Alleys	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Fall of the Forbidden Temple	34	Fall of the Forbidden Temple	Isle of Dread	Static map marker matches exact exterior + label/quest	1	0x4105578A	https://ddonexus.com/Wilderness/Isle_of_Dread
+Grand Theft Aureon	34	The Tower of Aureon		Named door; exterior not independently documented	0		
+Law and Order	34	Plains of Shavarath	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Paper Trail	34	On the Trail of the Manuscript	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Party 101	34	Hall of the Arcane Arts	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Rats in a Cage	34	The Battlemaster's Arenas		Named door; exterior not independently documented	0		
+Taken in Hand	34	Secret Hidden Hand Base	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Bark and the Blade	34	Mournlands Training Camp	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Devils to Pay	34	Perpetual Bond Student Loan Office	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Evil We Know	34	Basilica of the Dark Six	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Knife's Edge	34	On the Trail of the Master Thief		Named door; exterior not independently documented	0		
+The Wizard's Labyrinth	34	Darstil's Tower		Named door; exterior not independently documented	0		
+ToEE: Air Node	34	Lower Temple of Elemental Evil, Node of Air	Temple Grounds	Static map marker matches exact exterior + label/quest	1	0x41057731	https://ddonexus.com/Map/Temple_Grounds/Map1
+ToEE: Depths of the Temple	34	Temple Depths	Temple Grounds	Static map marker matches exact exterior + label/quest	1	0x41057731	https://ddonexus.com/Map/Temple_Grounds/Map1
+ToEE: Earth Node	34	Lower Temple of Elemental Evil, Node of Earth	Temple Grounds	Static map marker matches exact exterior + label/quest	1	0x41057731	https://ddonexus.com/Map/Temple_Grounds/Map1
+Turn the Page	34	Rare Books Room and Environs		Named door; exterior not independently documented	0		
+Vecna Denied	34	The Traveler's Astral Fortress	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Vecna Unleashed	34	Morgrave University Library		Named door; exterior not independently documented	0		
+What Dreams May Come	34	Morgrave University Dormitories	Morgrave University - Upper Commons	Static map marker matches exact exterior + label/quest	1	0x41058ADD	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Book Burning	35	Burning Library	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Death Hosts This Banquet	35	Tyrintar's Hall	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Oghma's Song	35	The House of Song	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Portal to Below	35	On the Trail of Drow Kidnappers	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Secrets of the Red Wizards	35	The Irithlium	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Sleeping with the Fishes	35	Stormreach Fish Market		Named door; exterior not independently documented	0		
+The Covered Culvert	35	The Covered Culvert		Named door; exterior not independently documented	0		
+The Darkness and the Light	35	Temple of Shar		Named door; exterior not independently documented	0		
+The House of Gems	35	The Onaglym	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+The Key to the Mythal	35	Ildrannath's Tower	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+The Safehold	35	The Speculum	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	2	0x4105CCC9 · 0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+The Zulkir's Plan	35	Castle Cormanthor	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	2	0x4105CCC9 · 0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Times Long Past	35	The Temple to Labelas Enoreth	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+Voices of the Dead	35	The Burial Glen	Ruins of Myth Drannor	Static map marker matches exact exterior + label/quest	1	0x4105CE26	https://ddonexus.com/Wilderness/Ruins_of_Myth_Drannor
+A Light in the Attic	36	On the Trail of the Mysterious Light	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+A Miner Sacrifice	36	Pulstein Mine	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Beneath the City Streets	36	Dead Man's Crossing	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Cold Snap	36	Isles of Agony	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+Ends and Means	36	Schloss Aubrecker - The Return	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+Locked Away (Part One)	36	Ludendorf Asylum - Main Building	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Locked Away (Part Two)	36	Ludendorf Asylum - Main Building	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Snowfall and Sunlight	36	Schloss Mordenheim	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+Special Delivery	36	Ludendorf University	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+The Body Snatchers	36	Crumbling Tenements	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+The Proper Authorities	36	Schloss Aubrecker - Reception	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+The Wish	36	Temple Pass	Lamordia	Static map marker matches exact exterior + label/quest	2	0x4105F903 · 0x4105F904	https://ddonexus.com/Wilderness/Lamordia
+Zoo Creeper	36	Ludendorf Zoological Gardens	Lamordia	Static map marker matches exact exterior + label/quest	1	0x4105F903	https://ddonexus.com/Wilderness/Lamordia
+A Blood Pact	37	The Sanguine Labyrinth	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+A Long Way to Mushrooms	37	Myconid Cave	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Back to the Abyss	37	Evacuated Duergar Forge	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Demon in the Rough	37	Mantol-Derith	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Flocked Together	37	The Gallery of Angels	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+For Want of a Heart	37	On a Goristro's Trail	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Hideous to Behold	37	Karazikar's Maw	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+If It Wasn't For Bad Luck	37	Abandoned Dwarven Temple	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Raiding the Raiders	37	Drow Raiders' Camp	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Stealing from Sorcere	37	Sorcere	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+The Fetid Wedding	37	Araumycos's Domain	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+The Price of an Egg	37	The Wormwrithings	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake
+Tower of Vengeance	37	The Road to Vizeran's Tower	The Darklake	Static map marker matches exact exterior + label/quest	1	0x41061D6C	https://ddonexus.com/Wilderness/The_Darklake

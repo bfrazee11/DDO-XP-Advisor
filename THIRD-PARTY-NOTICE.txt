@@ -17,3 +17,7 @@ with source URL per record. No map art or site layout is included.
 QuestLocations.tsv and QuestBestowerAudit.tsv: factual DDO Nexus individual quest
 Bestowed By, Found In and Destination Area fields, supplemented by exact-tier
 saga Given by and Found in tables; source URLs are included.
+
+StaticMaps.txt and tools/MapEntranceUpdates.tsv include factual public map IDs,
+area IDs, normalized entrance marker positions and individual DDO Nexus source
+URLs. No map artwork, HTML, or Mapster cache records are redistributed.

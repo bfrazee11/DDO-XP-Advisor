@@ -1,10 +1,27 @@
-# DDO XP Advisor 0.1.16 – Dungeon Helper 5
+# DDO XP Advisor 0.1.18 – Dungeon Helper 5
 
 <!-- xp-advisor-release-docs -->
 **[Download signed plugin](https://github.com/bfrazee11/DDO-XP-Advisor/releases/latest)** | [Release notes](RELEASE-NOTES.md) | [Release history](release-notes/)
 
 
-Download the signed community ZIP from the latest release and install it through Dungeon Helper 5.
+DDO XP Advisor is a community plugin for Dungeon Helper 5 that helps you find efficient quests, track XP and navigate to quest givers and entrances. Download the signed community ZIP from the latest release and install it through Dungeon Helper 5. Existing settings and session history are preserved when updating.
+
+## 0.1.18 - Public-area and wilderness entrance map expansion
+
+- Cross-referenced 278 previously named but unmapped quest-level entrances against DDO Nexus public and wilderness map markers. 168 now have sourced map estimates, bringing the original 597-record audit to 487 mapped and 110 still unresolved. See [MapEntranceUpdates.tsv](tools/MapEntranceUpdates.tsv) for exact source, map image/area identity and marker coordinates.
+- Added 26 area/map sheets and 131 yellow entrance points; additionally mapped two independently identified Saltmarsh interaction points (Hole in the Ground and Campsite). No unknown doorway names were invented.
+- Includes the Harbor, Marketplace, Korthos Village, House enclaves, Barovia, Catacombs, Necropolis, Delera's Graveyard, Morgrave University and more. Exact quest-specific references pick the correct Castle Ravenloft door.
+- New map sheets require both the live image ID and the exact area ID; some areas share images. Public-hub entrance markers do not masquerade as NPC pickup positions unless the giver name matches. Live and verified saved positions still take priority.
+- The full [KnownDoorwayAudit.tsv](tools/KnownDoorwayAudit.tsv) includes an additional 31 same-name quest-tier candidates via the existing shared-entrance resolver; these are not independent live tier confirmations. No guessed geometry, eligibility checks, 3D pathing or changes to XP tracking.
+
+## 0.1.17 - Saltmarsh and Korthos navigation
+
+- Recognizes Saltmarsh and the Snapping Line Inn as separate areas and resolves exact portal destination references, including nested reference fields.
+- Corrects known Korthos village entrance areas for Heyton's Rest and The Cannith Crystal. Adds documented return links from Korthos Island to the village and Saltmarsh to the inn.
+- Can inspect selected generic doors for exact destination evidence; generic door names alone are not valid destinations. Does not confuse an unverified dungeon label with a public travel area.
+- Manually confirmed exits and entrances can give an estimated bearing on the same indoor map image across cells. Exact live or saved positions still take priority. If the inn exit does not expose usable metadata, use Save exit to Saltmarsh here at the actual outside doorway once.
+- Removed the separate Run History tab. Session XP and its saved session history remain; completed-run data still supports XP/min estimates.
+- Audited 597 already-named entrance records and 215 existing static doorway markers. See [KnownDoorwayAudit.tsv](tools/KnownDoorwayAudit.tsv). No unknown entrances or positions have been invented. Live game testing remains necessary.
 
 ## 0.1.16 – Expanded quest-giver and destination references
 
@@ -64,7 +81,7 @@ Download the signed community ZIP from the latest release and install it through
 
 - Arrow bearings interpolate per rendered frame on the shortest angular arc, including the 180-degree boundary. Target changes, missing headings, arrival and long frame gaps immediately reset smoothing. While guiding, SDK heading polls wait 80 ms rather than 200 ms; normal map/object scan caching remains in place. This smooths discrete reported headings but cannot recover measurements the SDK does not expose. Settings: Smooth arrow rotation (default on), Arrow smoothing (default 120 ms, 25–300 ms).
 - A physical teleport destination match now outranks a nearby display marker. Close to a known estimated entrance, a bounded full-entity lookup attempts to refine its coordinates. Unverified local marker positions are labeled as estimates rather than automatically saved as verified. If an arrow still points slightly left, positive Close entrance trim rotates only the quest-entrance arrow right, fading out between 10 and 25 world units (default 0; no assumed universal bias). At the actual doorway, use Correct entrance position here to save a manually confirmed point on that map; this takes priority over live object origins. No 3D navigation.
-- Supports native Dungeon Helper 5 updates from signed GitHub releases.
+- Supports native Dungeon Helper 5 updates through signed GitHub releases. Older installations without an update source may need a one-time manual installation. MIT license applies to project-authored code; see [THIRD-PARTY-NOTICE.txt](THIRD-PARTY-NOTICE.txt).
 
 ## 0.1.9 completion filter fix
 
@@ -96,8 +113,11 @@ QuestFreeToPlay.tsv: 129 quest-level confirmations, from the DDO Wiki free-quest
 - Selection starts guidance to the giver before acceptance and the entrance after acceptance. Already accepted quests never show the giver arrow. Reopen the journal if the acceptance event is stale. Arrows are direct bearings, not obstacle-avoiding routes; no 3D draws or automated movement.
 - Live, matching-map SDK NPC and portal data takes priority, then verified saved coordinates, then static/cache estimates. A direct area connection may guide you into the correct map first. When a quest is bestowed at its entrance a matching static exterior door can serve as an estimated pickup point.
 - Exact current map image/area IDs outrank stale social location (for example "Harbor" while actually inside Cerulean Hills).
-- StaticMaps.txt: 215 yellow entrance markers in 52 map images from 39 wilderness areas, including the Cerulean Hills Abandoned Mine Shaft. Cerulean Hills projection was calibrated against 16 matching points from the user's Mapster cache. Other sheets use SDK map pixel offsets and scale and remain unverified estimates. Not every quest, wilderness or public hub is covered. In particular Barovia heroic/legendary, King's Forest epic and Wheloon epic were not retrieved. Public hubs use the live/cache/name resolver and verified saved points.
+- StaticMaps.txt: 346 yellow entrance markers and 2 documented interaction estimates on 78 area/map sheets (77 distinct image IDs), including public hubs and wilderness areas. New sheets store exact area IDs as well as image IDs. Cerulean Hills projection was calibrated against 16 matching points from a local Mapster cache. Other sheets use SDK map pixel offsets and scale and remain map-based estimates. Not every quest, wilderness, area transition or public hub is covered. Unresolved doorways use the live/cache/name resolver and verified saved points.
 - QuestEntrances.tsv: 154 named exterior entrance entries for 152 quests across 27 wilderness areas. QuestLocations.tsv: 597 exact quest-level references to giver or entrance names, including hub quests; 544 have NPC names, 527 have destination labels. Sources include individual quest pages and exact-tier saga Given by tables. DDO Nexus maps are referenced by name/marker coordinates, not artwork.
 - Optional read-only locally cached Mapster area JSON adapter. Uses the sibling Mapster plugin's collector/areas cache and LocalAppData paths; fallback %LocalAppData%\DDO XP Advisor\MapsterCache\areas. No Mapster software, private APIs, map artwork, or runtime network access. If there is no verified position or usable estimate, the overlay explains why; no guessed route. Use Correct entrance position here and Confirm entrance position for future visits.
 - Resizable Advisor, mini and navigation windows; independent giver, entrance and area arrow colors; size, opacity, font scaling, heading/mirror calibration.
 
+## Credits and disclaimer
+
+Quest, XP and map reference data are credited to DDO Nexus, DDO Wiki and Standing Stone Games, with additional sources listed above and in [THIRD-PARTY-NOTICE.txt](THIRD-PARTY-NOTICE.txt). This plugin was developed with AI assistance. Data may be incomplete or inaccurate; feedback is welcome.

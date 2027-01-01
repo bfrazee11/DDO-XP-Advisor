@@ -1,0 +1,169 @@
+Quest	Level	Prior known entrance	Verified exterior	Mapped doorway	Map image ID	Area ID	Left percent	Top percent	Match evidence	Map source
+Heyton's Rest	1	Heyton Family Crypt	Korthos Village	Heyton Family Crypt	0x41029274	0x7000B568	9.67	56.505	Exact yellow entrance label	https://ddonexus.com/Map/Korthos_Village/Map1
+The Cannith Crystal	1	Korthos Hall	Korthos Village	Korthos Hall	0x41029274	0x7000B568	47.38	63.368	Exact yellow entrance label	https://ddonexus.com/Map/Korthos_Village/Map1
+The Storehouse's Secret	1	Village Storehouse	Korthos Village	Village Storehouse	0x41029274	0x7000B568	41.289	44.664	Exact yellow entrance label	https://ddonexus.com/Map/Korthos_Village/Map1
+Arachnophobia	2	Jorn Family Crypt	The Harbor	Jorn Family Crypt	0x41009FE2	0x700029A2	59.234	49.079	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Bringing the Light	2	Gamblers' Den	The Harbor	Gamblers' Den	0x41009FE2	0x700029A2	49.864	74.541	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Durk's Got A Secret	2	Den of the Kobold Brothers	The Harbor	Den of the Kobold Brothers	0x41009FE2	0x700029A2	54.203	36.699	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Garrison's Missing Pack	2	The Scavenger's Warren	The Harbor	The Scavenger's Warren	0x41009FE2	0x700029A2	41.505	42.749	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Haverdasher	2	Eyegouger's Basement	The Harbor	Eyegouger's Basement	0x41009FE2	0x700029A2	57.233	50.588	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Information is Key	2	Osgood's Basement	The Harbor	Osgood's Basement	0x41009FE2	0x700029A2	60.557	35.909	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Protect Baudry's Interests	2	Cartamon's Shipping Warehouse	The Harbor	Cartamon's Shipping Warehouse	0x41009FE2	0x700029A2	57.223	81.664	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Recovering the Lost Tome	2	Fallowcrest Library	The Harbor	Fallowcrest Library	0x41009FE2	0x700029A2	54.326	52.154	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Retrieve the Stolen Goods	2	Hazadill's Shipping Warehouse	The Harbor	Hazadill's Shipping Warehouse	0x41009FE2	0x700029A2	59.812	83.774	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Stealthy Repossession	2	Cultists' Shrine	The Harbor	Cultists' Shrine	0x41009FE2	0x700029A2	40.794	80.116	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Stop Hazadill's Shipment	2	Hazadill's Shipping Warehouse	The Harbor	Hazadill's Shipping Warehouse	0x41009FE2	0x700029A2	59.812	83.774	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+The Kobolds' New Ringleader	2	Bonebite Hideout	The Harbor	Bonebite Hideout	0x41009FE2	0x700029A2	44.531	87.69	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+The Miller's Debt	2	Miller Tarrigan's House	The Harbor	Miller Tarrigan's House	0x41009FE2	0x700029A2	57.533	35.491	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+The Smuggler's Warehouse	2	Smuggler's Warehouse	The Harbor	Smuggler's Warehouse	0x41009FE2	0x700029A2	48.824	81.579	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Walk the Butcher's Path	2	The Butcher's Path	The Harbor	The Butcher's Path	0x41009FE2	0x700029A2	53.43	42.381	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Down You Go	3	Hole in the Ground	Saltmarsh	Hole in the Ground	0x41053C06	0x700357A5	9.405	50.045	Exact map NPC and independently documented named interaction entrance	https://ddonexus.com/Wilderness/Saltmarsh
+Endgame: Marguerite	3	Eastern Catacombs	The Catacombs	Eastern Catacombs	0x41009FC5	0x700028F7	41.534	78.226	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+Home Sweet Sewer	3	Scrag's Sewer	The Harbor	Scrag's Sewer	0x41009FE2	0x700029A2	49.097	51.894	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Housekeeping	3	The Hut from Beyond	The Harbor	Hut from Beyond	0x41009FE2	0x700029A2	63.968	36.837	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Missing in Action	3	The Foul Chambers	The Marketplace	The Foul Chambers	0x41009FE1	0x70002543	71.607	71.455	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Redfang the Unruled	3	Redfang's Nesting Grounds	The Marketplace	Redfang's Nesting Grounds	0x41009FE1	0x70002543	68.409	61.364	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Rest for the Night	3	Wilderness Campsite	Saltmarsh	Campsite	0x41053C06	0x700357A5	50.527	28.641	Exact map NPC and independently documented named interaction entrance	https://ddonexus.com/Wilderness/Saltmarsh
+Setting the Wards: The Lower Cathedral	3	Lower Cathedral	The Catacombs	Lower Cathedral	0x41009FC5	0x700028F7	55.769	88.264	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+The Cloven-jaw Scourge: Blockade	3	The Kobolds' Blockade	The Steam Tunnels	The Kobolds' Blockade	0x41009FC9	0x70002C0E	8.75	36.436	Exact yellow entrance label	https://ddonexus.com/Map/The_Steam_Tunnels/Map1
+The Crypt of Gerard Dryden	3	Dryden Family Tomb	The Catacombs	Dryden Family Tomb	0x41009FC5	0x700028F7	69.909	78.226	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+The Friar's Niece	3	The Sanctuary	The Catacombs	The Sanctuary	0x41009FC5	0x700028F7	44.231	11.967	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+The Sacred Helm	3	Cloven-Jaw Stronghold	The Steam Tunnels	Cloven-Jaw Stronghold	0x41009FC9	0x70002C0E	29.41	9.76	Exact yellow entrance label	https://ddonexus.com/Map/The_Steam_Tunnels/Map1
+The Sunken Sewer	3	The Sunken Sewer	The Marketplace	The Sunken Sewer	0x41009FE1	0x70002543	69.75	71.869	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+The Swiped Signet	3	Quickfoot Hideout	The Marketplace	Quickfoot Hideout	0x41009FE1	0x70002543	52.263	62.734	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+An Explosive Situation	4	Sharpwood's Warehouse	The Harbor	Sharpwood's Warehouse	0x41009FE2	0x700029A2	51.031	42.909	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Come Out and Slay	4	The Tenements	The Marketplace	The Tenements	0x41009FE1	0x70002543	45.239	37.668	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Dirty Laundry	4	The Shiny Shilling	The Marketplace	The Shiny Shilling	0x41009FE1	0x70002543	54.371	60.897	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Proof is in the Poison	4	Vile Apothecary	The Marketplace	Vile Apothecary	0x41009FE1	0x70002543	53.488	75.209	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Repossession	4	Goldstone Manor	The Marketplace	Goldstone Manor	0x41009FE1	0x70002543	53.072	55.758	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Rest for the Restless	4	Vault of the Restless	House Phiarlan Enclave	Vault of the Restless	0x41009FE5	0x7000253D	34.2	67.33	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Stand Your Ground	4	The Dragontail Saloon	The Marketplace	The Dragontail Saloon	0x41009FE1	0x70002543	49.929	72.429	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+The Bookbinder Rescue	4	The Binder Home	The Marketplace	The Binder Home	0x41009FE1	0x70002543	40.408	45.215	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+The Depths of Darkness	4	The Depths of Darkness	House Deneith Enclave	Depths of Darkness	0x41009FE4	0x70003543	55.597	76.953	Exact yellow entrance label	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Depths of Despair	4	The Depths of Despair	House Deneith Enclave	Depths of Despair	0x41009FE4	0x70003543	50.185	70.339	Exact yellow entrance label	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+A Small Problem	5	Mammoth Valley	House Phiarlan Enclave	Mammoth Valley	0x41009FE5	0x7000253D	39.453	76.951	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Partycrashers	5	Phiarlan Chapterhouse	House Phiarlan Enclave	Phiarlan Chapterhouse	0x41009FE5	0x7000253D	23.812	61.987	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+The Chamber of Insanity	5	Chamber of Insanity	House Kundarak Enclave	Chamber of Insanity	0x41009FE7	0x7000354B	46.74	57.519	Exact yellow entrance label	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+The Depths of Discord	5	The Depths of Discord	House Deneith Enclave	Depths of Discord	0x41009FE4	0x70003543	44.84	70.385	Exact yellow entrance label	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Depths of Doom	5	The Depths of Doom	House Deneith Enclave	Depths of Doom	0x41009FE4	0x70003543	40.179	68.609	Exact yellow entrance label	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+The Lair of Summoning	5	Lair of Summoning	House Kundarak Enclave	Lair of Summoning	0x41009FE7	0x7000354B	38.778	52.871	Exact yellow entrance label	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+The Mystery of Delera's Tomb	5	Delera's Antechamber	Delera's Graveyard	Delera's Antechamber	0x4100A074	0x700036A7	66.612	36.164	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Snitch	5	Golden Wing Side Entrance	House Phiarlan Enclave	Golden Wing Side Entrance	0x41009FE5	0x7000253D	26.906	76.32	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Tomb of the Burning Heart	5	Tomb of the Burning Heart	The Necropolis	Tomb of the Burning Heart	0x4100A2D6	0x70005ABB	36.316	78.071	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Crimson Heart	5	Tomb of the Crimson Heart	The Necropolis	Tomb of the Crimson Heart	0x4100A2D6	0x70005ABB	41.412	81.806	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Immortal Heart	5	Tomb of the Immortal Heart	The Necropolis	Tomb of the Immortal Heart	0x4100A2D6	0x70005ABB	39.139	75.537	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Sanguine Heart	5	Tomb of the Sanguine Heart	The Necropolis	Tomb of the Sanguine Heart	0x4100A2D6	0x70005ABB	42.642	77.928	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Under the Big Top	5	The Traveling Troubadours	House Phiarlan Enclave	The Traveling Troubadours	0x41009FE5	0x7000253D	47.832	56.593	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Dead Predators	6	The Dead Halls	House Jorasco Enclave	The Dead Halls	0x41009FE6	0x70003558	48.967	50.077	Exact yellow entrance label	https://ddonexus.com/Map/House_Jorasco_Enclave/Map1
+Devil Assault	6	Market Barracks	The Marketplace	Market Barracks	0x41009FE1	0x70002543	53.707	72.141	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Mirra's Sleepless Nights	6	Parthilcar Tower Crypt	House Jorasco Enclave	Parthilcar Tower Crypt	0x41009FE6	0x70003558	31.128	69.968	Exact yellow entrance label	https://ddonexus.com/Map/House_Jorasco_Enclave/Map1
+Purge the Heretics	6	Hidden Chapel	House Phiarlan Enclave	Hidden Chapel	0x41009FE5	0x7000253D	22.279	91.031	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Redwillow's Ruins	6	Redwillow's Ruins	House Jorasco Enclave	Redwillow's Ruins	0x41009FE6	0x70003558	49.601	93.857	Exact yellow entrance label	https://ddonexus.com/Map/House_Jorasco_Enclave/Map1
+Return to Delera's Tomb	6	Delera's Tomb	Delera's Graveyard	Delera's Tomb	0x4100A074	0x700036A7	67.759	38.582	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+Ruined Halls	6	Ruined Halls	House Kundarak Enclave	Ruined Halls	0x41009FE7	0x7000354B	35.837	55.152	Exact yellow entrance label	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+The Bloody Crypt	6	The Bloody Crypt	The Necropolis	The Bloody Crypt	0x4100A2D6	0x70005ABB	39.346	77.604	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Valak's Mausoleum	6	Valak's Mausoleum	Delera's Graveyard	Valak's Mausoleum	0x4100A074	0x700036A7	31.533	42.335	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+Free Delera	7	Delera's Tomb	Delera's Graveyard	Delera's Tomb	0x4100A074	0x700036A7	67.759	38.582	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+One Dame Thing After Another	7	Hunters Hollow	Court of the Wild Hunt	Hunters Hollow	0x41054DA4	0x70034BA0	60.793	40.911	Exact yellow entrance label	https://ddonexus.com/Map/Court_of_the_Wild_Hunt/Map1
+The Missing Party	7	Delera's Reliquary	Delera's Graveyard	Delera's Reliquary	0x4100A074	0x700036A7	67.643	33.796	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Tide Turns	7	Sentinels Tower	House Deneith Enclave	Sentinels Tower	0x41009FE4	0x70003543	49.046	50.331	Exact yellow entrance label	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+Through the Tulgey Wood	7	Tulgey Wood	Court of the Wild Hunt	Tulgey Wood	0x41054DA4	0x70034BA0	62.971	46.325	Exact yellow entrance label	https://ddonexus.com/Map/Court_of_the_Wild_Hunt/Map1
+Spies in the House	8	The Blood Road	House Deneith Enclave	The Blood Road	0x41009FE4	0x70003543	68.838	56.707	Exact yellow entrance label	https://ddonexus.com/Map/House_Deneith_Enclave/Map1
+Thrall of the Necromancer	8	Necromancer's Lair	Delera's Graveyard	Necromancer's Lair	0x4100A074	0x700036A7	43.393	70.4	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+ToEE: Air Node	8	Lower Temple of Elemental Evil, Node of Air	Temple Grounds	Lower Temple of Elemental Evil, Node of Air	0x41057731	0x70026D59	89.681	59.555	Exact yellow entrance label	https://ddonexus.com/Map/Temple_Grounds/Map1
+ToEE: Depths of the Temple	8	Temple Depths	Temple Grounds	Temple Depths	0x41057731	0x70026D59	87.409	66.361	Exact yellow entrance label	https://ddonexus.com/Map/Temple_Grounds/Map1
+ToEE: Earth Node	8	Lower Temple of Elemental Evil, Node of Earth	Temple Grounds	Lower Temple of Elemental Evil, Node of Earth	0x41057731	0x70026D59	86.33	57.441	Exact yellow entrance label	https://ddonexus.com/Map/Temple_Grounds/Map1
+Tomb of the Shadow Lord	8	Tomb of the Shadow Lord	The Necropolis	Tomb of the Shadow Lord	0x4100A2D6	0x70005ABB	48.622	72.17	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Entering the Gate Chamber	9	The Southern Ruins	The Ruins of Threnal	The Southern Ruins	0x4102973F	0x700033E3	51.055	67.697	Exact yellow entrance label	https://ddonexus.com/Map/The_Ruins_of_Threnal/Map1
+Haywire Foundry	9	The Haywire Foundry	House Kundarak Enclave	Haywire Foundry	0x41009FE7	0x7000354B	42.786	54.062	Exact yellow entrance label	https://ddonexus.com/Map/House_Kundarak_Enclave/Map1
+The Keeper's Sanctuary	9	Keeper's Sanctuary	Delera's Graveyard	Keeper's Sanctuary	0x4100A074	0x700036A7	61.044	67.68	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+The Library of Threnal	9	The Library of Threnal	The Ruins of Threnal	Library of Threnal	0x4102973F	0x700033E3	56.826	63.905	Exact yellow entrance label	https://ddonexus.com/Map/The_Ruins_of_Threnal/Map1
+The Missing Expedition	9	The Southern Ruins	The Ruins of Threnal	The Southern Ruins	0x4102973F	0x700033E3	51.055	67.697	Exact yellow entrance label	https://ddonexus.com/Map/The_Ruins_of_Threnal/Map1
+The Shadow Crypt	9	The Shadow Crypt	The Necropolis	The Shadow Crypt	0x4100A2D6	0x70005ABB	46.16	73.041	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+White Plume Mountain	9	Beneath White Plume Mountain	The Gatekeepers' Grove	Beneath White Plume Mountain	0x4104FCEA	0x700338D4	45.178	49.844	Exact yellow entrance label	https://ddonexus.com/Map/The_Gatekeepers_Grove/Map1
+An Invitation to Dinner	10	Castle Ravenloft	The Land of Barovia	Castle Ravenloft	0x41045105	0x7002E828	72.28	58.659	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Death House	10	Death House	The Land of Barovia	Death House	0x41045105	0x7002E828	82.677	60.06	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Fresh-baked Dreams	10	Old Bonegrinder	The Land of Barovia	Old Bonegrinder	0x41045105	0x7002E828	53.134	45.855	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+A Raven at the Door	11	Castle Ravenloft	The Land of Barovia	Castle Ravenloft, Servant's Door	0x41045105	0x7002E828	73.385	57.42	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+And the Dead Shall Rise...	11	Spire of Validus	Delera's Graveyard	Spire of Validus	0x4100A074	0x700036A7	20.942	28.63	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+From Beyond the Grave	11	Penitent's Rest	Delera's Graveyard	Penitent's Rest	0x4100A074	0x700036A7	41.808	17.431	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+Mad Tea Party	11	Wachterhaus	The Land of Barovia	Wachterhaus	0x41045105	0x7002E828	46.504	37.304	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Oath of Vengeance	11	Argynvostholt	The Land of Barovia	Argynvostholt	0x41045105	0x7002E828	33.996	47.399	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Sealed in Amber	11	The Amber Temple	The Land of Barovia	The Amber Temple	0x41045105	0x7002E828	28.519	91.872	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Tomb of the Blighted	11	Tomb of the Blighted	The Necropolis	Tomb of the Blighted	0x4100A2D6	0x70005ABB	38.624	65.659	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Forbidden	11	Tomb of the Forbidden	The Necropolis	Tomb of the Forbidden	0x4100A2D6	0x70005ABB	37.832	70.335	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Tormented	11	Tomb of the Tormented	The Necropolis	Tomb of the Tormented	0x4100A2D6	0x70005ABB	35.707	66.062	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Tomb of the Unhallowed	11	Tomb of the Unhallowed	The Necropolis	Tomb of the Unhallowed	0x4100A2D6	0x70005ABB	35.952	68.857	Exact yellow entrance label	https://ddonexus.com/Map/The_Necropolis/Map1
+Ravens' Bane	12	The Ruins of Berez	The Land of Barovia	The Ruins of Berez	0x41045105	0x7002E828	37.856	60.999	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Sunrise	12	The Abbey of Saint Markovia	The Land of Barovia	The Abbey of Saint Markovia	0x41045105	0x7002E828	10.404	30.602	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+The Final Vintage	12	The Wizard of Wines	The Land of Barovia	The Wizard of Wines	0x41045105	0x7002E828	10.538	55.489	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Wrath of the Earth	12	Yester Hill	The Land of Barovia	Yester Hill	0x41045105	0x7002E828	12.179	67.246	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Subversion	14	Secure Storage Facility	The Twelve	Secure Storage Facility	0x41009FE3	0x700039BE	47.081	31.825	Exact yellow entrance label	https://ddonexus.com/Map/The_Twelve/Map1
+Desire in the Dark	15	The Eastern Reaches	Tethyamar Mining Outpost	The Eastern Reaches	0x410425E1	0x7002E8D9	52.327	50.277	Exact yellow entrance label	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+Fear Factory	15	Blode's Curio Shop	The Harbor	Blode's Curio Shop	0x41009FE2	0x700029A2	43.021	85.522	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Graveyard Shift	15	Tethyamar Mineshaft 214S	Tethyamar Mining Outpost	Tethyamar Mineshaft 214S	0x410425E1	0x7002E8D9	51.479	11.89	Exact yellow entrance label	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+In The Flesh	15	Harborview Lofts	The Harbor	Harborview Lofts	0x41009FE2	0x700029A2	39.342	78.046	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Sinister Storage	15	Creative Objects Storage	The Harbor	Creative Objects Storage	0x41009FE2	0x700029A2	52.031	81.001	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Strike Back	15	Drow Stronghold	Tethyamar Mining Outpost	Drow Stronghold	0x410425E1	0x7002E8D9	3.624	33.73	Exact yellow entrance label	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+Third Time's a Charm	15	Drow Camp	Tethyamar Mining Outpost	Drow Camp	0x410425E1	0x7002E8D9	12.105	34.528	Exact yellow entrance label	https://ddonexus.com/Map/Tethyamar_Mining_Outpost/Map1
+The Spinner of Shadows	16	The Spinner's Prison	The Road to Tarath Marad	The Spinner's Prison	0x41031F9E	0x700168EC	4.169	34.177	Exact yellow entrance label	https://ddonexus.com/Map/The_Road_to_Tarath_Marad/Map1
+Finding Dorris	17	Finding Dorris	Sharn - Cliffside Docks District	Finding Dorris	0x4104B3CC	0x70031B19	42.219	72.082	Exact yellow entrance label	https://ddonexus.com/Map/Sharn_-_Cliffside_Docks_District/Map1
+Outbreak	17	Eveningstar War Hospital	Eveningstar	Eveningstar War Hospital	0x410376A9	0x70017E9E	21.506	56.669	Exact yellow entrance label	https://ddonexus.com/Map/Eveningstar/Map2
+Overgrowth	17	Uthe Lodge	Eveningstar	Uthe Lodge	0x410376A9	0x70017E9E	58.394	55.559	Exact yellow entrance label	https://ddonexus.com/Map/Eveningstar/Map2
+Soul Survivor	17	Lyrandar Warship	Sharn - Cliffside Docks District	Lyrandar Warship	0x4104B3CC	0x70031B19	25.599	57.993	Exact yellow entrance label	https://ddonexus.com/Map/Sharn_-_Cliffside_Docks_District/Map1
+The Lord of Eyes	17	The Lower Arcanum	The Tower of the Twelve	The Lower Arcanum	0x4102F662	0x700146EE	37.942	53.383	Exact yellow entrance label	https://ddonexus.com/Map/The_Tower_of_the_Twelve/Map1
+The Sane Asylum	17	The Embers Asylum	The Marketplace	The Embers Asylum	0x41009FE1	0x70002543	35.94	63.645	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Dream Conspiracy	18	Sunken Parish	The Inspired Quarter	Sunken Parish	0x41009FE2	0x7000D609	59.689	12.077	Exact yellow entrance label	https://ddonexus.com/Map/The_Inspired_Quarter/Map1
+Enemy of My Enemy	18	Lower City Back Alleys	Morgrave University - Upper Commons	Lower City Back Alleys	0x41058ADD	0x70039E4C	59.75	43.689	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Finding the Path	18	Inspiration Center	The Inspired Quarter	Inspiration Center	0x41009FE2	0x7000D609	65.943	18.293	Exact yellow entrance label	https://ddonexus.com/Map/The_Inspired_Quarter/Map1
+Law and Order	18	Plains of Shavarath	Morgrave University - Upper Commons	Plains of Shavarath	0x41058ADD	0x70039E4C	58.719	39.385	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Paper Trail	18	On the Trail of the Manuscript	Morgrave University - Upper Commons	On the Trail of the Manuscript	0x41058ADD	0x70039E4C	36.053	42.861	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Party 101	18	Hall of the Arcane Arts	Morgrave University - Upper Commons	Hall of the Arcane Arts	0x41058ADD	0x70039E4C	39.055	51.066	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Taken in Hand	18	Secret Hidden Hand Base	Morgrave University - Upper Commons	Secret Hidden Hand Base	0x41058ADD	0x70039E4C	57.964	37.893	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Terminal Delirium	18	The Sleeping Spell Inn	The Twelve	The Sleeping Spell Inn	0x41009FE3	0x700039BE	53.031	19.036	Exact yellow entrance label	https://ddonexus.com/Map/The_Twelve/Map1
+The Bark and the Blade	18	Mournlands Training Camp	Morgrave University - Upper Commons	Mournlands Training Camp	0x41058ADD	0x70039E4C	63.295	41.916	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Devils to Pay	18	Perpetual Bond Student Loan Office	Morgrave University - Upper Commons	Perpetual Bond Student Loan Office	0x41058ADD	0x70039E4C	39.965	45.959	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Evil We Know	18	Basilica of the Dark Six	Morgrave University - Upper Commons	Basilica of the Dark Six	0x41058ADD	0x70039E4C	57.807	42.681	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Mindsunder	18	Dar Qat Trade Mission	The Inspired Quarter	Dar Qat Trade Mission	0x41009FE2	0x7000D609	59.023	27.214	Exact yellow entrance label	https://ddonexus.com/Map/The_Inspired_Quarter/Map1
+Vecna Denied	18	The Traveler's Astral Fortress	Morgrave University - Upper Commons	The Traveler's Astral Fortress	0x41058ADD	0x70039E4C	56.961	34.933	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+What Dreams May Come	18	Morgrave University Dormitories	Morgrave University - Upper Commons	Morgrave University Dormitories	0x41058ADD	0x70039E4C	44.453	49.475	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Murder By Night	19	Eveningstar War Hospital	Eveningstar	Eveningstar War Hospital	0x410376A9	0x70017E9E	21.506	56.669	Exact yellow entrance label	https://ddonexus.com/Map/Eveningstar/Map2
+Reclaiming Memories	19	Forgotten Ruins	Isle of Forgotten Dreams	Forgotten Ruins	0x4102B923	0x7000D725	73.64	11.502	Exact yellow entrance label	https://ddonexus.com/Map/Isle_of_Forgotten_Dreams/Map1
+The Riddle	19	Dank Cave	Eveningstar	Dank Cave	0x410376A9	0x70017E9E	22.95	70.66	Exact yellow entrance label	https://ddonexus.com/Map/Eveningstar/Map2
+A Small Problem	20	Mammoth Valley	House Phiarlan Enclave	Mammoth Valley	0x41009FE5	0x7000253D	39.453	76.951	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Partycrashers	20	Phiarlan Chapterhouse	House Phiarlan Enclave	Phiarlan Chapterhouse	0x41009FE5	0x7000253D	23.812	61.987	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+The Snitch	20	Golden Wing Side Entrance	House Phiarlan Enclave	Golden Wing Side Entrance	0x41009FE5	0x7000253D	26.906	76.32	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Under the Big Top	20	The Traveling Troubadours	House Phiarlan Enclave	The Traveling Troubadours	0x41009FE5	0x7000253D	47.832	56.593	Exact yellow entrance label	https://ddonexus.com/Map/House_Phiarlan_Enclave/Map1
+Devil Assault	21	Market Barracks	The Marketplace	Market Barracks	0x41009FE1	0x70002543	53.707	72.141	Exact yellow entrance label	https://ddonexus.com/Map/The_Marketplace/Map1
+Impossible Demands	21	Midler Farmhouse	The King's Forest	Midler Farmhouse	0x41036C5A	0x70017E9D	32.139	14.169	Exact yellow entrance label	https://ddonexus.com/Map/The_Kings_Forest/Map1
+The Lost Thread	21	Abandoned Temple	The King's Forest	Abandoned Temple	0x41036C5A	0x70017E9D	66.031	48.477	Exact yellow entrance label	https://ddonexus.com/Map/The_Kings_Forest/Map1
+The Unquiet Graves	21	Deep Glen Graveyard	The King's Forest	Deep Glen Graveyard	0x41036C5A	0x70017E9D	12.034	56.214	Exact yellow entrance label	https://ddonexus.com/Map/The_Kings_Forest/Map1
+Don't Drink the Water	22	The Eveningstar Well	Eveningstar	The Eveningstar Well	0x410376A9	0x70017E9E	40.001	46.458	Exact yellow entrance label	https://ddonexus.com/Map/Eveningstar/Map2
+Endgame: Marguerite	23	Eastern Catacombs	The Catacombs	Eastern Catacombs	0x41009FC5	0x700028F7	41.534	78.226	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+Endgame: The Archbishop's Fate	23	Dryden's Chamber	The Catacombs	Dryden's Chamber	0x41009FC5	0x700028F7	81.469	54.032	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+Return to the Sanctuary	23	The Sanctuary	The Catacombs	The Sanctuary	0x41009FC5	0x700028F7	44.231	11.967	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+Setting the Wards: The Lower Cathedral	23	Lower Cathedral	The Catacombs	Lower Cathedral	0x41009FC5	0x700028F7	55.769	88.264	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+The Crypt of Gerard Dryden	23	Dryden Family Tomb	The Catacombs	Dryden Family Tomb	0x41009FC5	0x700028F7	69.909	78.226	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+The Friar's Niece	23	The Sanctuary	The Catacombs	The Sanctuary	0x41009FC5	0x700028F7	44.231	11.967	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+The Old Archives	23	Library Archives	The Catacombs	Library Archives	0x41009FC5	0x700028F7	32.498	21.831	Exact yellow entrance label	https://ddonexus.com/Map/The_Catacombs/Map1
+Free Delera	27	Delera's Tomb	Delera's Graveyard	Delera's Tomb	0x4100A074	0x700036A7	67.759	38.582	Exact yellow entrance label	https://ddonexus.com/Map/Deleras_Graveyard/Map1
+A Raven at the Door	31	Castle Ravenloft	The Land of Barovia	Castle Ravenloft, Servant's Door	0x41045105	0x7002E828	73.385	57.42	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Death House	31	Death House	The Land of Barovia	Death House	0x41045105	0x7002E828	82.677	60.06	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Fresh-baked Dreams	31	Old Bonegrinder	The Land of Barovia	Old Bonegrinder	0x41045105	0x7002E828	53.134	45.855	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Mad Tea Party	31	Wachterhaus	The Land of Barovia	Wachterhaus	0x41045105	0x7002E828	46.504	37.304	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Oath of Vengeance	31	Argynvostholt	The Land of Barovia	Argynvostholt	0x41045105	0x7002E828	33.996	47.399	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Ravens' Bane	31	The Ruins of Berez	The Land of Barovia	The Ruins of Berez	0x41045105	0x7002E828	37.856	60.999	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Sealed in Amber	31	The Amber Temple	The Land of Barovia	The Amber Temple	0x41045105	0x7002E828	28.519	91.872	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Sunrise	31	The Abbey of Saint Markovia	The Land of Barovia	The Abbey of Saint Markovia	0x41045105	0x7002E828	10.404	30.602	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+The Final Vintage	31	The Wizard of Wines	The Land of Barovia	The Wizard of Wines	0x41045105	0x7002E828	10.538	55.489	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+An Invitation to Dinner	32	Castle Ravenloft	The Land of Barovia	Castle Ravenloft	0x41045105	0x7002E828	72.28	58.659	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Down You Go	32	Hole in the Ground	Saltmarsh	Hole in the Ground	0x41053C06	0x700357A5	9.405	50.045	Exact map NPC and independently documented named interaction entrance	https://ddonexus.com/Wilderness/Saltmarsh
+Finding Dorris	32	Finding Dorris	Sharn - Cliffside Docks District	Finding Dorris	0x4104B3CC	0x70031B19	42.219	72.082	Exact yellow entrance label	https://ddonexus.com/Map/Sharn_-_Cliffside_Docks_District/Map1
+Housekeeping	32	The Hut from Beyond	The Harbor	Hut from Beyond	0x41009FE2	0x700029A2	63.968	36.837	Exact yellow entrance label	https://ddonexus.com/Map/The_Harbor/Map1
+Soul Survivor	32	Lyrandar Warship	Sharn - Cliffside Docks District	Lyrandar Warship	0x4104B3CC	0x70031B19	25.599	57.993	Exact yellow entrance label	https://ddonexus.com/Map/Sharn_-_Cliffside_Docks_District/Map1
+Wrath of the Earth	32	Yester Hill	The Land of Barovia	Yester Hill	0x41045105	0x7002E828	12.179	67.246	Quest-specific map association	https://ddonexus.com/Wilderness/The_Land_of_Barovia
+Enemy of My Enemy	34	Lower City Back Alleys	Morgrave University - Upper Commons	Lower City Back Alleys	0x41058ADD	0x70039E4C	59.75	43.689	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Law and Order	34	Plains of Shavarath	Morgrave University - Upper Commons	Plains of Shavarath	0x41058ADD	0x70039E4C	58.719	39.385	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Bark and the Blade	34	Mournlands Training Camp	Morgrave University - Upper Commons	Mournlands Training Camp	0x41058ADD	0x70039E4C	63.295	41.916	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+The Devils to Pay	34	Perpetual Bond Student Loan Office	Morgrave University - Upper Commons	Perpetual Bond Student Loan Office	0x41058ADD	0x70039E4C	39.965	45.959	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1
+Vecna Denied	34	The Traveler's Astral Fortress	Morgrave University - Upper Commons	The Traveler's Astral Fortress	0x41058ADD	0x70039E4C	56.961	34.933	Exact yellow entrance label	https://ddonexus.com/Map/Morgrave_University_-_Upper_Commons/Map1

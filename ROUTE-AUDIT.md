@@ -1,6 +1,6 @@
 # NPC-to-entrance route audit
 
-- 808 quest-level entries checked; 65 directed documented travel links across 38 areas.
+- 808 quest-level entries checked; 67 directed documented travel links across 38 areas.
 - This is a source/data coverage audit, not a live test or a guarantee that every listed NPC location or portal is available.
 - A transition is one area change; entering the quest itself is not counted. Counts are calculated shortest paths in the documented graph, not guaranteed globally shortest routes.
 - Alternate giver areas reported by DDO Nexus are candidates, not proof a particular NPC is present there.
@@ -12,16 +12,16 @@
 |---|---:|
 | catalog entries | 808 |
 | NPC reference | 544 |
-| entrance area reference | 330 |
-| both endpoints | 267 |
-| All recorded giver areas have a documented route | 84 |
-| At least one route | 112 |
-| Missing exterior reference | 478 |
-| Missing or ambiguous exterior reference | 277 |
-| Partial: some candidate giver areas lack a route | 28 |
+| entrance area reference | 520 |
+| both endpoints | 426 |
+| All recorded giver areas have a documented route | 203 |
+| At least one route | 251 |
+| Partial: some candidate giver areas lack a route | 48 |
+| Missing exterior reference | 288 |
+| Missing or ambiguous exterior reference | 118 |
 | Missing NPC reference | 264 |
-| At least one 3+ route | 21 |
-| No documented route from recorded giver areas | 155 |
+| At least one 3+ route | 33 |
+| No documented route from recorded giver areas | 175 |
 | Exterior conflicts between exact-level reference and name-based area | 0 |
 
 ## Independent exterior checks
@@ -35,16 +35,17 @@
 - An empty exterior is unresolved, never copied from the giver area. Map sources can be incomplete; a name-only exterior shared across tiers is a candidate, not proof of each tier location.
 
 Candidate giver-to-entrance pairs:
-- 0-2 transitions: 149
-- unresolved: 489
-- 3+ transitions: 57
+- 0-2 transitions: 289
+- unresolved: 558
+- 3+ transitions: 85
 
 ## Examples of routes longer than two transitions
 
 - In The Belly of the Beast (L22): 8 transitions: Wynwood Hall > The Feywild > The Hut from Beyond > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar > The King's Forest > The Underdark (Epic)
-- In The Belly of the Beast (L22): 7 transitions: Hall of Heroes - Eberron > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar > The King's Forest > The Underdark (Epic)
 - In The Belly of the Beast (L22): 7 transitions: House Phiarlan Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar > The King's Forest > The Underdark (Epic)
+- In The Belly of the Beast (L22): 7 transitions: Hall of Heroes - Eberron > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar > The King's Forest > The Underdark (Epic)
 - In The Belly of the Beast (L22): 7 transitions: House Kundarak Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar > The King's Forest > The Underdark (Epic)
+- Don't Drink the Water (L22): 6 transitions: Wynwood Hall > The Feywild > The Hut from Beyond > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar
 - In The Belly of the Beast (L22): 6 transitions: The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar > The King's Forest > The Underdark (Epic)
 - Reclaiming the Rift (L23): 6 transitions: Wynwood Hall > The Feywild > The Hut from Beyond > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > The Demonweb (Epic)
 - The House of Broken Chains (L22): 6 transitions: Wynwood Hall > The Feywild > The Hut from Beyond > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
@@ -52,19 +53,18 @@ Candidate giver-to-entrance pairs:
 - The House of Rusted Blades (L22): 6 transitions: Wynwood Hall > The Feywild > The Hut from Beyond > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
 - The Portal Opens (L22): 6 transitions: Wynwood Hall > The Feywild > The Hut from Beyond > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
 - Trial By Fury (L23): 6 transitions: Wynwood Hall > The Feywild > The Hut from Beyond > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > The Demonweb (Epic)
+- Don't Drink the Water (L22): 5 transitions: Hall of Heroes - Eberron > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar
+- Don't Drink the Water (L22): 5 transitions: House Kundarak Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar
+- Don't Drink the Water (L22): 5 transitions: House Phiarlan Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar
 - In The Belly of the Beast (L22): 5 transitions: The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Eveningstar > The King's Forest > The Underdark (Epic)
 - Reclaiming the Rift (L23): 5 transitions: Hall of Heroes - Eberron > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > The Demonweb (Epic)
-- Reclaiming the Rift (L23): 5 transitions: House Kundarak Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > The Demonweb (Epic)
 - Reclaiming the Rift (L23): 5 transitions: House Phiarlan Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > The Demonweb (Epic)
+- Reclaiming the Rift (L23): 5 transitions: House Kundarak Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > The Demonweb (Epic)
 - The Deal and the Demon (L23): 5 transitions: Hall of Heroes - Eberron > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > The Demonweb (Epic)
 - The Deal and the Demon (L23): 5 transitions: House Kundarak Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > The Demonweb (Epic)
-- The House of Broken Chains (L22): 5 transitions: House Phiarlan Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
 - The House of Broken Chains (L22): 5 transitions: Hall of Heroes - Eberron > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
 - The House of Broken Chains (L22): 5 transitions: House Kundarak Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
-- The House of Death Undone (L22): 5 transitions: Hall of Heroes - Eberron > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
-- The House of Death Undone (L22): 5 transitions: House Kundarak Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
-- The House of Death Undone (L22): 5 transitions: House Phiarlan Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
-- The House of Rusted Blades (L22): 5 transitions: House Phiarlan Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
+- The House of Broken Chains (L22): 5 transitions: House Phiarlan Enclave > The Marketplace > The Harbor > The Gatekeepers' Grove > Eveningstar Caverns > Sschindylryn (Epic)
 
 ## Source data
 

@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Numerics;
 using VoK.Sdk;
 using VoK.Sdk.Ddo;
@@ -202,11 +202,22 @@ internal sealed class Dh5Reader : IDisposable {
     }
     static readonly DdoProperty[] PortalQuestFields=[DdoProperty.Teleport_Quest,DdoProperty.Teleport_DungeonQuest,DdoProperty.Teleport_DefaultQuest,DdoProperty.Teleport_QuestList,DdoProperty.Dungeon_PortalQuestList,DdoProperty.Teleport_DungeonQuestInfo];
     static readonly DdoProperty[] PortalFields=[DdoProperty.PortalDestination,DdoProperty.PortalPlaceName,DdoProperty.Teleport_Destination,DdoProperty.DoorPortal_Destination,DdoProperty.Teleport_Destination_1,DdoProperty.Teleport_Destination_2,DdoProperty.Teleport_Destination_3,DdoProperty.Teleport_Destination_4,DdoProperty.Teleport_Destination_5,DdoProperty.Teleport_Destination_6,DdoProperty.Teleport_Destination_Epic,DdoProperty.Teleport_DestinationOverride];
+    static uint? PortalDid(IProperty p){
+        if(Did(p) is uint id)return id;
+        // RawUInt32 is only consulted for a four-byte reference within portal fields,
+        // and only exact known quest/area IDs can match.
+        return p.Raw is {Length:4} && p.RawUInt32>65535?p.RawUInt32:null;
+    }
+    static bool MatchesDestinationRef(IProperty? p,HashSet<uint> ids,int depth=0){
+        if(p==null||depth>4)return false;
+        if(p is IArrayProperty array)return (array.Properties??Array.Empty<IProperty>()).Any(x=>MatchesDestinationRef(x,ids,depth+1));
+        return PortalDid(p) is uint id&&ids.Contains(id);
+    }
     static bool MatchesQuestRef(IProperty? p,HashSet<uint> ids,int depth=0){
         if(p==null||depth>3)return false;
         if(p is IArrayProperty a)return (a.Properties??Array.Empty<IProperty>()).Any(x=>
-            (PortalQuestFields.Any(f=>(uint)f==x.PropertyId)||x.PropertyId==p.PropertyId)&&MatchesQuestRef(x,ids,depth+1));
-        return Did(p) is uint d&&ids.Contains(d);
+            (x is IArrayProperty||PortalQuestFields.Any(f=>(uint)f==x.PropertyId)||x.PropertyId==p.PropertyId)&&MatchesQuestRef(x,ids,depth+1));
+        return PortalDid(p) is uint d&&ids.Contains(d);
     }
     static bool IsQuestLocationNote(IProperty? prop){
         if(prop==null)return false;
@@ -231,25 +242,25 @@ internal sealed class Dh5Reader : IDisposable {
         bool didMatch=explicitMatch||mapNote&&MatchesQuestRef(get((uint)DdoProperty.UI_Map_QuestDID),ids);
         // Do not allow name-only fallback to select a portal with a conflicting quest ID.
         if(explicitQuest&&!explicitMatch)return 0;
-        if(!string.IsNullOrWhiteSpace(req.Npc)&&(Equal(entityName,req.Npc)||Equal(alternateName,req.Npc)))return 0;
         if(didMatch)return Engine.EntranceConfidence(req,[],true,hasPortal,mapNote,knownExterior);
-        // A direct dungeon destination DID is independent of any preloaded entrance catalog.
-        // Do not substitute it for a conflicting explicit portal quest reference.
-        bool destinationMatch=!explicitQuest&&PortalFields.Any(f=>f!=DdoProperty.PortalPlaceName&&
-            get((uint)f) is {} destination&&Did(destination) is uint id&&
-            (req.DestinationDids?.Contains(id)==true||catalogDestination==id));
+        // Match an exact destination DID even when the property is a nested list.
+        var destinationIds=(req.DestinationDids??[]).ToHashSet();
+        if(catalogDestination is uint knownDid)destinationIds.Add(knownDid);
+        bool destinationMatch=!explicitQuest&&destinationIds.Count>0&&PortalFields.Any(f=>f!=DdoProperty.PortalPlaceName&&MatchesDestinationRef(get((uint)f),destinationIds));
         if(destinationMatch)return Engine.EntranceConfidence(req,[],false,hasPortal,mapNote,knownExterior,true);
+        // A pickup NPC must not become an entrance unless its portal/quest evidence above proves it.
+        if(!string.IsNullOrWhiteSpace(req.Npc)&&(Equal(entityName,req.Npc)||Equal(alternateName,req.Npc)))return 0;
         var names=new List<string?>{entityName,alternateName,Text(get((uint)DdoProperty.Name)),Text(get((uint)DdoProperty.MapNote_StringInfo)),Text(get((uint)DdoProperty.PortalPlaceName))};
         // Some portals expose their destination as a text or DID rather than a quest reference.
         if(hasPortal)foreach(var field in PortalFields){
             if(get((uint)field) is not {} prop)continue;
             names.Add(Text(prop));
-            if(Did(prop) is uint id)names.Add(AreaNameFor(id));
+            if(PortalDid(prop) is uint id)names.Add(AreaNameFor(id));
         }
         return Engine.EntranceConfidence(req,names,didMatch,hasPortal,mapNote,knownExterior);
     }
     string AreaNameFor(uint did) {
-        if(did==StaticMapCatalog.CeruleanArea)return "The Cerulean Hills";
+        if(StaticMapCatalog.KnownAreaName(did) is {Length:>0} known)return known;
         if(areaNames.TryGetValue(did,out var name))return name;
         try{
             var p=data.GetWeenieProperties(did);
@@ -263,7 +274,7 @@ internal sealed class Dh5Reader : IDisposable {
         if(p==null||depth>3)return false;
         if(Engine.PortalAreaName(Text(p),area))return true;
         if(p is IArrayProperty array)return (array.Properties??Array.Empty<IProperty>()).Any(child=>DestinationMatches(child,area,depth+1));
-        return Did(p) is uint id&&Engine.PortalAreaName(AreaNameFor(id),area);
+        return PortalDid(p) is uint id&&Engine.PortalAreaName(AreaNameFor(id),area);
     }
     int AreaPortalConfidence(Func<uint,IProperty?> get,string? entityName,string? alternateName,string area,string from){
         if(string.IsNullOrWhiteSpace(area)||Engine.SameArea(from,area))return 0;
@@ -310,7 +321,7 @@ internal sealed class Dh5Reader : IDisposable {
             string cacheStatus="";
             var ids=req.QuestDids.ToHashSet();
             string area=StaticMapCatalog.CurrentArea(map.AreaDid,map.MapImageId,AreaNameFor(map.AreaDid),socialAreaEpoch==scanEpoch?socialArea:"");
-            var sheet=StaticMapCatalog.FindImage(map.MapImageId);
+            var sheet=StaticMapCatalog.FindImage(map.MapImageId,map.AreaDid);
             // The wilderness map's exact area ID is a second independent identity for the main
             // Cerulean exterior, but never apply it to an identified secondary/indoor image.
             if(sheet==null&&map.AreaDid==StaticMapCatalog.CeruleanArea&&outdoor)
@@ -336,9 +347,10 @@ internal sealed class Dh5Reader : IDisposable {
                 if(camera.IsValid)cameraForward=Engine.CameraDirection(camera.Eye,camera.Target);
             }catch{}
             var captured=DateTime.UtcNow;
+            var mapPoint=new MapPosition(map.MapImageId,map.MapScale,map.PlayerMapOffsetPixelsX,map.PlayerMapOffsetPixelsY);
             if(lastScanEpoch==scanEpoch&&lastScanImage==map.MapImageId&&lastScan is {} prior&&prior.QuestKey==req.QuestKey&&prior.Area==map.AreaDid&&prior.Region==region&&prior.Instance==instance&&
                 prior.OutdoorGrid==outdoor&&(outdoor||prior.LandblockRaw==playerBlock&&prior.CellId==playerCell)&&prior.Accepted==req.Accepted&&prior.SeekNpc==req.SeekNpc&&Engine.SameTextOrEmpty(prior.TargetEntranceArea,req.EntranceArea)&&(prior.AreaDestination==areaDestination||areaCandidates.Any(n=>Engine.SameArea(n,prior.AreaDestination)))&&(prior.AreaCandidates??[]).SequenceEqual(areaCandidates)&&(captured-prior.At).TotalSeconds is >=0 and <.9)
-                return prior with{Player=pos,Forward=forward,CameraForward=cameraForward,PlannedRoutes=plannedRoutes,AreaName=area,At=captured,LandblockRaw=playerBlock,CellId=playerCell,
+                return prior with{Player=pos,Forward=forward,CameraForward=cameraForward,PlannedRoutes=plannedRoutes,AreaName=area,At=captured,LandblockRaw=playerBlock,CellId=playerCell,MapPoint=mapPoint.Valid?mapPoint:null,
                     Npc=useCache||prior.Npc==null||!MapsterCache.IsCached(prior.Npc)?prior.Npc:null,
                     Entrance=useCache||prior.Entrance==null||!MapsterCache.IsCached(prior.Entrance)?prior.Entrance:null,
                     AreaEntrance=useCache||prior.AreaEntrance==null||!MapsterCache.IsCached(prior.AreaEntrance)?prior.AreaEntrance:null};
@@ -366,7 +378,7 @@ internal sealed class Dh5Reader : IDisposable {
                     int confidence=req.AreaOnly?0:PortalMatch(Get,ids,selected.Name,selected.WeenieName,req,knownExterior,catalogDestination);
                     bool physical=confidence>0&&PhysicalPortal(Get);
                     // Request metadata only for the user's selected plausible entrance, never combat targets.
-                    if(confidence>0&&!physical&&Live(selected,doorName,DestinationKind.Entrance,"Candidate") is {} candidatePin&&
+                    if(!req.AreaOnly&&(req.Accepted||!req.SeekNpc)&&(knownExterior||req.EntranceArea.Length==0)&&!physical&&(confidence>0||Engine.GenericDoorLabel(selected.Name)||Engine.GenericDoorLabel(selected.WeenieName))&&Live(selected,doorName,DestinationKind.Entrance,"Candidate") is {} candidatePin&&
                         Engine.HorizontalDistance(pos,candidatePin.Position)<=25&&
                         (selected.InstanceId!=lastPortalProbeId||(captured-lastPortalProbeAt).TotalSeconds>=3)){
                         lastPortalProbeId=selected.InstanceId;lastPortalProbeAt=captured;
@@ -379,8 +391,8 @@ internal sealed class Dh5Reader : IDisposable {
                     }
                     if(confidence>0&&Live(selected,doorName,DestinationKind.Entrance,EntranceSource(physical,"Selected")) is {} picked)
                         doors.Add(new(picked,Engine.PhysicalEntranceConfidence(confidence,physical)+1));
-                    bool selectedAreaCandidate=areaCandidates.Any(n=>AreaPortalConfidence(Get,selected.Name,selected.WeenieName,n,area) is >0 and <120||
-                        Engine.PortalAreaName(selected.Name,n)||Engine.PortalAreaName(selected.WeenieName,n));
+                    bool selectedAreaCandidate=areaCandidates.Length>0&&(PortalFields.Any(f=>NonEmpty(Get((uint)f)))||Engine.GenericDoorLabel(selected.Name)||Engine.GenericDoorLabel(selected.WeenieName)||areaCandidates.Any(n=>AreaPortalConfidence(Get,selected.Name,selected.WeenieName,n,area) is >0 and <120||
+                        Engine.PortalAreaName(selected.Name,n)||Engine.PortalAreaName(selected.WeenieName,n)));
                     if(selectedAreaCandidate&&Live(selected,"Area exit",DestinationKind.AreaEntrance,"Candidate") is {} selectedPosition&&
                        Engine.HorizontalDistance(pos,selectedPosition.Position)<=25&&
                        (selected.InstanceId!=lastPortalProbeId||(captured-lastPortalProbeAt).TotalSeconds>=3)){
@@ -429,7 +441,7 @@ internal sealed class Dh5Reader : IDisposable {
             if(sheet!=null&&located&&loc!=null&&staticDoor!=null){
                 staticPoint=sheet.Image==StaticMapCatalog.CeruleanImage&&outdoor?
                     StaticMapCatalog.CeruleanPosition(sheet,staticDoor,loc.LandblockRaw,local,pos):
-                    StaticMapCatalog.Project(sheet,staticDoor,map.MapImageId,map.MapScale,map.PlayerMapOffsetPixelsX,map.PlayerMapOffsetPixelsY,pos);
+                    StaticMapCatalog.Project(sheet,staticDoor,map.MapImageId,map.MapScale,map.PlayerMapOffsetPixelsX,map.PlayerMapOffsetPixelsY,pos,map.AreaDid);
             }
             // Near a map marker, look for the actual doorway even if static guidance exists.
             bool refineDoor=Engine.ShouldRefineEntrance(entrance,pos,staticPoint.HasValue,staticPoint)&&!req.AreaOnly&&(req.Accepted||!req.SeekNpc)&&(knownExterior||req.EntranceArea.Length==0)&&located;
@@ -505,13 +517,13 @@ internal sealed class Dh5Reader : IDisposable {
                     int confidence=PortalMatch(Get,ids,point.Name,null,req,knownExterior,catalogDestination);
                     // A typed waypoint with exact journal/catalog name in a separately known exterior
                     // can provide an estimated cached location; an internal or generic waypoint cannot.
-                    if(confidence==0&&knownExterior&&(Engine.EntranceLabel(point.Name,req.Entrance)||Engine.EntranceLabel(point.Name,req.CatalogEntrance)))confidence=50;
+                    if(confidence==0&&knownExterior&&!PortalQuestFields.Any(f=>NonEmpty(Get((uint)f)))&&(Engine.EntranceLabel(point.Name,req.Entrance)||Engine.EntranceLabel(point.Name,req.CatalogEntrance)||portal&&Engine.EntranceLabel(point.Name,req.Name)))confidence=50;
                     if(confidence>0)cachedDoors.Add(new(PinAt(doorName,DestinationKind.Entrance),confidence));
                 }
                 if(npc==null&&npcs.Count==0)npc=Engine.BestEntrance(cachedNpcs);
                 if(entrance==null&&doors.Count==0)entrance=Engine.BestEntrance(cachedDoors);
                 connections.AddRange(cachedAreas);
-                cacheStatus+=$" Â· {cached.Points.Length} usable local records";
+                cacheStatus+=$" · {cached.Points.Length} usable local records";
             }
             // Published static markers are usable beyond the client object-streaming radius.
             // They remain estimates and never overwrite a verified saved position.
@@ -520,17 +532,18 @@ internal sealed class Dh5Reader : IDisposable {
                 bool calibrated=sheet.Image==StaticMapCatalog.CeruleanImage&&outdoor;
                 Vector3? Position(MapMarker marker)=>calibrated?
                     StaticMapCatalog.CeruleanPosition(sheet,marker,loc.LandblockRaw,local,pos):
-                    StaticMapCatalog.Project(sheet,marker,map.MapImageId,map.MapScale,map.PlayerMapOffsetPixelsX,map.PlayerMapOffsetPixelsY,pos);
+                    StaticMapCatalog.Project(sheet,marker,map.MapImageId,map.MapScale,map.PlayerMapOffsetPixelsX,map.PlayerMapOffsetPixelsY,pos,map.AreaDid);
                 Pin? StaticPin(MapMarker marker,string label,DestinationKind kind){
                     var point=Position(marker);
-                    return point is Vector3 v&&Engine.Valid(v)?new(map.AreaDid,region,instance,v,label,kind,StaticMapCatalog.Label(calibrated,kind)):null;
+                    return point is Vector3 v&&Engine.Valid(v)?new(map.AreaDid,region,instance,v,label,kind,StaticMapCatalog.Label(calibrated,kind,marker.Interaction)):null;
                 }
                 if(!req.AreaOnly&&(knownExterior||req.EntranceArea.Length==0)&&StaticMapCatalog.Entrance(sheet,req) is {} marker){
                     if(entrance==null&&doors.Count==0&&(req.Accepted||!req.SeekNpc))
                         entrance=StaticPin(marker,marker.Name,DestinationKind.Entrance);
                     // A wilderness giver can stand at the dungeon door. This fallback is only
                     // enabled when the journal/reference identifies the actual map as the giver area.
-                    if(npc==null&&npcs.Count==0&&StaticMapCatalog.PickupHere(req,area))
+                    if(npc==null&&npcs.Count==0&&StaticMapCatalog.PickupHere(req,area)&&
+                       (!sheet.Slug.StartsWith("Map/",StringComparison.Ordinal)||Engine.EntranceLabel(marker.Name,req.Npc)))
                         npc=StaticPin(marker,marker.Name+" (pickup near entrance)",DestinationKind.QuestGiver);
                     staticStatus=entrance!=null||npc!=null?"Static marker matched.":"Static marker matched; map coordinate projection unavailable.";
                 }
@@ -550,7 +563,7 @@ internal sealed class Dh5Reader : IDisposable {
             if(staticStatus.Length>0)diag+=" "+staticStatus;
             if(areaCandidates.Length>0)diag+=plannedRoutes.Length>0?$" Area exits checked: {string.Join(" or ",areaCandidates)}.":" No documented route; checking for an exact direct portal."; 
             diag+=$" Map 0x{map.AreaDid:X8}, image 0x{map.MapImageId:X8}.";
-            var result=new World(map.AreaDid,region,instance,located,pos,forward,area,req.QuestKey,npc,entrance,DateTime.UtcNow,areaPortal,areaDestination,diag,req.Accepted,req.SeekNpc,req.EntranceArea,playerBlock,outdoor,playerCell,cameraForward,areaCandidates,plannedRoutes);
+            var result=new World(map.AreaDid,region,instance,located,pos,forward,area,req.QuestKey,npc,entrance,DateTime.UtcNow,areaPortal,areaDestination,diag,req.Accepted,req.SeekNpc,req.EntranceArea,playerBlock,outdoor,playerCell,cameraForward,areaCandidates,plannedRoutes,mapPoint.Valid?mapPoint:null);
             lastScan=result;lastScanEpoch=scanEpoch;lastScanImage=map.MapImageId;return result;
         }catch(Exception ex){return Waiting("Navigation read failed: "+ex.GetType().Name);}
     }
@@ -679,4 +692,3 @@ internal sealed class Dh5Reader : IDisposable {
     void Publish(Snapshot value,long e){if(!disposed&&e==Volatile.Read(ref epoch))Volatile.Write(ref snapshot,value);}
     public void Dispose(){disposed=true;stop.Cancel();if(Volatile.Read(ref checkpoint) is {} entry)Persist(entry,true);Volatile.Write(ref snapshot,Snapshot.Empty("Disposed"));}
 }
-

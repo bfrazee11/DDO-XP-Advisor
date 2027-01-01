@@ -131,12 +131,17 @@ public sealed record Run(DateTime At, QuestKey Key, Difficulty Difficulty, int S
 public enum DestinationKind { QuestGiver, Entrance, AreaEntrance }
 public enum ArrowMode { Both, QuestGiver, Entrance, Auto }
 public sealed record Pin(uint Area, byte Region, uint Instance, Vector3 Position, string Name, DestinationKind Kind, string Source);
-public sealed record World(uint Area, byte Region, uint Instance, bool Valid, Vector3 Player, Vector2? Forward, string AreaName, string QuestKey, Pin? Npc, Pin? Entrance, DateTime At, Pin? AreaEntrance=null, string AreaDestination="", string Diagnostic="", bool Accepted=false, bool SeekNpc=true, string TargetEntranceArea="", uint? LandblockRaw=null, bool OutdoorGrid=false, ushort? CellId=null, Vector2? CameraForward=null, string[]? AreaCandidates=null, string[][]? PlannedRoutes=null) {
+public sealed record World(uint Area, byte Region, uint Instance, bool Valid, Vector3 Player, Vector2? Forward, string AreaName, string QuestKey, Pin? Npc, Pin? Entrance, DateTime At, Pin? AreaEntrance=null, string AreaDestination="", string Diagnostic="", bool Accepted=false, bool SeekNpc=true, string TargetEntranceArea="", uint? LandblockRaw=null, bool OutdoorGrid=false, ushort? CellId=null, Vector2? CameraForward=null, string[]? AreaCandidates=null, string[][]? PlannedRoutes=null,MapPosition? MapPoint=null) {
     public static World Empty => new(0,0,0,false,default,null,"","",null,null,DateTime.MinValue);
 }
 public sealed record NavigationTarget(string QuestKey, string Name, string Npc, string Area, string Entrance, uint[] QuestDids, bool AreaOnly=false, bool Accepted=false, bool SeekNpc=true, string EntranceArea="", string CatalogEntrance="", uint[]? DestinationDids=null, string[]? GiverAreas=null, TravelLink[]? TravelLinks=null, string[]? AvoidAreas=null);
 public sealed record EntranceCandidate(Pin Pin,int Confidence);
-public sealed record SavedDestination(string QuestKey, DestinationKind Kind, uint Area, byte Region, Vector3 Position, string AreaName, string Label, bool Observed=false, uint? LandblockRaw=null, bool OutdoorGrid=false, ushort? CellId=null, bool PreferManual=false, bool TravelVerified=false);
+// A manually confirmed point on an exact map image can give an estimated bearing
+// across interior cells without assuming their local coordinate frames are shared.
+public sealed record MapPosition(uint Image,float Scale,int X,int Y){
+    public bool Valid=>Image!=0&&float.IsFinite(Scale)&&Scale>0&&X>=0&&Y>=0;
+}
+public sealed record SavedDestination(string QuestKey, DestinationKind Kind, uint Area, byte Region, Vector3 Position, string AreaName, string Label, bool Observed=false, uint? LandblockRaw=null, bool OutdoorGrid=false, ushort? CellId=null, bool PreferManual=false, bool TravelVerified=false,MapPosition? MapPoint=null);
 public sealed record ArrowBearing(Vector2 Direction, double Distance, bool Arrived, float HeightDifference, string Label, string Source, bool Estimated=false);
 public sealed record Snapshot(Character? Character, Quest[] Quests, bool JournalFresh, string Status, World World, DateTime At, SessionSummary? Session=null) {
     public static Snapshot Empty(string status="Waiting for character") => new(null,[],false,status,World.Empty,DateTime.MinValue);
@@ -225,7 +230,7 @@ public static class Engine {
     public static bool SeekEntrance(Quest q,Options s)=>IsAccepted(q)||(!s.AutoQuestStage&&(s.ArrowMode is ArrowMode.Both or ArrowMode.Entrance));
     public static string AreaGoal(NavigationTarget req){
         return req.AreaOnly?req.Area:req.Accepted||!req.SeekNpc?
-            (!string.IsNullOrWhiteSpace(req.EntranceArea)?req.EntranceArea:SameArea(req.Entrance,req.Area)?"":req.Entrance):req.Area;
+            (!string.IsNullOrWhiteSpace(req.EntranceArea)?req.EntranceArea:SameArea(req.Entrance,req.Area)||!RouteCatalog.IsKnownArea(req.Entrance)?"":req.Entrance):req.Area;
     }
     public static string[][] AreaRoutes(NavigationTarget req,string current){
         if(!req.AreaOnly&&!req.Accepted&&req.SeekNpc&&req.GiverAreas?.Any(g=>SameArea(current,g))==true)return [];
@@ -282,7 +287,7 @@ public static class Engine {
         if(questLocationNote&&(quest||door))return 90;
         if(portalEvidence&&door)return 80;
         if(portalEvidence&&quest)return 70;
-        if(knownExterior&&!string.IsNullOrWhiteSpace(req.CatalogEntrance)&&labels.Any(n=>EntranceLabel(n,req.CatalogEntrance)))return 50;
+        if(knownExterior&&labels.Any(n=>EntranceLabel(n,req.CatalogEntrance)||EntranceLabel(n,req.Name)))return 50;
         return 0;
     }
     public static Pin? BestEntrance(IEnumerable<EntranceCandidate> options){
@@ -422,6 +427,11 @@ public static class Engine {
             if(n.EndsWith(suffix,StringComparison.OrdinalIgnoreCase)&&SameArea(n[..^suffix.Length],expected))return true;
         return false;
     }
+    public static bool GenericDoorLabel(string? label){
+        if(string.IsNullOrWhiteSpace(label))return false;
+        var name=label.Trim();
+        return new[]{"Door","Exit","Entrance","Portal","Doorway","Front Door","Back Door","Exit Door"}.Any(n=>SameText(n,name));
+    }
     public static bool ExplicitAreaPortalLabel(string? candidate,string? expected){
         if(string.IsNullOrWhiteSpace(candidate)||string.IsNullOrWhiteSpace(expected)||SameArea(candidate,expected))return false;
         return PortalAreaName(candidate,expected);
@@ -451,7 +461,7 @@ public static class Engine {
     internal static uint? CatalogDestination(MapMarker? marker,NavigationTarget req,bool knownExterior)=>
         knownExterior&&marker is {Door:true,Did:>0}&&marker.Quests.Any(q=>SameText(q,req.Name))?marker.Did:null;
     public static double HorizontalDistance(Vector3 a,Vector3 b)=>Vector2.Distance(new(a.X,a.Y),new(b.X,b.Y));
-    public static bool IsEstimatedPin(Pin pin)=>MapsterCache.IsCached(pin)||StaticMapCatalog.IsEstimate(pin)||(pin.Source.Contains("entrance marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("area portal marker estimate",StringComparison.OrdinalIgnoreCase));
+    public static bool IsEstimatedPin(Pin pin)=>MapsterCache.IsCached(pin)||StaticMapCatalog.IsEstimate(pin)||(pin.Source.Contains("entrance marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("area portal marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("saved map estimate",StringComparison.OrdinalIgnoreCase));
     public static bool ShouldRefineEntrance(Pin? entrance,Vector3 player,bool staticReady,Vector3? staticPoint)=>
         entrance!=null?IsEstimatedPin(entrance)&&HorizontalDistance(entrance.Position,player)<=45:
         !staticReady||staticPoint is Vector3 point&&HorizontalDistance(point,player)<=45;
@@ -470,12 +480,25 @@ public static class Engine {
         if(kind==DestinationKind.AreaEntrance && (string.IsNullOrWhiteSpace(w.AreaDestination)||SameArea(w.AreaName,w.AreaDestination)))return null;
         if(live!=null&&(live.Kind!=kind||live.Area!=w.Area||live.Region!=w.Region||live.Instance!=w.Instance||!Valid(live.Position)))live=null;
         var storageKey=kind==DestinationKind.AreaEntrance?AreaRouteKey(w.AreaDestination):questKey;
-        var matches=saved.Where(s=>s.QuestKey==storageKey&&s.Kind==kind&&s.Area==w.Area&&s.Region==w.Region&&Valid(s.Position)&&SameCoordinateFrame(w,s)).Take(2).ToArray();
+        var matches=saved.Where(s=>s.QuestKey==storageKey&&s.Kind==kind&&s.Area==w.Area&&s.Region==w.Region&&Valid(s.Position)&&SameCoordinateFrame(w,s)&&(s.MapPoint==null||w.MapPoint==null||s.MapPoint.Image==w.MapPoint.Image)).Take(2).ToArray();
         // An explicitly corrected entrance is more accurate than the portal object origin.
         if((kind is DestinationKind.Entrance or DestinationKind.AreaEntrance)&&matches.Length==1&&matches[0].PreferManual&&!matches[0].Observed)
             return new Pin(w.Area,w.Region,w.Instance,matches[0].Position,matches[0].Label,kind,kind==DestinationKind.Entrance?"Manually corrected entrance":"Manually corrected area portal");
         if(live!=null&&!IsEstimatedPin(live))return live;
-        return matches.Length==1?new Pin(w.Area,w.Region,w.Instance,matches[0].Position,matches[0].Label,kind,matches[0].Observed?"Last verified location":"Saved destination"):live;
+        if(matches.Length==1)return new Pin(w.Area,w.Region,w.Instance,matches[0].Position,matches[0].Label,kind,matches[0].Observed?"Last verified location":"Saved destination");
+        if(live!=null)return live;
+        // Indoor local coordinates are cell-relative. Only project an explicit manual
+        // correction from the identical map image and scale; never use another floor/map.
+        if((kind is DestinationKind.Entrance or DestinationKind.AreaEntrance) && !w.OutdoorGrid && w.MapPoint is {Valid:true} current){
+            var projected=saved.Where(s=>s.QuestKey==storageKey&&s.Kind==kind&&s.Area==w.Area&&s.Region==w.Region&&
+                s.PreferManual&&!s.Observed&&!s.OutdoorGrid&&s.MapPoint is {Valid:true} target&&target.Image==current.Image&&Math.Abs(target.Scale-current.Scale)<=current.Scale*.02f).Take(2).ToArray();
+            if(projected.Length==1){
+                var target=projected[0].MapPoint!;
+                var point=w.Player+new Vector3(((float)target.X-current.X)/current.Scale,((float)current.Y-target.Y)/current.Scale,0);
+                if(Valid(point))return new Pin(w.Area,w.Region,w.Instance,point,projected[0].Label,kind,"Manually saved map estimate");
+            }
+        }
+        return null;
     }
     public static bool SameCoordinateFrame(World w,SavedDestination s)=>
         w.LandblockRaw==null?s.LandblockRaw==null:

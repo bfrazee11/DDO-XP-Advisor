@@ -31,10 +31,10 @@ for line in (ROOT/'src'/'StaticMaps.txt').read_text(encoding='utf-8').splitlines
     row=line.split('|')
     for marker in row[6:]:
         kind,name,did,x,y,quests=marker.split('~')
-        if kind!='D':continue
-        static_by_door[door_key(name)].append({'Exterior area':row[0],'Entrance':name,'Source':'https://ddonexus.com/Wilderness/'+row[1]})
+        if kind not in ('D','I'):continue
+        static_by_door[door_key(name)].append({'Exterior area':row[0],'Entrance':name,'Source':'https://ddonexus.com/'+(row[1].split('@')[0] if row[1].startswith(('Map/','Wilderness/')) else 'Wilderness/'+row[1])})
         for q in quests.split(';'):
-            if q: static[q.casefold()].append({'Exterior area':row[0],'Entrance':name,'Source':'https://ddonexus.com/Wilderness/'+row[1]})
+            if q: static[q.casefold()].append({'Exterior area':row[0],'Entrance':name,'Source':'https://ddonexus.com/'+(row[1].split('@')[0] if row[1].startswith(('Map/','Wilderness/')) else 'Wilderness/'+row[1])})
 graph=defaultdict(list)
 for link in links:
     graph[area_key(link['From'])].append(link['To'])
