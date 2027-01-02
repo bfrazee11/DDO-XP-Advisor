@@ -44,9 +44,8 @@ internal sealed class AdvisorUi : IDisposable {
     QuestKey? selected,reviewKey;
     float editMinutes;
     int editNormal,editHard,editElite,editReaper;
-    bool confirmSpot,confirmEntranceHere,lifeResetArmed,completeArmed;
-    string areaCorrectionKey="";
-    DestinationKind markKind=DestinationKind.QuestGiver;
+    bool lifeResetArmed,completeArmed;
+    string areaCorrectionKey="",questCorrectionKey="",questCorrectionNotice="";
     public AdvisorUi(Dh5Reader reader,Store store,Navigation navigation,Plugin plugin,SessionArchiveStore sessionArchive){
         this.reader=reader;this.store=store;this.sessionArchive=sessionArchive;nav=navigation;this.plugin=plugin;
         message=SeedData.LoadLocal(Path.Combine(store.Root,"quest-xp.tsv"));
@@ -62,6 +61,7 @@ internal sealed class AdvisorUi : IDisposable {
     public void ResetPosition(){reset=true;plugin.WindowVisible=true;}
     void Observe(Snapshot snap){
         if(snap.Character==null){
+            questCorrectionKey=questCorrectionNotice=areaCorrectionKey="";
             if(current!=null)Save();
             current=null;key=null;selected=null;reviewKey=null;nav.Stop();
             reader.SetWorldTarget(null);
@@ -69,6 +69,7 @@ internal sealed class AdvisorUi : IDisposable {
         }
         var c=snap.Character;string next=Dh5Reader.IdentityKey(c);
         if(key!=next){
+            questCorrectionKey=questCorrectionNotice=areaCorrectionKey="";
             Save();key=next;current=c;profile=new();guideRouteToken="";dirty=false;writable=true;nav.Stop();selected=reviewKey=null;
             try{profile=store.Load(c);}
             catch(Exception ex){writable=false;message="Profile could not be loaded. Saving disabled to preserve original: "+ex.Message;}
@@ -95,9 +96,17 @@ internal sealed class AdvisorUi : IDisposable {
         if(nav.Target is {} t&&snap.Quests.FirstOrDefault(q=>q.Key==t.Key) is {} live){
             bool wasAccepted=Engine.IsAccepted(t);
             nav.Refresh(live,profile.Settings);
-            if(!wasAccepted&&Engine.IsAccepted(live)){RecalculateRoute();markKind=DestinationKind.Entrance;confirmSpot=false;message="Quest accepted. Guidance now points to its entrance.";}
+            if(!wasAccepted&&Engine.IsAccepted(live)){RecalculateRoute();questCorrectionKey="";questCorrectionNotice="";message="Quest accepted. Guidance now points to its entrance.";}
         }
         ObserveGuide(snap);
+        if(!nav.Active){questCorrectionKey=questCorrectionNotice=areaCorrectionKey="";}
+        else if(nav.Request is {} pending&&questCorrectionKey.Length>0){
+            bool validNpc=questCorrectionKey==Engine.ManualCorrectionKey(snap.World,pending,DestinationKind.QuestGiver,nav.CorrectionEntranceArea)&&
+                Engine.ManualCorrectionBlockReason(snap.World,pending,DestinationKind.QuestGiver,DateTime.UtcNow,nav.CorrectionEntranceArea).Length==0;
+            bool validEntrance=questCorrectionKey==Engine.ManualCorrectionKey(snap.World,pending,DestinationKind.Entrance,nav.CorrectionEntranceArea)&&
+                Engine.ManualCorrectionBlockReason(snap.World,pending,DestinationKind.Entrance,DateTime.UtcNow,nav.CorrectionEntranceArea).Length==0;
+            if(!validNpc&&!validEntrance)questCorrectionKey="";
+        }
         nav.UpdateSaved(destinations);
         nav.ObserveArea(snap.World);
         reader.SetWorldTarget(nav.Request);
@@ -109,21 +118,31 @@ internal sealed class AdvisorUi : IDisposable {
         if(dirty&&(DateTime.UtcNow-saved).TotalSeconds>2)Save();
     }
     void RememberDestinations(World w){
-        if(!destinationsWritable||!profile.Settings.RememberVerifiedDestinations||nav.Request is not {} req||
-            !nav.MatchesWorld(w)||!Engine.Fresh(w,DateTime.UtcNow)||DateTime.UtcNow<nextDestinationSave)return;
-        var updated=new List<SavedDestination>(destinations);bool changed=false;
+        if(!destinationsWritable||!profile.Settings.RememberVerifiedDestinations||nav.Request is not {} req||!nav.MatchesWorld(w))return;
+        var now=DateTime.UtcNow;
+        var updated=new List<SavedDestination>(destinations);bool changed=false;string learned="";
         foreach(var pin in new[]{w.Npc,w.Entrance,w.AreaEntrance}){
-            if(pin==null||pin.Source.StartsWith("Live transport NPC",StringComparison.Ordinal)||pin.Source==StaticMapCatalog.ConfirmedPortalSource||Engine.IsEstimatedPin(pin)||pin.Area!=w.Area||pin.Region!=w.Region||pin.Instance!=w.Instance||!Engine.Valid(pin.Position))continue;
-            string storageKey=pin.Kind==DestinationKind.AreaEntrance?Engine.AreaRouteKey(w.AreaDestination):w.QuestKey;
-            var old=updated.FindIndex(d=>d.QuestKey==storageKey&&d.Kind==pin.Kind&&d.Area==w.Area&&d.Region==w.Region);
-            if(old>=0&&(!updated[old].Observed||Engine.SameCoordinateFrame(w,updated[old])&&Engine.Distance(updated[old].Position,pin.Position)<5&&
-                (pin.Kind!=DestinationKind.AreaEntrance||updated[old].TravelVerified||!pin.Source.Contains("verified area portal",StringComparison.Ordinal))))continue;
-            var value=new SavedDestination(storageKey,pin.Kind,w.Area,w.Region,pin.Position,w.AreaName,pin.Name,true,w.LandblockRaw,w.OutdoorGrid,w.CellId,false,pin.Kind==DestinationKind.AreaEntrance&&pin.Source.Contains("verified area portal",StringComparison.Ordinal));
-            if(old>=0)updated[old]=value;else updated.Add(value);changed=true;
+            if(Engine.ObservedDestination(w,req,pin,now) is not {} value)continue;
+            var old=updated.FindIndex(d=>d.QuestKey==value.QuestKey&&d.Kind==value.Kind&&d.Area==value.Area&&d.Region==value.Region);
+            // Never replace a manual correction. New discoveries bypass the cooldown,
+            // so a fast acceptance or zone transition cannot lose a fresh observation.
+            if(old>=0){
+                var previous=updated[old];
+                if(!previous.Observed||now<nextDestinationSave)continue;
+                if(Engine.SameCoordinateFrame(w,previous)&&Engine.Distance(previous.Position,value.Position)<5&&
+                    previous.TransportNpc==value.TransportNpc&&previous.ObservedMapImage==value.ObservedMapImage&&
+                    (previous.TravelVerified||!value.TravelVerified))continue;
+                updated[old]=value;
+            }else {
+                updated.Add(value);
+                if(value.Kind==DestinationKind.QuestGiver||!string.IsNullOrEmpty(value.TransportNpc))learned=!string.IsNullOrEmpty(value.TransportNpc)?value.TransportNpc:value.Label;
+            }
+            changed=true;
         }
         if(!changed)return;
-        nextDestinationSave=DateTime.UtcNow.AddSeconds(5);
-        try{store.SaveDestinations(updated);destinations=updated;}catch(Exception e){destinationsWritable=false;message="Could not save verified destinations: "+e.Message;}
+        nextDestinationSave=now.AddSeconds(5);
+        try{store.SaveDestinations(updated);destinations=updated;nav.UpdateSaved(destinations);if(learned.Length>0)message="NPC location saved: "+learned;}
+        catch(Exception e){destinationsWritable=false;message="Could not save verified destinations: "+e.Message;}
     }
     public void Render(){
         if(disposed)return;
@@ -153,6 +172,8 @@ internal sealed class AdvisorUi : IDisposable {
                 ImGui.SameLine();if(ImGui.SmallButton(s.ShowArrowOverlay?"Hide arrow":"Show arrow")){s.ShowArrowOverlay=!s.ShowArrowOverlay;Changed();}
                 if(!historyView&&nav.Active){
                     ImGui.TextColored(Accent,nav.Request?.Name??"");
+                    if((!s.ShowArrowOverlay||s.HideArrowInQuest&&snap.World.Diagnostic=="Inside the selected quest")&&nav.Request is {} correctionReq)
+                        QuestCorrectionControls(snap.World,correctionReq,"main");
                     if(snap.World.AreaDestination.Length>0&&nav.MatchesWorld(snap.World))
                         ImGui.TextWrapped(RouteCatalog.Step(snap.World.AreaName,snap.World.AreaDestination,nav.Request));
                     else ImGui.TextWrapped(nav.Status(snap.World,destinations,s));
@@ -224,7 +245,7 @@ internal sealed class AdvisorUi : IDisposable {
         }else if(step.Kind==GuideKind.Wilderness&&WildernessNavigation.Points.FirstOrDefault(p=>p.Key==step.Target) is {} point){nav.StartWilderness(point);reader.SetWorldTarget(nav.Request);}
         else if(step.Kind==GuideKind.Waypoint&&step.Area.Length>0){if(step.MapPoint is {Valid:true} mp)nav.StartWaypoint(step.Area,step.Name,step.MapArea,mp);else nav.StartArea(step.Area);reader.SetWorldTarget(nav.Request);}
         else{nav.Stop();reader.SetWorldTarget(null);if(step.Kind==GuideKind.Quest) return;}
-        guideRouteToken=token;RecalculateRoute();
+        questCorrectionKey=questCorrectionNotice=areaCorrectionKey="";guideRouteToken=token;RecalculateRoute();
     }
     void ObserveGuide(Snapshot snap){
         if(profile.Settings.View!=AdvisorView.Guide||!profile.Settings.AutoGuide||ActiveGuide is not {} g||snap.Character==null)return;
@@ -430,17 +451,18 @@ internal sealed class AdvisorUi : IDisposable {
         var npc=nav.WantsNpc?nav.BearingFor(world,DestinationKind.QuestGiver,destinations,s):null;
         var entrance=nav.WantsEntrance?nav.BearingFor(world,DestinationKind.Entrance,destinations,s):null;
         var area=nav.BearingFor(world,DestinationKind.AreaEntrance,destinations,s);
-        ImGui.SetNextWindowSize(new Vector2(260,150),ImGuiCond.FirstUseEver);
-        Resizable(new Vector2(185,90));
+        ImGui.SetNextWindowSize(req.AreaOnly?new Vector2(260,150):new Vector2(260,225),ImGuiCond.FirstUseEver);
+        Resizable(req.AreaOnly?new Vector2(185,90):new Vector2(225,165));
         ImGui.SetNextWindowBgAlpha(s.ShowArrowBackground?Math.Clamp(s.ArrowBackgroundOpacity,0,1):0);
         if(ImGui.Begin("Quest navigation###XPAdvisorArrowOverlay",ImGuiWindowFlags.NoCollapse)){
-            PushScaledFont(new Vector2(260,150));
+            PushScaledFont(req.AreaOnly?new Vector2(260,150):new Vector2(260,225));
             ImGui.TextWrapped(req.Name);
+            QuestCorrectionControls(world,req,"arrow");
             if(!s.ArrowOnly&&!req.AreaOnly){
                 ImGui.TextDisabled(req.Accepted?"Accepted • quest entrance":nav.WantsNpc?"Before acceptance • quest giver":"Quest entrance");
                 if(req.Accepted&&req.EntranceArea.Length>0)ImGui.TextWrapped("Entrance area: "+req.EntranceArea);
             }
-            var scale=Scale(new Vector2(260,150));
+            var scale=Scale(req.AreaOnly?new Vector2(260,150):new Vector2(260,225));
             double now=System.Diagnostics.Stopwatch.GetTimestamp()/(double)System.Diagnostics.Stopwatch.Frequency;
             if(entrance!=null||npc!=null)area=null;
             if(entrance==null&&npc==null&&nav.MatchesWorld(world)&&world.AreaCandidates is {Length:>0} legs){
@@ -465,20 +487,11 @@ internal sealed class AdvisorUi : IDisposable {
             npc=SmoothArrow(world,DestinationKind.QuestGiver,npc,s,now);
             entrance=SmoothArrow(world,DestinationKind.Entrance,entrance,s,now);
             if(!s.ArrowOnly&&(area!=null||npc!=null||entrance!=null))ImGui.TextDisabled(Engine.UsesCamera(world,s)?"Camera-relative direction":s.CameraRelativeArrows?"Character-relative (camera unavailable)":"Character-relative direction");
-            if(area!=null)DrawArrow(area,"Area entrance",s.AreaArrowColor,scale,s.ArrowSize,s.ArrowStyle);
+            if(area!=null)DrawArrow(area,area.Source.Contains("travel NPC",StringComparison.OrdinalIgnoreCase)||area.Source=="Live transport NPC"?"Travel NPC":"Area entrance",s.AreaArrowColor,scale,s.ArrowSize,s.ArrowStyle);
             if(npc!=null)DrawArrow(npc,"Quest giver",s.NpcArrowColor,scale,s.ArrowSize,s.ArrowStyle);
             if(entrance!=null)DrawArrow(entrance,nav.WildernessTarget!=null?"Wilderness waypoint":"Quest entrance",s.EntranceArrowColor,scale,s.ArrowSize,s.ArrowStyle);
             if(area==null&&npc==null&&entrance==null)ImGui.TextWrapped(nav.Status(world,destinations,s));
             if(entrance is {Estimated:true,Distance:<=15})ImGui.TextWrapped("Approximate marker nearby. Look for the actual doorway; correct its position if needed.");
-            if(!s.ArrowOnly&&req.Accepted&&(entrance==null||entrance.Distance<=25||entrance.Source.StartsWith("DDO Nexus static",StringComparison.Ordinal))&&nav.MatchesWorld(world)&&Engine.Fresh(world,DateTime.UtcNow)&&
-               (req.EntranceArea.Length==0||Engine.SameArea(world.AreaName,req.EntranceArea))){
-                if(ImGui.SmallButton("Correct entrance position here")){confirmEntranceHere=!confirmEntranceHere;}
-                if(confirmEntranceHere){
-                    ImGui.TextWrapped("Stand at the center of the actual outside quest door before confirming. This correction takes priority on this map.");
-                    if(ImGui.SmallButton("Confirm entrance position")){SaveDestination(world,req,DestinationKind.Entrance);confirmEntranceHere=false;}
-                    ImGui.SameLine();if(ImGui.SmallButton("Cancel"))confirmEntranceHere=false;
-                }
-            }
             if(!s.ArrowOnly&&entrance==null&&npc==null&&(area==null||area.Estimated)&&nav.MatchesWorld(world)&&Engine.Fresh(world,DateTime.UtcNow)&&world.AreaCandidates is {Length:>0} routes){
                 foreach(string next in routes){
                     string key=$"{req.QuestKey}|{world.Area}|{world.Region}|{world.Instance}|{next}";
@@ -497,7 +510,7 @@ internal sealed class AdvisorUi : IDisposable {
             if(stalled&&!s.ArrowOnly)ImGui.TextDisabled("No movement detected; recalculate if the route seems stuck.");
             if(ImGui.SmallButton("Recalculate route"))RecalculateRoute();
             if(ActiveGuide!=null&&ImGui.SmallButton("Return to guide"))RouteGuide(reader.Current,true);
-            ImGui.SameLine();if(ImGui.SmallButton("Stop guidance")){nav.Stop();reader.SetWorldTarget(null);confirmEntranceHere=false;areaCorrectionKey="";}
+            ImGui.SameLine();if(ImGui.SmallButton("Stop guidance")){nav.Stop();reader.SetWorldTarget(null);questCorrectionKey=questCorrectionNotice=areaCorrectionKey="";}
             ImGui.PopFont();
         }else ResetArrows();ImGui.End();
     }
@@ -527,7 +540,7 @@ internal sealed class AdvisorUi : IDisposable {
     }
     static string TimeLabel(Result r,Options s)=>r.Minutes is double m?$"{(r.Source.Contains("personal time")?"":"~")}{m:0.#}m quest + {Math.Clamp(s.TravelMinutes,0,60):0.#}m travel":"Time unknown";
     static string XpLabel(Result r,Options s)=>r.XP is double xp?$"{(r.Source.StartsWith("Personal")?"":"~")}{xp:N0} {(Engine.EffectiveGoal(s)==Goal.ReaperXP?"RXP":"XP")}":"XP unknown";
-    void StartGuidance(Quest quest){nav.Start(quest,profile.Settings);nav.UpdateSaved(destinations);markKind=Engine.IsAccepted(quest)?DestinationKind.Entrance:DestinationKind.QuestGiver;reader.SetWorldTarget(nav.Request);confirmSpot=confirmEntranceHere=false;areaCorrectionKey="";}
+    void StartGuidance(Quest quest){nav.Start(quest,profile.Settings);nav.UpdateSaved(destinations);reader.SetWorldTarget(nav.Request);questCorrectionKey=questCorrectionNotice=areaCorrectionKey="";}
     static string QuestTitle(Quest quest)=>quest.Name+" — "+Engine.PackLabel(quest);
     void SagaFilters(Options s){
         if(ImGui.Checkbox("Saga quests only",ref s.SagaOnly))Changed();
@@ -730,10 +743,11 @@ internal sealed class AdvisorUi : IDisposable {
         }
         ImGui.InputText("Go to area",ref areaInput,128);
         if(ImGui.Button("Guide me to area")&&!string.IsNullOrWhiteSpace(areaInput)){
-            nav.StartArea(areaInput);reader.SetWorldTarget(nav.Request);markKind=DestinationKind.AreaEntrance;confirmSpot=false;
+            nav.StartArea(areaInput);reader.SetWorldTarget(nav.Request);questCorrectionKey=questCorrectionNotice=areaCorrectionKey="";
         }
         if(nav.Request is not {} req){ImGui.TextWrapped("Select a quest in Recommended or type a destination, e.g. Cerulean Hills.");return;}
         ImGui.TextUnformatted(req.Name);
+        QuestCorrectionControls(snap.World,req,"settings");
         if(!req.AreaOnly){
             ImGui.TextWrapped($"Quest giver: {req.Npc} | Giver area: {Navigation.DisplayArea(req.Area)} | Enter: {(req.CatalogEntrance.Length>0?req.CatalogEntrance:req.Entrance)}");
             if(req.EntranceArea.Length>0)ImGui.TextWrapped("Entrance area: "+req.EntranceArea);
@@ -757,17 +771,21 @@ internal sealed class AdvisorUi : IDisposable {
             ImGui.TextWrapped($"{kind}: {(pin==null?"Not located in current area":pin.Name+" ("+pin.Source+")")}");
         }
         ImGui.Separator();
-        ImGui.TextWrapped("If a destination isn't loaded, stand at its entrance and save your position. Saved area portals are shared across quests.");
-        if(req.AreaOnly)markKind=DestinationKind.AreaEntrance;else if(Choose("Save destination type",ref markKind))confirmSpot=false;
-        ImGui.Checkbox("I am standing at the correct destination",ref confirmSpot);
-        bool allowSave=markKind!=DestinationKind.AreaEntrance||!string.IsNullOrWhiteSpace(w.AreaDestination);
-        if(destinationsWritable&&confirmSpot&&allowSave&&Engine.Fresh(w,DateTime.UtcNow)&&nav.MatchesWorld(w)&&ImGui.Button("Save this position")){
-            SaveDestination(w,req,markKind);confirmSpot=false;
-        }
+        // Area corrections remain separate from quest NPC and quest entrance controls.
+        string exitKey=Engine.ManualCorrectionKey(w,req,DestinationKind.AreaEntrance,nav.CorrectionEntranceArea);
+        string exitBlocked=CorrectionBlocked(w,req,DestinationKind.AreaEntrance);
+        ImGui.BeginDisabled(exitBlocked.Length>0);
+        if(ImGui.SmallButton("Save area exit"))areaCorrectionKey=exitKey;
+        ImGui.EndDisabled();
+        ImGui.SameLine();
+        ImGui.BeginDisabled(exitBlocked.Length>0||areaCorrectionKey!=exitKey);
+        if(ImGui.SmallButton("Confirm area exit")){SaveDestination(w,req,DestinationKind.AreaEntrance);areaCorrectionKey="";}
+        ImGui.EndDisabled();
+        if(areaCorrectionKey==exitKey){ImGui.TextWrapped("Stand at the correct exit or travel NPC.");if(ImGui.SmallButton("Cancel exit correction"))areaCorrectionKey="";}
         string areaKey=Engine.AreaRouteKey(w.AreaDestination);
         foreach(var d in destinations.Where(d=>d.QuestKey==req.QuestKey||d.QuestKey==areaKey).ToArray()){
             ImGui.PushID(d.Kind+"-"+d.Area+"-"+d.Region);
-            ImGui.TextUnformatted($"{d.Kind} · {Navigation.DisplayArea(d.AreaName)} · map 0x{d.Area:X8}");
+            ImGui.TextUnformatted($"{(string.IsNullOrEmpty(d.TransportNpc)?d.Kind.ToString():d.TransportNpc)} · {Navigation.DisplayArea(d.AreaName)} · map 0x{d.Area:X8}");
             ImGui.SameLine();
             if(destinationsWritable&&ImGui.SmallButton("Delete saved point")){
                 var updated=destinations.Where(x=>x!=d).ToList();
@@ -776,17 +794,52 @@ internal sealed class AdvisorUi : IDisposable {
             ImGui.PopID();
         }
     }
-    void SaveDestination(World w,NavigationTarget req,DestinationKind kind){
-        if(!destinationsWritable||!Engine.Fresh(w,DateTime.UtcNow)||!nav.MatchesWorld(w))return;
-        if(kind==DestinationKind.AreaEntrance&&string.IsNullOrWhiteSpace(w.AreaDestination))return;
-        if(kind==DestinationKind.Entrance&&req.EntranceArea.Length>0&&!Engine.SameArea(w.AreaName,req.EntranceArea)){
-            message="This is not the verified exterior entrance area. Travel to "+req.EntranceArea+" before saving.";return;
+    string CorrectionBlocked(World w,NavigationTarget req,DestinationKind kind)=>!destinationsWritable?"Location saving is disabled.":Engine.ManualCorrectionBlockReason(w,req,kind,DateTime.UtcNow,nav.CorrectionEntranceArea);
+    void QuestCorrectionControls(World w,NavigationTarget req,string scope){
+        if(req.AreaOnly)return;
+        ImGui.PushID("quest-corrections-"+scope);
+        string npcBlocked=CorrectionBlocked(w,req,DestinationKind.QuestGiver),entranceBlocked=CorrectionBlocked(w,req,DestinationKind.Entrance);
+        string npcKey=Engine.ManualCorrectionKey(w,req,DestinationKind.QuestGiver,nav.CorrectionEntranceArea);
+        string entranceKey=Engine.ManualCorrectionKey(w,req,DestinationKind.Entrance,nav.CorrectionEntranceArea);
+        if(questCorrectionKey.Length>0&&
+            (questCorrectionKey!=npcKey&&questCorrectionKey!=entranceKey||questCorrectionKey==npcKey&&npcBlocked.Length>0||questCorrectionKey==entranceKey&&entranceBlocked.Length>0))questCorrectionKey="";
+        void Row(DestinationKind kind,string key,string blocked,string saveLabel,string confirmLabel){
+            float available=ImGui.GetContentRegionAvail().X;
+            bool sideBySide=available>=ImGui.CalcTextSize(saveLabel).X+ImGui.CalcTextSize(confirmLabel).X+32;
+            ImGui.BeginDisabled(blocked.Length>0);
+            if(ImGui.SmallButton(saveLabel)){questCorrectionKey=key;questCorrectionNotice="";}
+            ImGui.EndDisabled();
+            if(sideBySide)ImGui.SameLine();
+            ImGui.BeginDisabled(blocked.Length>0||questCorrectionKey!=key);
+            if(ImGui.SmallButton(confirmLabel)){
+                SaveDestination(w,req,kind);questCorrectionNotice=message;questCorrectionKey="";
+            }
+            ImGui.EndDisabled();
         }
+        Row(DestinationKind.QuestGiver,npcKey,npcBlocked,"Save NPC","Confirm NPC");
+        Row(DestinationKind.Entrance,entranceKey,entranceBlocked,"Save entrance","Confirm entrance");
+        if(questCorrectionKey.Length>0){
+            ImGui.TextWrapped(questCorrectionKey==npcKey?"Stand beside the actual quest giver, then confirm.":"Stand at the actual outside quest entrance, then confirm.");
+            if(ImGui.SmallButton("Cancel correction"))questCorrectionKey="";
+        }else if(questCorrectionNotice.Length>0)ImGui.TextWrapped(questCorrectionNotice);
+        if(npcBlocked.Length>0)ImGui.TextWrapped(npcBlocked);
+        if(entranceBlocked.Length>0&&entranceBlocked!=npcBlocked)ImGui.TextWrapped(entranceBlocked);
+        ImGui.PopID();
+    }
+    void SaveDestination(World w,NavigationTarget req,DestinationKind kind){
+        string blocked=CorrectionBlocked(w,req,kind);
+        if(blocked.Length>0||!nav.MatchesWorld(w)){message=blocked.Length>0?blocked:"Selection changed; retry the correction.";return;}
         string label=kind switch{DestinationKind.AreaEntrance=>w.AreaDestination,DestinationKind.QuestGiver=>req.Npc.Length>0?req.Npc:req.Name+" - quest giver",_=>req.CatalogEntrance.Length>0?req.CatalogEntrance:req.Entrance.Length>0?req.Entrance:req.Name+" - entrance"};
         string key=kind==DestinationKind.AreaEntrance?Engine.AreaRouteKey(w.AreaDestination):req.QuestKey;
-        var record=new SavedDestination(key,kind,w.Area,w.Region,w.Player,w.AreaName,label,false,w.LandblockRaw,w.OutdoorGrid,w.CellId,kind is DestinationKind.Entrance or DestinationKind.AreaEntrance,kind==DestinationKind.AreaEntrance,w.MapPoint);
+        var transport=kind==DestinationKind.AreaEntrance&&RouteCatalog.LiveOnly(w.AreaName,w.AreaDestination)?RouteCatalog.Link(w.AreaName,w.AreaDestination):null;
+        if(transport!=null&&(Engine.SameArea(w.AreaName,"Guild Airship")||w.MapPoint is not {Valid:true}||!w.LandblockRaw.HasValue||transport.Labels.Length==0)){
+            message="This travel NPC requires live navigation or a valid local map.";return;
+        }
+        var record=new SavedDestination(key,kind,w.Area,w.Region,w.Player,w.AreaName,label,false,w.LandblockRaw,w.OutdoorGrid,w.CellId,
+            kind is DestinationKind.Entrance or DestinationKind.AreaEntrance,kind==DestinationKind.AreaEntrance&&transport==null,w.MapPoint,
+            transport?.Labels[0]??"",w.MapPoint?.Image??0);
         var updated=destinations.Where(d=>!(d.QuestKey==record.QuestKey&&d.Kind==record.Kind&&d.Area==record.Area&&d.Region==record.Region)).Append(record).ToList();
-        try{store.SaveDestinations(updated);destinations=updated;nav.UpdateSaved(destinations);message="Destination saved for future visits.";}catch(Exception ex){message="Destination save failed: "+ex.Message;}
+        try{store.SaveDestinations(updated);destinations=updated;nav.UpdateSaved(destinations);message=kind==DestinationKind.QuestGiver?"NPC location saved.":kind==DestinationKind.Entrance?"Quest entrance saved.":"Area destination saved.";}catch(Exception ex){message="Destination save failed: "+ex.Message;}
     }
     void SessionTab(Snapshot snap){
         if(snap.Character is not {} c)return;
@@ -880,7 +933,18 @@ internal sealed class AdvisorUi : IDisposable {
         if(ImGui.ColorEdit4("Text color",ref s.TextColor))Changed();
         if(ImGui.Checkbox("Scale contents when dragging window corners",ref s.AutoWindowScale))Changed();
         if(ImGui.Checkbox("Automatically guide to selected quest",ref s.AutoNavigateSelection))Changed();
-        if(ImGui.Checkbox("Remember verified NPC and portal positions",ref s.RememberVerifiedDestinations))Changed();
+        if(ImGui.Checkbox("Automatically save discovered NPCs and portals",ref s.RememberVerifiedDestinations))Changed();
+        ImGui.TextDisabled("Guild ship transport NPCs always use live positions.");
+        ImGui.TextWrapped($"NPC share files: {store.AutomaticNpcCount} automatic, {store.ManualNpcCount} manual.");
+        if(ImGui.Button("Copy NPC export file paths")){
+            ImGui.SetClipboardText(Path.Combine(store.Root,Store.AutomaticNpcFile)+Environment.NewLine+Path.Combine(store.Root,Store.ManualNpcFile));
+            message="NPC export paths copied.";
+        }
+        if(destinationsWritable&&ImGui.Button("Refresh NPC share files")){
+            store.RefreshNpcExports(destinations);
+            message=store.NpcExportWarning.Length==0?"NPC share files refreshed.":"NPC share export warning: "+store.NpcExportWarning;
+        }
+        if(store.NpcExportWarning.Length>0)ImGui.TextWrapped("NPC share export warning: "+store.NpcExportWarning);
         if(ImGui.Checkbox("Use locally cached Mapster pins",ref s.UseMapsterCache))Changed();
         if(ImGui.Checkbox("Show 2D navigation overlay",ref s.ShowArrowOverlay))Changed();
         if(ImGui.Checkbox("Automatically guide to giver before acceptance and entrance after",ref s.AutoQuestStage))Changed();

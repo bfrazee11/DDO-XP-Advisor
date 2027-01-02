@@ -288,7 +288,7 @@ internal sealed class Dh5Reader : IDisposable {
     int AreaPortalConfidence(Func<uint,IProperty?> get,string? entityName,string? alternateName,string area,string from){
         if(string.IsNullOrWhiteSpace(area)||Engine.SameArea(from,area))return 0;
         // A verified exact transport NPC name is independent of its quest/map-note metadata.
-        if(RouteCatalog.LiveOnly(from,area)&&(RouteCatalog.LabelMatches(from,area,entityName)||RouteCatalog.LabelMatches(from,area,alternateName)))return 130;
+        if(RouteCatalog.LiveOnly(from,area))return RouteCatalog.LabelMatches(from,area,entityName)||RouteCatalog.LabelMatches(from,area,alternateName)||RouteCatalog.LabelMatches(from,area,Text(get((uint)DdoProperty.Name)))?130:0;
         // Quest-location notes and explicit quest portals are not public area transitions.
         if(IsQuestLocationNote(get((uint)DdoProperty.MapNote_Type))||
             PortalQuestFields.Any(f=>NonEmpty(get((uint)f))))return 0;
@@ -300,7 +300,7 @@ internal sealed class Dh5Reader : IDisposable {
         var names=new[]{entityName,alternateName,Text(get((uint)DdoProperty.Name)),Text(get((uint)DdoProperty.MapNote_StringInfo)),Text(get((uint)DdoProperty.PortalPlaceName))};
         bool label=names.Any(n=>Engine.PortalAreaName(n,area));
         // Exact documented transporter NPC/object label; position is an estimate until confirmed.
-        if(names.Any(n=>RouteCatalog.LabelMatches(from,area,n)))return RouteCatalog.LiveOnly(from,area)&&note==null?130:75;
+        if(names.Any(n=>RouteCatalog.LabelMatches(from,area,n)))return 75;
         if(label&&(areaNote||destination))return 85;
         // An exact area/exit label may be visible without its properties. This is only
         // an estimate for a documented public connection, never a fuzzy NPC match.

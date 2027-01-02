@@ -149,7 +149,7 @@ public sealed record EntranceCandidate(Pin Pin,int Confidence);
 public sealed record MapPosition(uint Image,float Scale,int X,int Y){
     public bool Valid=>Image!=0&&float.IsFinite(Scale)&&Scale>0&&X>=0&&Y>=0;
 }
-public sealed record SavedDestination(string QuestKey, DestinationKind Kind, uint Area, byte Region, Vector3 Position, string AreaName, string Label, bool Observed=false, uint? LandblockRaw=null, bool OutdoorGrid=false, ushort? CellId=null, bool PreferManual=false, bool TravelVerified=false,MapPosition? MapPoint=null);
+public sealed record SavedDestination(string QuestKey, DestinationKind Kind, uint Area, byte Region, Vector3 Position, string AreaName, string Label, bool Observed=false, uint? LandblockRaw=null, bool OutdoorGrid=false, ushort? CellId=null, bool PreferManual=false, bool TravelVerified=false,MapPosition? MapPoint=null,string TransportNpc="",uint ObservedMapImage=0);
 public sealed record ArrowBearing(Vector2 Direction, double Distance, bool Arrived, float HeightDifference, string Label, string Source, bool Estimated=false);
 public sealed record Snapshot(Character? Character, Quest[] Quests, bool JournalFresh, string Status, World World, DateTime At, SessionSummary? Session=null) {
     public static Snapshot Empty(string status="Waiting for character") => new(null,[],false,status,World.Empty,DateTime.MinValue);
@@ -507,7 +507,49 @@ public static class Engine {
     internal static uint? CatalogDestination(MapMarker? marker,NavigationTarget req,bool knownExterior)=>
         knownExterior&&marker is {Door:true,Did:>0}&&marker.Quests.Any(q=>SameText(q,req.Name))?marker.Did:null;
     public static double HorizontalDistance(Vector3 a,Vector3 b)=>Vector2.Distance(new(a.X,a.Y),new(b.X,b.Y));
-    public static bool IsEstimatedPin(Pin pin)=>MapsterCache.IsCached(pin)||StaticMapCatalog.IsEstimate(pin)||(pin.Source.Contains("entrance marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("area portal marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("saved map estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("Wilderness map estimate",StringComparison.OrdinalIgnoreCase));
+    public static bool IsEstimatedPin(Pin pin)=> (pin.Source is "Last observed travel NPC" or "Manually saved travel NPC")||MapsterCache.IsCached(pin)||StaticMapCatalog.IsEstimate(pin)||(pin.Source.Contains("entrance marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("area portal marker estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("saved map estimate",StringComparison.OrdinalIgnoreCase)||pin.Source.Contains("Wilderness map estimate",StringComparison.OrdinalIgnoreCase));
+    // User-confirmed correction controls remain visible independently of live arrows and quest stage.
+    public static string ManualCorrectionBlockReason(World w,NavigationTarget req,DestinationKind kind,DateTime now,string verifiedExterior=""){
+        if(kind!=DestinationKind.AreaEntrance&&req.AreaOnly)return "Select a quest first.";
+        if(w.Diagnostic=="Inside the selected quest")return "Return to the public quest entrance.";
+        if(!Fresh(w,now)||w.QuestKey!=req.QuestKey||w.Accepted!=req.Accepted||w.SeekNpc!=req.SeekNpc||
+            !SameTextOrEmpty(w.TargetEntranceArea,req.EntranceArea)||string.IsNullOrWhiteSpace(w.AreaName))return "Waiting for valid current location.";
+        if(kind==DestinationKind.QuestGiver&&SameArea(w.AreaName,"Guild Airship"))return "Guild ship NPC locations are live-only.";
+        if(kind==DestinationKind.Entrance){
+            var exterior=string.IsNullOrWhiteSpace(verifiedExterior)?req.EntranceArea:verifiedExterior;
+            if(!string.IsNullOrWhiteSpace(exterior)&&!SameArea(w.AreaName,exterior))return "Entrance: travel to "+exterior+".";
+        }
+        if(kind==DestinationKind.AreaEntrance){
+            if(string.IsNullOrWhiteSpace(w.AreaDestination)||SameArea(w.AreaName,w.AreaDestination))return "No next area selected.";
+            if(RouteCatalog.LiveOnly(w.AreaName,w.AreaDestination)&&
+                (SameArea(w.AreaName,"Guild Airship")||w.MapPoint is not {Valid:true}||!w.LandblockRaw.HasValue))return "This travel NPC requires live navigation or a valid local map.";
+        }
+        return "";
+    }
+    // Changing quest, stage, map, instance, interior cell or destination requires a fresh confirmation.
+    public static string ManualCorrectionKey(World w,NavigationTarget req,DestinationKind kind,string verifiedExterior="")=>
+        $"{req.QuestKey}|{req.Accepted}|{req.SeekNpc}|{req.Npc}|{req.Entrance}|{verifiedExterior}|{kind}|{w.Area}|{w.Region}|{w.Instance}|{AreaRouteKey(w.AreaName)}|{w.MapPoint?.Image}|{w.OutdoorGrid}|{(w.OutdoorGrid?0u:w.LandblockRaw)}|{(w.OutdoorGrid?(ushort)0:w.CellId)}|{(kind==DestinationKind.AreaEntrance?w.AreaDestination:"")}";
+    public static SavedDestination? ObservedDestination(World w,NavigationTarget req,Pin? pin,DateTime now){
+        if(pin==null||!Fresh(w,now)||w.QuestKey!=req.QuestKey||w.Accepted!=req.Accepted||w.SeekNpc!=req.SeekNpc||
+            !SameTextOrEmpty(w.TargetEntranceArea,req.EntranceArea)||string.IsNullOrWhiteSpace(w.AreaName)||
+            pin.Area!=w.Area||pin.Region!=w.Region||pin.Instance!=w.Instance||!Valid(pin.Position)||
+            IsEstimatedPin(pin)||pin.Source==StaticMapCatalog.ConfirmedPortalSource)return null;
+        if(pin.Kind==DestinationKind.QuestGiver&&(SameArea(w.AreaName,"Guild Airship")||!req.SeekNpc||req.AreaOnly||
+            !SameText(req.Npc,pin.Name)||pin.Source is not ("Selected matching NPC" or "Loaded matching NPC")))return null;
+        if(pin.Kind==DestinationKind.AreaEntrance&&(string.IsNullOrWhiteSpace(w.AreaDestination)||!SameArea(pin.Name,w.AreaDestination)))return null;
+        bool transporter=pin.Kind==DestinationKind.AreaEntrance&&pin.Source=="Live transport NPC";
+        string transport="";
+        uint image=w.MapPoint is {Valid:true} mp?mp.Image:0;
+        if(transporter){
+            if(SameArea(w.AreaName,"Guild Airship"))return null;
+            var link=RouteCatalog.Link(w.AreaName,w.AreaDestination);
+            if(link is not {LiveOnly:true}||link.Labels.Length==0||image==0||!w.LandblockRaw.HasValue)return null;
+            transport=link.Labels[0];
+        }else if(pin.Kind==DestinationKind.AreaEntrance&&RouteCatalog.LiveOnly(w.AreaName,w.AreaDestination))return null;
+        var key=pin.Kind==DestinationKind.AreaEntrance?AreaRouteKey(w.AreaDestination):w.QuestKey;
+        return new(key,pin.Kind,w.Area,w.Region,pin.Position,w.AreaName,pin.Name,true,w.LandblockRaw,w.OutdoorGrid,w.CellId,false,
+            !transporter&&pin.Kind==DestinationKind.AreaEntrance&&pin.Source.Contains("verified area portal",StringComparison.Ordinal),null,transport,image);
+    }
     public static bool ShouldRefineEntrance(Pin? entrance,Vector3 player,bool staticReady,Vector3? staticPoint)=>
         entrance!=null?IsEstimatedPin(entrance)&&HorizontalDistance(entrance.Position,player)<=45:
         !staticReady||staticPoint is Vector3 point&&HorizontalDistance(point,player)<=45;
@@ -526,7 +568,7 @@ public static class Engine {
         if(kind==DestinationKind.AreaEntrance && (string.IsNullOrWhiteSpace(w.AreaDestination)||SameArea(w.AreaName,w.AreaDestination)))return null;
         if(live!=null&&(live.Kind!=kind||live.Area!=w.Area||live.Region!=w.Region||live.Instance!=w.Instance||!Valid(live.Position)))live=null;
         var storageKey=kind==DestinationKind.AreaEntrance?AreaRouteKey(w.AreaDestination):questKey;
-        var matches=saved.Where(s=>s.QuestKey==storageKey&&s.Kind==kind&&s.Area==w.Area&&s.Region==w.Region&&Valid(s.Position)&&SameCoordinateFrame(w,s)&&(s.MapPoint==null||w.MapPoint==null||s.MapPoint.Image==w.MapPoint.Image)).Take(2).ToArray();
+        var matches=saved.Where(s=>string.IsNullOrEmpty(s.TransportNpc)&&s.QuestKey==storageKey&&s.Kind==kind&&s.Area==w.Area&&s.Region==w.Region&&Valid(s.Position)&&SameCoordinateFrame(w,s)&&(s.ObservedMapImage==0||w.MapPoint==null||s.ObservedMapImage==w.MapPoint.Image)&&(s.MapPoint==null||w.MapPoint==null||s.MapPoint.Image==w.MapPoint.Image)).Take(2).ToArray();
         // An explicitly corrected entrance is more accurate than the portal object origin.
         if((kind is DestinationKind.Entrance or DestinationKind.AreaEntrance)&&matches.Length==1&&matches[0].PreferManual&&!matches[0].Observed)
             return new Pin(w.Area,w.Region,w.Instance,matches[0].Position,matches[0].Label,kind,kind==DestinationKind.Entrance?"Manually corrected entrance":"Manually corrected area portal");
@@ -536,7 +578,7 @@ public static class Engine {
         // Indoor local coordinates are cell-relative. Only project an explicit manual
         // correction from the identical map image and scale; never use another floor/map.
         if((kind is DestinationKind.Entrance or DestinationKind.AreaEntrance) && !w.OutdoorGrid && w.MapPoint is {Valid:true} current){
-            var projected=saved.Where(s=>s.QuestKey==storageKey&&s.Kind==kind&&s.Area==w.Area&&s.Region==w.Region&&
+            var projected=saved.Where(s=>string.IsNullOrEmpty(s.TransportNpc)&&s.QuestKey==storageKey&&s.Kind==kind&&s.Area==w.Area&&s.Region==w.Region&&
                 s.PreferManual&&!s.Observed&&!s.OutdoorGrid&&s.MapPoint is {Valid:true} target&&target.Image==current.Image&&Math.Abs(target.Scale-current.Scale)<=current.Scale*.02f).Take(2).ToArray();
             if(projected.Length==1){
                 var target=projected[0].MapPoint!;
@@ -618,13 +660,59 @@ public sealed class Store {
         p.Guides.Any(g=>g==null||g.Steps==null||g.Steps.Any(x=>x==null))||p.GuideProgresses.Values.Any(g=>g==null||g.Done==null))throw new InvalidDataException("Invalid profile.");
         return p;
     }
+    public const string AutomaticNpcFile="npc-locations-automatic.json",ManualNpcFile="npc-locations-manual.json";
+    public string NpcExportWarning {get;private set;}="";
+    public int AutomaticNpcCount {get;private set;}
+    public int ManualNpcCount {get;private set;}
+    // Shareable views only. The existing destination database remains the source of truth.
+    public static (SavedDestination[] Automatic,SavedDestination[] Manual) NpcExports(IEnumerable<SavedDestination> destinations){
+        var points=new List<SavedDestination>();
+        foreach(var d in destinations){
+            if(Engine.SameArea(d.AreaName,"Guild Airship"))continue;
+            if(d.Kind==DestinationKind.QuestGiver){points.Add(d);continue;}
+            if(d.Kind!=DestinationKind.AreaEntrance)continue;
+            if(!string.IsNullOrWhiteSpace(d.TransportNpc)){points.Add(d with{TravelVerified=false});continue;}
+            // Older versions allowed manually marking a documented transport leg as an area
+            // entrance. Classify that manual point for export without changing the local file.
+            if(!d.Observed&&!string.IsNullOrWhiteSpace(d.Label)&&d.QuestKey==Engine.AreaRouteKey(d.Label)&&RouteCatalog.Link(d.AreaName,d.Label) is {LiveOnly:true,Labels.Length:>0} known)
+                points.Add(d with{TransportNpc=known.Labels[0],TravelVerified=false,ObservedMapImage=d.ObservedMapImage!=0?d.ObservedMapImage:d.MapPoint?.Image??0});
+        }
+        var ordered=points.OrderBy(d=>d.AreaName,StringComparer.OrdinalIgnoreCase)
+            .ThenBy(d=>!string.IsNullOrWhiteSpace(d.TransportNpc)?d.TransportNpc:d.Label,StringComparer.OrdinalIgnoreCase)
+            .ThenBy(d=>d.QuestKey,StringComparer.Ordinal).ThenBy(d=>d.Area).ThenBy(d=>d.Region).ToArray();
+        return (ordered.Where(d=>d.Observed).ToArray(),ordered.Where(d=>!d.Observed).ToArray());
+    }
+    public void RefreshNpcExports(IEnumerable<SavedDestination> destinations){
+        var (automatic,manual)=NpcExports(destinations);
+        AutomaticNpcCount=automatic.Length;ManualNpcCount=manual.Length;
+        var problems=new List<string>();
+        // Failure of one optional share file must not disable canonical location saving.
+        void Export(string name,SavedDestination[] entries){
+            var path=Path.Combine(Root,name);
+            try{
+                string json=JsonSerializer.Serialize(entries,Json);
+                if(!File.Exists(path)||File.ReadAllText(path)!=json)Write(path,entries);
+            }catch(Exception ex){problems.Add(name+": "+ex.Message);}
+        }
+        Export(AutomaticNpcFile,automatic);Export(ManualNpcFile,manual);
+        NpcExportWarning=string.Join("; ",problems);
+    }
     public List<SavedDestination> LoadDestinations(){
-        var f=Path.Combine(Root,"destinations.json");if(!File.Exists(f))return [];
+        var f=Path.Combine(Root,"destinations.json");
+        if(!File.Exists(f)){
+            if(!File.Exists(Path.Combine(Root,AutomaticNpcFile))&&!File.Exists(Path.Combine(Root,ManualNpcFile)))RefreshNpcExports(Array.Empty<SavedDestination>());
+            else NpcExportWarning="Local destination database missing; existing NPC share files preserved.";
+            return [];
+        }
         var entries=JsonSerializer.Deserialize<List<SavedDestination>>(File.ReadAllText(f),Json)??throw new InvalidDataException("Missing destinations.");
         if(entries.Any(x=>x==null||x.Area==0||string.IsNullOrWhiteSpace(x.QuestKey)||!Engine.Valid(x.Position)||!Enum.IsDefined(x.Kind))||
             entries.GroupBy(x=>(x.QuestKey,x.Kind,x.Area,x.Region)).Any(g=>g.Count()>1))throw new InvalidDataException("Invalid or duplicate destination.");
+        RefreshNpcExports(entries);
         return entries;
     }
-    public void SaveDestinations(List<SavedDestination> destinations)=>Write(Path.Combine(Root,"destinations.json"),destinations);
+    public void SaveDestinations(List<SavedDestination> destinations){
+        Write(Path.Combine(Root,"destinations.json"),destinations);
+        RefreshNpcExports(destinations);
+    }
     void Write<T>(string path,T data){var temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";try{File.WriteAllText(temp,JsonSerializer.Serialize(data,Json));File.Move(temp,path,true);}finally{if(File.Exists(temp))File.Delete(temp);}}
 }

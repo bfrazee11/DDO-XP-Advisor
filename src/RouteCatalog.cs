@@ -61,8 +61,22 @@ internal static class RouteCatalog {
         foreach(var next in route){var leg=Link(from,next);if(leg is {Condition.Length:>0})conditions.Add(leg.Condition);from=next;}
         return string.Join("; ",conditions.Distinct());
     }
+    // A prior live observation can guide to the same named NPC on the same map and
+    // coordinate frame, even for a different destination in that NPC's menu.
+    // It is not evidence of a physical portal or a new route.
+    public static Pin? RememberedTransport(World w,string next,IEnumerable<SavedDestination> saved,DateTime now){
+        if(!Engine.Fresh(w,now)||Engine.SameArea(w.AreaName,"Guild Airship")||!LiveOnly(w.AreaName,next)||w.MapPoint is not {Valid:true} map||!w.LandblockRaw.HasValue)return null;
+        var candidates=saved.Where(d=>d.Kind==DestinationKind.AreaEntrance&&(d.Observed||d.PreferManual)&&!string.IsNullOrWhiteSpace(d.TransportNpc)&&
+            d.Area==w.Area&&d.Region==w.Region&&d.ObservedMapImage==map.Image&&Engine.SameArea(d.AreaName,w.AreaName)&&
+            Engine.SameCoordinateFrame(w,d)&&Engine.Valid(d.Position)&&LabelMatches(w.AreaName,next,d.TransportNpc)).ToArray();
+        if(candidates.Length==0)return null;
+        // Conflicting sightings do not silently choose a position.
+        var best=candidates.FirstOrDefault(d=>!d.Observed&&d.PreferManual)??candidates.FirstOrDefault(d=>Engine.SameArea(d.Label,next))??candidates[0];
+        if(candidates.Any(d=>Engine.Distance(d.Position,best.Position)>5))return null;
+        return new(w.Area,w.Region,w.Instance,best.Position,next,DestinationKind.AreaEntrance,best.Observed?"Last observed travel NPC":"Manually saved travel NPC");
+    }
     public static TravelLink[] SavedLinks(IEnumerable<SavedDestination> saved)=>saved
-        .Where(d=>d.Kind==DestinationKind.AreaEntrance&&(d.TravelVerified||!d.Observed&&d.PreferManual)&&
+        .Where(d=>string.IsNullOrEmpty(d.TransportNpc)&&d.Kind==DestinationKind.AreaEntrance&&(d.TravelVerified||!d.Observed&&d.PreferManual)&&
             !string.IsNullOrWhiteSpace(d.AreaName)&&!string.IsNullOrWhiteSpace(d.Label)&&!Engine.SameArea(d.AreaName,d.Label)&&
             d.QuestKey==Engine.AreaRouteKey(d.Label)&&Engine.Valid(d.Position))
         .Select(d=>new TravelLink(d.AreaName,d.Label,[],"Local confirmed exit"))

@@ -20,7 +20,9 @@ internal sealed class Navigation {
     public void StartWilderness(WildernessPoint p){StartArea(p.BaseArea);WildernessTarget=p;}
     public void StartTurnIn(Quest q,Options options){Start(q,options);turnIn=true;seekNpc=true;seekEntrance=false;}
     string entranceArea="",catalogDoor="";
+    public string CorrectionEntranceArea=>entranceArea;
     TravelLink[] savedTravel=[];
+    string rememberedGiverArea="";
     readonly List<string> routeHistory=[];
     void ClearRoute()=>routeHistory.Clear();
     // Record actual changes within a navigation run, not a guessed journey. Avoid
@@ -35,7 +37,7 @@ internal sealed class Navigation {
     string[] Avoid=>routeHistory.Count>1?routeHistory.Take(routeHistory.Count-1).ToArray():[];
 
     public bool Active=>Target!=null||AreaTarget.Length>0;
-    public void Start(Quest q,Options options){ClearRoute();turnIn=false;WildernessTarget=null;CustomPoint=null;Target=q;AreaTarget="";entranceArea=catalogDoor="";Refresh(q,options);}
+    public void Start(Quest q,Options options){ClearRoute();turnIn=false;WildernessTarget=null;CustomPoint=null;Target=q;AreaTarget="";entranceArea=catalogDoor=rememberedGiverArea="";Refresh(q,options);}
     // Refresh from the current journal, not the copy captured when the recommendation was selected.
     public void Refresh(Quest q,Options options){
         if(Target?.Key!=q.Key)return;
@@ -46,7 +48,13 @@ internal sealed class Navigation {
     }
     public void UpdateSaved(IEnumerable<SavedDestination> saved){
         savedTravel=RouteCatalog.SavedLinks(saved);
+        rememberedGiverArea="";
         if(Target is not {} q)return;
+        if(string.IsNullOrWhiteSpace(GiverArea(q))&&GiverAreas(q) is not {Length:>0}){
+            var giverAreas=saved.Where(d=>d.Kind==DestinationKind.QuestGiver&&d.QuestKey==q.Key.ToString()&&Engine.SameText(d.Label,q.Npc)&&!string.IsNullOrWhiteSpace(d.AreaName)&&Engine.Valid(d.Position))
+                .Select(d=>d.AreaName).GroupBy(Engine.AreaRouteKey).Select(g=>g.First()).Take(2).ToArray();
+            if(giverAreas.Length==1)rememberedGiverArea=giverAreas[0];
+        }
         var known=NexusCatalog.ResolveEntrance(q);
         catalogDoor=NexusCatalog.PreferJournal(known?.Door??"",NexusCatalog.Find(q.Name,q.Key.Level)?.Destination);
         if(known!=null){entranceArea=known.Area;return;}
@@ -77,7 +85,7 @@ internal sealed class Navigation {
            (string.IsNullOrWhiteSpace(q.Location)||Engine.SameArea(q.Location,"Three-Barrel Cove")))return known[0];
         return q.Location;
     }
-    public NavigationTarget? Request=>Target is {} q?new(q.Key.ToString(),q.Name,q.Npc,GiverArea(q),catalogDoor.Length>0?catalogDoor:q.Entrance,
+    public NavigationTarget? Request=>Target is {} q?new(q.Key.ToString(),q.Name,q.Npc,rememberedGiverArea.Length>0?rememberedGiverArea:GiverArea(q),catalogDoor.Length>0?catalogDoor:q.Entrance,
         q.AliasDids.Append(q.Key.Did).Distinct().Where(id=>id!=0).ToArray(),false,!turnIn&&Engine.IsAccepted(q),seekNpc,turnIn?"":entranceArea,catalogDoor,q.DestinationDids?.ToArray(),GiverAreas(q),savedTravel,Avoid):
         AreaTarget.Length>0?new(WildernessTarget?.Key??(CustomPoint!=null?"WAYPOINT:"+customArea+":"+CustomPoint.Image+":"+CustomPoint.X+":"+CustomPoint.Y:Engine.AreaRouteKey(AreaTarget)),WildernessTarget?.Name??(CustomPoint!=null?customName:AreaTarget),"",AreaTarget,"",[],true,false,false,TravelLinks:savedTravel,AvoidAreas:Avoid):null;
     public bool MatchesWorld(World w)=>Request is {} r&&w.QuestKey==r.QuestKey&&w.Accepted==r.Accepted&&w.SeekNpc==r.SeekNpc&&Engine.SameTextOrEmpty(w.TargetEntranceArea,r.EntranceArea);
@@ -95,11 +103,16 @@ internal sealed class Navigation {
                 var scoped=w with{AreaDestination=next,AreaEntrance=w.AreaEntrance is {} p&&Engine.SameArea(p.Name,next)?p:null};
                 if(RouteCatalog.LiveOnly(w.AreaName,next)){
                     if(scoped.AreaEntrance is {} live&&live.Source.StartsWith("Live transport NPC",StringComparison.Ordinal))return Engine.ResolvePin(scoped,r.QuestKey,kind,Array.Empty<SavedDestination>(),DateTime.UtcNow);
+                    if(RouteCatalog.RememberedTransport(scoped,next,saved,DateTime.UtcNow) is {} remembered)return remembered;
                     continue;
                 }
                 if(Engine.ResolvePin(scoped,r.QuestKey,kind,saved,DateTime.UtcNow) is {} found)return found;
             }
             return null;
+        }
+        if(kind==DestinationKind.AreaEntrance&&RouteCatalog.LiveOnly(w.AreaName,w.AreaDestination)){
+            if(w.AreaEntrance is {Source:"Live transport NPC"})return Engine.ResolvePin(w,r.QuestKey,kind,Array.Empty<SavedDestination>(),DateTime.UtcNow);
+            return RouteCatalog.RememberedTransport(w,w.AreaDestination,saved,DateTime.UtcNow);
         }
         var validSaved=kind==DestinationKind.Entrance&&r.EntranceArea.Length>0?saved.Where(d=>d.Kind!=DestinationKind.Entrance||Engine.SameArea(d.AreaName,r.EntranceArea)):saved;
         return Engine.ResolvePin(w,r.QuestKey,kind,validSaved,DateTime.UtcNow);
