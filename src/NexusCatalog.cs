@@ -19,6 +19,22 @@ internal static class NexusCatalog {
     public static NexusQuest? Find(string name,int level){
         return ByQuest.TryGetValue((name.Trim().ToUpperInvariant(),level),out var match)?match:null;
     }
+    public static bool GiverMatches(string npc,NexusQuest n)=>Engine.SameText(npc,n.Npc)||
+        (Engine.SameText(n.Name,"Caged Trolls")&&Engine.SameText(npc,"Eratrix d'Phiarlan"));
+    public static string? ConfirmedGiverArea(string name,int level,string npc){
+        if(Engine.SameText(name,"Captive of the Hidden God")&&(level==7||level==33)&&Engine.SameText(npc,"Wulth Sulfork"))return "The Harbor";
+        var n=Find(name,level);
+        if(n!=null&&n.GiverAreas.Any(a=>Engine.SameArea(a,"The Land of Barovia")||Engine.SameArea(a,"Blood on the Vine Tavern")||Engine.SameArea(a,"Blue Water Inn")||Engine.SameArea(a,"van Richten's Tower"))){
+            if(Engine.SameText(npc,"Livius Lanston")||Engine.SameText(npc,"Ireena Kolyana"))return "Blood on the Vine Tavern";
+            if(Engine.SameText(npc,"Rudolph van Richten"))return "Blue Water Inn";
+            if(Engine.SameText(npc,"Ezmerelda D'Avenir"))return "van Richten's Tower";
+        }
+        if(n==null||!GiverMatches(npc,n))return null;
+        if(Engine.SameText(name,"Dread Sea Scrolls"))return "The Hut from Beyond";
+        if(Engine.SameText(name,"Sunrise"))return "Blood on the Vine Tavern";
+        if(n.GiverAreas is {Length:1} a&&new[]{"The Wavecrest Tavern","The Leaky Dinghy","The Wayward Lobster","Hammersmith's Inn","The Ever Full Flagon","Bogwater Tavern","Anvilfire Inn"}.Any(x=>Engine.SameArea(x,a[0])))return a[0];
+        return null;
+    }
     public static string PreferJournal(string journal,string? reference)=>!string.IsNullOrWhiteSpace(journal)?journal:reference??"";
     public static string Summary(Quest q){
         var n=Find(q.Name,q.Key.Level);if(n==null)return "DDO Nexus: no quest-level reference; using the live journal.";
@@ -28,6 +44,8 @@ internal static class NexusCatalog {
     // The exact quest-level exterior is independent of the journal's dungeon label.
     // Do not discard a verified Harbor entrance just because the journal says Grove.
     public static EntranceEntry? ResolveEntrance(Quest q){
+        if(Engine.SameText(q.Name,"Captive of the Hidden God")&&Engine.SameText(q.Npc,"Wulth Sulfork"))
+            return new(q.Name,"The Harbor","Journey to the Isle of Dread","User-confirmed Harbor access");
         var n=Find(q.Name,q.Key.Level);
         var known=EntranceCatalog.Find(q.Name,PreferJournal(n?.Destination??"",q.Entrance));
         if(n!=null&&!string.IsNullOrWhiteSpace(n.Exterior)){

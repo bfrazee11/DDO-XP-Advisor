@@ -201,6 +201,8 @@ internal sealed class Dh5Reader : IDisposable {
         var nexus=NexusCatalog.Find(r.Name,r.Level);
         string giver=NexusCatalog.PreferJournal(r.Npc,NexusCatalog.PreferJournal(m.Bestower,nexus?.Npc));
         string giverArea=NexusCatalog.PreferJournal(r.Location,nexus!=null&&Engine.SameText(giver,nexus.Npc)&&nexus.GiverAreas is {Length:1} areas?areas[0]:null);
+        if(StaticMapCatalog.AnvilfireGiver(r.Name,r.Level) is {} innGiver&&Engine.SameText(giver,innGiver))giverArea=StaticMapCatalog.AnvilfireInn;
+        if(NexusCatalog.ConfirmedGiverArea(r.Name,r.Level,giver) is {} verified)giverArea=verified;
         string door=NexusCatalog.PreferJournal(r.Entrance,nexus?.Destination);
         return new(new(r.Did,r.Level),r.Name,r.Arc,giver,giverArea,door,Status(r),r.Status,m.Read,
             r.Level<20?m.Base:m.EpicBase,m.Minutes,m.NonDungeon,
@@ -285,6 +287,8 @@ internal sealed class Dh5Reader : IDisposable {
     }
     int AreaPortalConfidence(Func<uint,IProperty?> get,string? entityName,string? alternateName,string area,string from){
         if(string.IsNullOrWhiteSpace(area)||Engine.SameArea(from,area))return 0;
+        // A verified exact transport NPC name is independent of its quest/map-note metadata.
+        if(RouteCatalog.LiveOnly(from,area)&&(RouteCatalog.LabelMatches(from,area,entityName)||RouteCatalog.LabelMatches(from,area,alternateName)))return 130;
         // Quest-location notes and explicit quest portals are not public area transitions.
         if(IsQuestLocationNote(get((uint)DdoProperty.MapNote_Type))||
             PortalQuestFields.Any(f=>NonEmpty(get((uint)f))))return 0;
@@ -327,8 +331,8 @@ internal sealed class Dh5Reader : IDisposable {
             bool useCache=Volatile.Read(ref useMapster)!=0;
             string cacheStatus="";
             var ids=req.QuestDids.ToHashSet();
-            string area=StaticMapCatalog.CurrentArea(map.AreaDid,map.MapImageId,AreaNameFor(map.AreaDid),socialAreaEpoch==scanEpoch?socialArea:"");
-            var sheet=StaticMapCatalog.FindImage(map.MapImageId,map.AreaDid);
+            string area=StaticMapCatalog.CurrentArea(map.AreaDid,map.MapImageId,AreaNameFor(map.AreaDid),socialAreaEpoch==scanEpoch?socialArea:"",region,located&&loc!.Indoors,playerBlock,playerCell);
+            var sheet=StaticMapCatalog.InteriorArea(map.AreaDid,map.MapImageId,region,located&&loc!.Indoors,playerBlock,playerCell)!=null?null:StaticMapCatalog.FindImage(map.MapImageId,map.AreaDid);
             // The wilderness map's exact area ID is a second independent identity for the main
             // Cerulean exterior, but never apply it to an identified secondary/indoor image.
             if(sheet==null&&map.AreaDid==StaticMapCatalog.CeruleanArea&&outdoor)
@@ -361,7 +365,13 @@ internal sealed class Dh5Reader : IDisposable {
                     Npc=useCache||prior.Npc==null||!MapsterCache.IsCached(prior.Npc)?prior.Npc:null,
                     Entrance=useCache||prior.Entrance==null||!MapsterCache.IsCached(prior.Entrance)?prior.Entrance:null,
                     AreaEntrance=useCache||prior.AreaEntrance==null||!MapsterCache.IsCached(prior.AreaEntrance)?prior.AreaEntrance:null};
-            Pin? npc=null,entrance=null,areaPortal=null;
+            Pin? npc=null,entrance=null,areaPortal=null,selectedInnContact=null;
+            bool MatchesGiver(string? name)=>Equal(name,req.Npc)||
+                (Engine.SameText(req.Name,"Caged Trolls")&&
+                 (Engine.SameText(req.Npc,"Aratrix d'Phiarlan")||Engine.SameText(req.Npc,"Eratrix d'Phiarlan"))&&
+                 (Engine.SameText(name,"Aratrix d'Phiarlan")||Engine.SameText(name,"Eratrix d'Phiarlan")));
+            bool seekInnContact=Engine.SameArea(area,req.EntranceArea)&&StaticMapCatalog.DirectEntryContact(req)&&(req.Accepted||!req.SeekNpc);
+            var loadedInnContacts=new List<Pin>();
             var doors=new List<EntranceCandidate>();
             var connections=new List<EntranceCandidate>();
             string doorName=req.CatalogEntrance.Length>0?req.CatalogEntrance:req.Entrance.Length>0?req.Entrance:req.Name;
@@ -380,7 +390,9 @@ internal sealed class Dh5Reader : IDisposable {
             IEntity? selected=null;try{selected=await data.GetSelectedObjectAsync().ConfigureAwait(false);}catch{}
             if(selected!=null&&!selected.IsDeleted){
                 IProperty? Get(uint id)=>selected.GetProperty(id)??selected.InstanceProperties?.GetProperty(id)??selected.DetailedProperties?.GetProperty(id)??selected.WeeniePropertyCollection?.GetProperty(id);
-                if(!req.AreaOnly&&req.SeekNpc&&!string.IsNullOrWhiteSpace(req.Npc)&&Equal(selected.Name,req.Npc))npc=Live(selected,req.Npc,DestinationKind.QuestGiver,"Selected matching NPC");
+                if(!req.AreaOnly&&req.SeekNpc&&!string.IsNullOrWhiteSpace(req.Npc)&&MatchesGiver(selected.Name))npc=Live(selected,req.Npc,DestinationKind.QuestGiver,"Selected matching NPC");
+                if(seekInnContact&&(MatchesGiver(selected.Name)||MatchesGiver(selected.WeenieName)))
+                    selectedInnContact=Live(selected,req.Npc,DestinationKind.QuestGiver,"Selected matching NPC");
                 try{
                     int confidence=req.AreaOnly?0:PortalMatch(Get,ids,selected.Name,selected.WeenieName,req,knownExterior,catalogDestination);
                     bool physical=confidence>0&&PhysicalPortal(Get);
@@ -425,8 +437,9 @@ internal sealed class Dh5Reader : IDisposable {
                     IProperty? Get(uint id)=>props?.GetProperty(id);
                     var display=Text(Get((uint)DdoProperty.Name))??entity.WeenieName;
                     // A unique exact-name NPC actually loaded in the same instance is stronger than map-label spelling.
-                    if(!req.AreaOnly&&req.SeekNpc&&npc==null&&!string.IsNullOrWhiteSpace(req.Npc)&&(Equal(display,req.Npc)||Equal(entity.WeenieName,req.Npc))&&
+                    if(!req.AreaOnly&&req.SeekNpc&&npc==null&&!string.IsNullOrWhiteSpace(req.Npc)&&(MatchesGiver(display)||MatchesGiver(entity.WeenieName))&&
                         Live(entity,req.Npc,DestinationKind.QuestGiver,"Loaded matching NPC") is {} n)npcs.Add(n);
+                    if(seekInnContact&&(MatchesGiver(display)||MatchesGiver(entity.WeenieName))&&Live(entity,req.Npc,DestinationKind.QuestGiver,"Loaded matching NPC") is {} innLive)loadedInnContacts.Add(innLive);
                     int confidence=req.AreaOnly?0:PortalMatch(Get,ids,display,entity.WeenieName,req,knownExterior,catalogDestination);
                     bool physical=confidence>0&&PhysicalPortal(Get);
                     if(confidence>0&&Live(entity,doorName,DestinationKind.Entrance,EntranceSource(physical,"Live")) is {} d)
@@ -492,7 +505,7 @@ internal sealed class Dh5Reader : IDisposable {
                 var portalMetadata=new Dictionary<uint,IPropertyCollection?>();
                 foreach(var point in cached.Points){
                     if(point.Region!=region)continue;
-                    bool npcMatch=npc==null&&!req.AreaOnly&&req.SeekNpc&&point.Type=="Npc"&&(Here(req.Area)||req.GiverAreas?.Any(Here)==true)&&Equal(point.Name,req.Npc);
+                    bool npcMatch=npc==null&&!req.AreaOnly&&req.SeekNpc&&point.Type=="Npc"&&(Here(req.Area)||req.GiverAreas?.Any(Here)==true)&&MatchesGiver(point.Name);
                     bool portal=point.Type is "Waypoint" or "AdventureArea";
                     // Some interactive entrances are classified as NPC in Mapster (e.g. Hut from Beyond).
                     // Require the exact catalog door AND its independently known exterior for this exception.
@@ -562,6 +575,7 @@ internal sealed class Dh5Reader : IDisposable {
                 foreach(var candidate in areaCandidates){
                     if(RouteCatalog.LiveOnly(area,candidate))continue;
                     if(StaticMapCatalog.AreaPortal(sheet,candidate) is not {} portal)continue;
+                    if(StaticMapCatalog.InteriorArea(map.AreaDid,map.MapImageId,region,located&&loc!.Indoors,playerBlock,playerCell)!=null)continue;
                     if(StaticPin(portal,candidate,DestinationKind.AreaEntrance) is {} ap)connections.Add(new(ap,45));
                 }
                 if(staticStatus.Length==0)staticStatus=$"Static map: {sheet.Markers.Count(m=>m.Door)} entrance markers.";
@@ -571,6 +585,15 @@ internal sealed class Dh5Reader : IDisposable {
                     if(StaticMapCatalog.ConfirmedAreaPortal(map.AreaDid,region,instance,outdoor,mapPoint,area,candidate) is {} confirmed)
                         connections.Add(new(confirmed,115));
                 }
+            }
+            if(located&&(seekInnContact||StaticMapCatalog.InteriorArea(map.AreaDid,map.MapImageId,region,loc!.Indoors,playerBlock,playerCell)!=null)){
+                var innContact=StaticMapCatalog.InteriorContactEstimate(req,map.AreaDid,map.MapImageId,region,instance,loc!.Indoors,playerBlock,playerCell,pos);
+                if(req.SeekNpc&&npc==null&&npcs.Count==0)npc=innContact;
+                // A physical quest entrance retains priority. The contact is an
+                // explicitly labelled interaction fallback, never remembered as a door.
+                var entryContact=selectedInnContact??(loadedInnContacts.Count==1?loadedInnContacts[0]:null)??innContact;
+                if(seekInnContact&&knownExterior&&entrance==null&&doors.Count==0&&entryContact!=null)
+                    entrance=entryContact with{Kind=DestinationKind.Entrance,Name="Check with "+entryContact.Name,Source=innContact?.Source??StaticMapCatalog.InteriorEstimateSource};
             }
             areaPortal=Engine.BestAreaPortal(areaCandidates,connections.Where(c=>!RouteCatalog.LiveOnly(area,c.Pin.Name)||c.Pin.Source.StartsWith("Live transport NPC",StringComparison.Ordinal)));
             if(areaPortal!=null)areaDestination=areaPortal.Name;
@@ -641,8 +664,10 @@ internal sealed class Dh5Reader : IDisposable {
                     string actualArea=socialArea;
                     try{
                         var currentMap=await data.GetMapInfoAsync().ConfigureAwait(false);
-                        if(currentMap!=null&&currentMap.IsValid&&currentMap.AreaDid!=0&&beforeSocial==Volatile.Read(ref areaEpoch))
-                            actualArea=StaticMapCatalog.CurrentArea(currentMap.AreaDid,currentMap.MapImageId,AreaNameFor(currentMap.AreaDid),socialArea);
+                        if(currentMap!=null&&currentMap.IsValid&&currentMap.AreaDid!=0&&beforeSocial==Volatile.Read(ref areaEpoch)){
+                            ILocation? currentLocation=null;try{currentLocation=data.GetEntityLocation(id.Value);}catch{}
+                            actualArea=StaticMapCatalog.CurrentArea(currentMap.AreaDid,currentMap.MapImageId,AreaNameFor(currentMap.AreaDid),socialArea,currentMap.Region,currentLocation?.Region==currentMap.Region&&currentLocation.Indoors,currentLocation?.LandblockRaw,currentLocation?.CellId);
+                        }
                     }catch{}
                     var next=new Character(server,id.Value,name,(int)social.Level,life,tierXp,actualArea,totals);
                     if(character!=null&&(IdentityKey(character)!=key||next.Level<character.Level||

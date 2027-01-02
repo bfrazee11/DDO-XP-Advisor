@@ -318,7 +318,7 @@ foreach(int wizardLevel in new[]{4,34}){
     var wizard=NexusCatalog.Find("The Wizard's Labyrinth",wizardLevel);
     Check(wizard is {Npc:"Wyshbryn Saldar",Destination:"Darstil's Tower"}&&wizard.GiverAreas.SequenceEqual(new[]{"Wheloon Docks","Temple of Shar"}),$"Wizard's Labyrinth L{wizardLevel}: both pickup areas and door are separate");
 }
-Check(NexusCatalog.Count==597&&NexusCatalog.Find("Thwarting the Threat",1) is {Npc:"",Destination:"The Wavecrest Tavern"},"Door-only record never invents a giver");
+Check(NexusCatalog.Count==602&&NexusCatalog.Find("Thwarting the Threat",1) is {Npc:"",Destination:"The Wavecrest Tavern"},"Door-only record never invents a giver");
 Check(NexusCatalog.Find("The Knight Who Cried Windmill",6) is {Npc:"Sir Pifflegust",Destination:""} sagaGiver&&sagaGiver.Source.StartsWith("https://ddonexus.com/Sagas/"),"Exact-tier saga Given by supplies missing NPC without fabricating a door");
 var multiPickup=Make(150006,1) with{Name="Treasure Hunt",Npc="Trom Hillcrest",Location="The Keep on the Borderlands",Entrance="The Treasury",JournalAccepted=false};
 var multiNav=new Navigation();multiNav.Start(multiPickup,new Options());var multiReq=multiNav.Request!;
@@ -380,7 +380,7 @@ Check(!Engine.SameCoordinateFrame(frameWorld,oldPoint)&&Engine.SameCoordinateFra
 Check(!Engine.SameCoordinateFrame(frameWorld with{OutdoorGrid=false,CellId=1},framePoint with{OutdoorGrid=false,LandblockRaw=258}),"Indoor saved point from different cell rejected");
 // 0.1.7: exact map identity, static entrances beyond loaded objects and safe stage fallback.
 var cerulean=StaticMapCatalog.FindImage(StaticMapCatalog.CeruleanImage)!;
-Check(StaticMapCatalog.SheetCount==79&&StaticMapCatalog.DoorCount==348&&cerulean.Markers.Count(m=>m.Door)==6,"Static map resource: 79 area/map sheets, 348 entrance/interaction markers including all six Cerulean doors");
+Check(StaticMapCatalog.SheetCount==79&&StaticMapCatalog.DoorCount==351&&cerulean.Markers.Count(m=>m.Door)==6,"Static map resource: 79 area/map sheets, 351 entrance/interaction markers including all six Cerulean doors");
 Check(StaticMapCatalog.CurrentArea(0x70007434,0,"The Harbor","The Harbor")=="The Cerulean Hills"&&
       StaticMapCatalog.CurrentArea(999,cerulean.Image,"The Harbor","The Harbor")=="The Cerulean Hills","Known live map image/area takes precedence over stale social area");
 Check(Engine.AreaDestinations(heartReq,"The Cerulean Hills","The Harbor").First()=="The Cerulean Hills"&&Engine.AreaDestinations(heartReq,"The Harbor","The Cerulean Hills").Length==0,"Map identity overrides stale social location in route decisions");
@@ -613,4 +613,41 @@ var feyExplorer=WildernessNavigation.Points.First(p=>p.Area==feySheet.AreaDid&&p
 var expected=StaticMapCatalog.FeywildProject(new Vector2(feyExplorer.Width*feyExplorer.X/100,feyExplorer.Height*feyExplorer.Y/100),feySheet.Image,1.25f,distant.X,distant.Y,distant.World,feySheet.AreaDid);
 Check(expected.HasValue&&WildernessNavigation.Pin(feyWorld,feyExplorer)?.Position==expected,"Wilderness explorer navigation uses the same Feywild calibration");
 Check(WildernessNavigation.Pin(feyWorld with{OutdoorGrid=false},feyExplorer)==null&&WildernessNavigation.Pin(feyWorld with{Region=1},feyExplorer)==null,"Feywild explorer map cannot project from wrong region or indoor frame");
+// Anvilfire Inn shares the enclave AreaDid but is a distinct indoor location.
+var deneithSheet=StaticMapCatalog.FindImage(0x41009FE4,StaticMapCatalog.DeneithArea)!;
+Check(StaticMapCatalog.AreaPortal(deneithSheet,"Anvilfire Inn") is {Name:"Anvilfire Inn"},"Anvilfire exterior tavern marker is a travel target, not a dungeon");
+Check(StaticMapCatalog.CurrentArea(StaticMapCatalog.DeneithArea,0x41009FE4,"House Deneith Enclave","House Deneith Enclave",1,true,0x5063E,5)=="Anvilfire Inn","Anvilfire interior identified even with shared area and map IDs");
+Check(!StaticMapCatalog.InAnvilfire(StaticMapCatalog.DeneithArea,1,true,0xE0628,14)&&!StaticMapCatalog.InAnvilfire(StaticMapCatalog.DeneithArea,1,false,0x5063E,5)&&!StaticMapCatalog.InAnvilfire(StaticMapCatalog.DeneithArea,4,true,0x5063E,5),"Other taverns, outdoor and wrong region never match Anvilfire");
+foreach(var innCase in new[]{(Name:"Stormcleave Outpost",Level:8,Npc:"Alciana d'Deneith"),(Name:"Stromvauld's Mine",Level:8,Npc:"Laird Stromvauld"),(Name:"The Bounty Hunter",Level:6,Npc:"Kirstana of Fairhaven")}){
+    var innQuest=Make(500125,innCase.Level) with{Name=innCase.Name,Npc=innCase.Npc,Location="House Deneith Enclave",JournalAccepted=false};
+    var innNav=new Navigation();innNav.Start(innQuest,new Options());var innReq=innNav.Request!;
+    Check(innReq.Area=="Anvilfire Inn"&&innReq.EntranceArea=="Anvilfire Inn",innCase.Name+": precise giver and entry area");
+    Check(Engine.AreaDestinations(innReq,"House Deneith Enclave","House Deneith Enclave").FirstOrDefault()=="Anvilfire Inn",innCase.Name+": route to inn before accepting");
+    var innPin=StaticMapCatalog.AnvilfireContactEstimate(innReq,StaticMapCatalog.DeneithArea,1,42,true,0x5063E,5,new Vector3(-94,231,-98));
+    Check(innPin is {Kind:DestinationKind.QuestGiver}&&innPin.Name==innCase.Npc&&Engine.IsEstimatedPin(innPin),innCase.Name+": named indoor contact estimate");
+    Check(StaticMapCatalog.AnvilfireContactEstimate(innReq,StaticMapCatalog.DeneithArea,1,42,true,0xE0628,14,new Vector3(-94,231,-98))==null,innCase.Name+": no wrong tavern projection");
+    innNav.Refresh(innQuest with{JournalAccepted=true},new Options());innReq=innNav.Request!;
+    Check(Engine.AreaDestinations(innReq,"House Deneith Enclave","House Deneith Enclave").FirstOrDefault()=="Anvilfire Inn"&&Engine.AreaDestinations(innReq,"Anvilfire Inn","Anvilfire Inn").Length==0,innCase.Name+": accepted quest still routes to inn");
+}
+Check(RouteCatalog.Paths("Anvilfire Inn","The Marketplace").FirstOrDefault() is {Length:2} exitRoute&&exitRoute[0]=="House Deneith Enclave","Exit from inn through House Deneith");
+// v0.2.6: named ship aliases, indoor identities and staged quest routes.
+foreach(var ship in new[]{"Windspyre Sparrow","Windspyre Falcon","Windspyre Gryphon","Volant Signet","Volant Manifest","Volant Alcazar","Stormglory Bolt","Stormglory Tempest","Stormglory Typhoon","Daedalean Glaive","Daedalean Trefoil","Daedalean Kraken"}){
+    Check(Engine.SameArea(ship,"Guild Airship")&&RouteCatalog.Paths(ship,"The Harbor").FirstOrDefault() is {Length:1},ship+": direct Harbor route");
+    Check(RouteCatalog.LiveOnly(ship,"The Harbor")&&RouteCatalog.Step(ship,"The Harbor").Contains("Anceia"),ship+": exact transport NPC");
+    Check(StaticMapCatalog.CurrentArea(0,0,ship,"")=="Guild Airship",ship+": SDK area alias");
+}
+Check(!Engine.SameArea("Falcon","Guild Airship"),"Ship aliases do not match arbitrary partial names");
+Check(StaticMapCatalog.CurrentArea(0x70003543,0,"House Deneith Enclave","",1,true,0xE0628,14)=="Hammersmith's Inn","Hammersmith indoor identity");
+Check(StaticMapCatalog.CurrentArea(0x7000354B,0,"House Kundarak Enclave","",1,true,0x3062A,3)=="The Ever Full Flagon","Flagon indoor identity");
+Check(StaticMapCatalog.CurrentArea(0x7002ECE3,0,"","",2,true,0xA014C,10)=="Blood on the Vine Tavern","Barovia tavern identity");
+Check(NexusCatalog.ConfirmedGiverArea("Information is Key",2,"Shir Clowenks d'Phiarlan")=="The Leaky Dinghy","Information is Key giver inside tavern");
+Check(NexusCatalog.Find("Information is Key",2)?.Exterior=="The Harbor","Information is Key physical entrance outside tavern");
+Check(NexusCatalog.ConfirmedGiverArea("Caged Trolls",6,"Eratrix d'Phiarlan")=="Bogwater Tavern","Caged Trolls alternate spelling");
+Check(NexusCatalog.Find("Dread Sea Scrolls",6)?.Exterior=="The Hut from Beyond"&&NexusCatalog.Find("Dread Sea Scrolls",32)?.Exterior=="The Hut from Beyond","Both Dread Sea Scrolls tiers route via Hut");
+Check(RouteCatalog.Step("The Harbor","Isle of Dread - Village of Tanaroa").Contains("completion not required"),"First-time Isle of Dread access instructions");
+Check(RouteCatalog.Paths("Isle of Dread - Village of Tanaroa","Isle of Dread").FirstOrDefault() is {Length:1},"Village to wilderness route");
+var barovia026=new NavigationTarget("test","Sunrise","Ireena Kolyana","Blood on the Vine Tavern","The Abbey of Saint Markovia",[],Accepted:true,SeekNpc:false,EntranceArea:"The Land of Barovia");
+Check(Engine.AreaRoutes(barovia026,"Blue Water Inn").FirstOrDefault() is {Length:2} route026&&route026[0]=="van Richten's Tower","Barovia routes via correct guide hub");
+Check(RouteCatalog.Step("van Richten's Tower","The Land of Barovia",barovia026).Contains("Abbey of Saint Markovia"),"Barovia correct menu destination");
+Check(RouteCatalog.Step("Blood on the Vine Tavern","Blue Water Inn").Contains("Yevgeni Krushkin"),"Barovia direct hub teleport");
 Console.WriteLine($"{tests} tests passed.");

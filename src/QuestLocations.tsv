@@ -8,7 +8,7 @@ Sacrifices	1	Viggie Storr	Korthos Village	Cannith Aqueduct		https://ddonexus.com
 Stopping the Sahuagin	1	Gunnar Bauerson	Korthos Island	Underground Complex	Korthos Island	https://ddonexus.com/Quest/Stopping_the_Sahuagin
 The Bugbear Bandits	1	Varka Goldring	The Keep on the Borderlands · The Gatekeepers' Grove	Bugbear Caves		https://ddonexus.com/Quest/The_Bugbear_Bandits
 The Cannith Crystal	1	Baldar the Bold	Korthos Village · The Keep on the Borderlands	Korthos Hall	Korthos Village	https://ddonexus.com/Quest/The_Cannith_Crystal
-The Collaborator	1	Sigmund Bauerson	Korthos Village	The Wavecrest Tavern		https://ddonexus.com/Quest/The_Collaborator
+The Collaborator	1	Sigmund Bauerson	The Wavecrest Tavern	The Wavecrest Tavern	The Wavecrest Tavern	https://ddonexus.com/Quest/The_Collaborator
 The Hobgoblin Horde	1	Ranbolt Satherwild	The Keep on the Borderlands · The Gatekeepers' Grove	Hobgoblin Caves		https://ddonexus.com/Quest/The_Hobgoblin_Horde
 The Storehouse's Secret	1	Linus Weir	Korthos Village · The Keep on the Borderlands	Village Storehouse	Korthos Village	https://ddonexus.com/Quest/The_Storehouses_Secret
 Thwarting the Threat	1			The Wavecrest Tavern		https://ddonexus.com/Quest/Thwarting_the_Threat
@@ -20,7 +20,7 @@ Bringing the Light	2	Brother Augustus	The Harbor	Gamblers' Den		https://ddonexus
 Durk's Got A Secret	2	Durk the Deranged	The Harbor · The Inspired Quarter · Wynwood Hall · Outskirts of Myth Drannor	Den of the Kobold Brothers		https://ddonexus.com/Quest/Durks_Got_A_Secret
 Garrison's Missing Pack	2	Garrison Felmar	The Harbor · The Inspired Quarter · Outskirts of Myth Drannor	The Scavenger's Warren		https://ddonexus.com/Quest/Garrisons_Missing_Pack
 Haverdasher	2	Kalimnal d'Kundarak	The Harbor · Wynwood Hall · Outskirts of Myth Drannor	Eyegouger's Basement		https://ddonexus.com/Quest/Haverdasher
-Information is Key	2	Shir Clowenks d'Phiarlan	The Leaky Dinghy	Osgood's Basement		https://ddonexus.com/Quest/Information_is_Key
+Information is Key	2	Shir Clowenks d'Phiarlan	The Leaky Dinghy	Osgood's Basement	The Harbor	https://ddonexus.com/Quest/Information_is_Key
 Misery's Peak	2	Amalgam	Korthos Island	Misery's Peak		https://ddonexus.com/Quest/Miserys_Peak
 Protect Baudry's Interests	2	Baudry Cartamon	The Harbor	Cartamon's Shipping Warehouse		https://ddonexus.com/Quest/Protect_Baudrys_Interests
 Recovering the Lost Tome	2	Dalsamira Courdry	The Harbor · Outskirts of Myth Drannor	Fallowcrest Library		https://ddonexus.com/Quest/Recovering_the_Lost_Tome
@@ -81,8 +81,8 @@ The Bookbinder Rescue	4	Olistair Binder	The Marketplace	The Binder Home	The Mark
 The Cloven-jaw Scourge: Caverns of Shaagh	4			Caverns of Shaagh		https://ddonexus.com/Quest/The_Cloven-jaw_Scourge%3A_Caverns_of_Shaagh
 The Covered Culvert	4	Burton Furst	The Marketplace	The Covered Culvert		https://ddonexus.com/Quest/The_Covered_Culvert
 The Darkness and the Light	4	Garmor the Grim	Wheloon Docks · Temple of Shar	Temple of Shar		https://ddonexus.com/Quest/The_Darkness_and_the_Light
-The Depths of Darkness	4	Giggs Elorreathi	House Deneith Enclave	The Depths of Darkness		https://ddonexus.com/Quest/The_Depths_of_Darkness
-The Depths of Despair	4	Neville Stormhammer	House Deneith Enclave	The Depths of Despair		https://ddonexus.com/Quest/The_Depths_of_Despair
+The Depths of Darkness	4	Giggs Elorreathi	Hammersmith's Inn	The Depths of Darkness	House Deneith Enclave	https://ddonexus.com/Quest/The_Depths_of_Darkness
+The Depths of Despair	4	Neville Stormhammer	Hammersmith's Inn	The Depths of Despair	House Deneith Enclave	https://ddonexus.com/Quest/The_Depths_of_Despair
 The Knife's Edge	4	Neese the Burrower	Wheloon Docks · Temple of Shar	On the Trail of the Master Thief		https://ddonexus.com/Quest/The_Knifes_Edge
 The Stormreaver Fresco	4	Burgundy Tir	The Marketplace · Eveningstar · Wynwood Hall · Eveningstar Cavern · The Thunder Peaks · Temple Grounds · Isle of Dread - Village of Tanaroa · Outskirts of Myth Drannor · Ludendorf City Hall · Gravenhollow	Lordsmarch Bank		https://ddonexus.com/Quest/The_Stormreaver_Fresco
 The Wizard's Labyrinth	4	Wyshbryn Saldar	Wheloon Docks · Temple of Shar	Darstil's Tower		https://ddonexus.com/Quest/The_Wizards_Labyrinth
@@ -101,13 +101,13 @@ Halls of Shan-To-Kor	5			The Halls of Shan-To-Kor		https://ddonexus.com/Quest/Ha
 Make Believe	5	Moscato	Wynwood Hall · The Hut from Beyond	Viscount Xavier's Tower		https://ddonexus.com/Quest/Make_Believe
 Partycrashers	5	Cyan	House Phiarlan Enclave	Phiarlan Chapterhouse		https://ddonexus.com/Quest/Partycrashers
 Prove Your Worth	5	Dirty Vingus	Barrel's Bottom	Rackam's Trial		https://ddonexus.com/Quest/Prove_Your_Worth
-The Chamber of Insanity	5	Kranig Stoneshield	House Kundarak Enclave	Chamber of Insanity		https://ddonexus.com/Quest/The_Chamber_of_Insanity
+The Chamber of Insanity	5	Kranig Stoneshield	The Ever Full Flagon	Chamber of Insanity	House Kundarak Enclave	https://ddonexus.com/Quest/The_Chamber_of_Insanity
 The Deadly Package: Agent of the Darguul	5			Inner Splinterskull Fortress		https://ddonexus.com/Quest/The_Deadly_Package%3A_Agent_of_the_Darguul
 The Deadly Package: The Stronghold Key	5			Outer Splinterskull Fortress		https://ddonexus.com/Quest/The_Deadly_Package%3A_The_Stronghold_Key
-The Depths of Discord	5	Scholes of Vedykar	House Deneith Enclave	The Depths of Discord		https://ddonexus.com/Quest/The_Depths_of_Discord
-The Depths of Doom	5	Keane d'Deneith	House Deneith Enclave	The Depths of Doom		https://ddonexus.com/Quest/The_Depths_of_Doom
+The Depths of Discord	5	Scholes of Vedykar	Hammersmith's Inn	The Depths of Discord	House Deneith Enclave	https://ddonexus.com/Quest/The_Depths_of_Discord
+The Depths of Doom	5	Keane d'Deneith	Hammersmith's Inn	The Depths of Doom	House Deneith Enclave	https://ddonexus.com/Quest/The_Depths_of_Doom
 The Endless Revels	5	Windsor Gruff	Wynwood Hall · The Hut from Beyond · The Marketplace · Zawabi's Refuge · Daedalean Kraken · Alcorin's Forge - Staging Area · The Snapping Line Inn · Morgrave University - Upper Commons · Outskirts of Myth Drannor · Gravenhollow	Cascading Springs Cottage		https://ddonexus.com/Quest/The_Endless_Revels
-The Lair of Summoning	5	Lorridan Silvermantle	House Kundarak Enclave	Lair of Summoning		https://ddonexus.com/Quest/The_Lair_of_Summoning
+The Lair of Summoning	5	Lorridan Silvermantle	The Ever Full Flagon	Lair of Summoning	House Kundarak Enclave	https://ddonexus.com/Quest/The_Lair_of_Summoning
 The Legend of the Lost Locket	5	Lord Thekian	The Feywild	Kelpie Lord's Grotto		https://ddonexus.com/Quest/The_Legend_of_the_Lost_Locket
 The Legend of Two-Toed Tobias	5	Laurent Chastel	Barrel's Bottom	The Wheeping Cove	Three-Barrel Cove	https://ddonexus.com/Quest/The_Legend_of_Two-Toed_Tobias
 The Mystery of Delera's Tomb	5	Derek Grospic	House Jorasco Enclave	Delera's Antechamber		https://ddonexus.com/Quest/The_Mystery_of_Deleras_Tomb
@@ -121,12 +121,12 @@ Tomb of the Sanguine Heart	5	Raddha Cross	The Necropolis	Tomb of the Sanguine He
 Under the Big Top	5	Cerise	House Phiarlan Enclave	The Traveling Troubadours		https://ddonexus.com/Quest/Under_the_Big_Top
 Wake Me Up Inside	5	Sorghum	Wynwood Hall	Wynwood Hall		https://ddonexus.com/Quest/Wake_Me_Up_Inside
 Witch Hunt	5	Huntress Joranda	Wynwood Hall	Fallmire Woods	The Feywild	https://ddonexus.com/Quest/Witch_Hunt
-Caged Trolls	6	Aratrix d'Phiarlan	House Phiarlan Enclave	Emerald Claw's Laboratory		https://ddonexus.com/Quest/Caged_Trolls
+Caged Trolls	6	Aratrix d'Phiarlan	Bogwater Tavern	Caged Trolls	House Phiarlan Enclave	https://ddonexus.com/Quest/Caged_Trolls
 Dead Predators	6	Acolyte Hestair	House Jorasco Enclave	The Dead Halls		https://ddonexus.com/Quest/Dead_Predators
 Devil Assault	6	Lyvetenant Thifspar	The Marketplace · Eveningstar · Wynwood Hall · Eveningstar Cavern · The Thunder Peaks · Temple Grounds · Isle of Dread - Village of Tanaroa · Outskirts of Myth Drannor · Ludendorf City Hall · Gravenhollow	Market Barracks		https://ddonexus.com/Quest/Devil_Assault
 Doom of the Witch-doctor: The Way to Zulkash	6			Outer Splinterskull Fortress		https://ddonexus.com/Quest/Doom_of_the_Witch-doctor%3A_The_Way_to_Zulkash
 Doom of the Witch-doctor: Zulkash, Herald of Woe	6			Inner Splinterskull Fortress		https://ddonexus.com/Quest/Doom_of_the_Witch-doctor%3A_Zulkash%2C_Herald_of_Woe
-Dread Sea Scrolls	6	Iris Joll	The Hut from Beyond	Northshore Wharves		https://ddonexus.com/Quest/Dread_Sea_Scrolls
+Dread Sea Scrolls	6	Iris Joll	The Hut from Beyond	Northshore Wharves	The Hut from Beyond	https://ddonexus.com/Quest/Dread_Sea_Scrolls
 Gladewatch Outpost Defense	6	Loghan d'Deneith	The Marketplace	Gladewatch Outpost		https://ddonexus.com/Quest/Gladewatch_Outpost_Defense
 Immortality Lessons	6	Sir Snowdrift	Wynwood Hall	Duskfall Overlook		https://ddonexus.com/Quest/Immortality_Lessons
 Memory Lapse	6	Tara Fenwyth	The Twelve	The Memory Library		https://ddonexus.com/Quest/Memory_Lapse
@@ -136,9 +136,9 @@ Purge the Heretics	6	Inquisitor Gnomon	House Phiarlan Enclave	Hidden Chapel		htt
 Quid Pro Quo	6	Madoc Silverlight	Wynwood Hall	Bitterspine Palace		https://ddonexus.com/Quest/Quid_Pro_Quo
 Redwillow's Ruins	6	Jandul d'Jorasco	House Jorasco Enclave	Redwillow's Ruins		https://ddonexus.com/Quest/Redwillows_Ruins
 Return to Delera's Tomb	6			Delera's Tomb		https://ddonexus.com/Quest/Return_to_Deleras_Tomb
-Ruined Halls	6	Edvag Goodgold	House Kundarak Enclave	Ruined Halls		https://ddonexus.com/Quest/Ruined_Halls
+Ruined Halls	6	Edvag Goodgold	The Ever Full Flagon	Ruined Halls	House Kundarak Enclave	https://ddonexus.com/Quest/Ruined_Halls
 The Bloody Crypt	6	Loremistress Jinna	The Necropolis	The Bloody Crypt		https://ddonexus.com/Quest/The_Bloody_Crypt
-The Bounty Hunter	6	Kirstana of Fairhaven	House Deneith Enclave	Knave's Hollow		https://ddonexus.com/Quest/The_Bounty_Hunter
+The Bounty Hunter	6	Kirstana of Fairhaven	Anvilfire Inn	Knave's Hollow	Anvilfire Inn	https://ddowiki.com/page/Anvilfire_Inn
 The Icemount Curse	6	Hilda Bitterspine	Wynwood Hall · The Hut from Beyond · The Marketplace · Zawabi's Refuge · Daedalean Kraken · Alcorin's Forge - Staging Area · Outskirts of Myth Drannor	Icemount Lodge		https://ddonexus.com/Quest/The_Icemount_Curse
 The Iron Mines: Freeing Achka	6	Kurvic the Hound	The Eye of Kol Korran	The Iron Mines		https://ddonexus.com/Quest/The_Iron_Mines%3A_Freeing_Achka
 The Iron Mines: Justice for Grust	6			The Iron Mines		https://ddonexus.com/Quest/The_Iron_Mines%3A_Justice_for_Grust
@@ -247,7 +247,7 @@ Chains of Flame	12	Jaefan Druz	Zawabi's Refuge	The Burning City		https://ddonexu
 Eye Know Whodunnit	12	Alban Kimble	Lordsmarch Plaza	Crawben Bix's Construction Site		https://ddonexus.com/Quest/Eye_Know_Whodunnit
 Ravens' Bane	12	Muriel Vinshaw	The Land of Barovia	The Ruins of Berez		https://ddonexus.com/Quest/Ravens_Bane
 Seizing the Dawn	12	Falin d'Phiarlan	Lordsmarch Plaza	Canyon of the Eternal Sun		https://ddonexus.com/Quest/Seizing_the_Dawn
-Sunrise	12	Ireena Kolyana	The Land of Barovia	The Abbey of Saint Markovia		https://ddonexus.com/Quest/Sunrise
+Sunrise	12	Ireena Kolyana	Blood on the Vine Tavern · The Land of Barovia	The Abbey of Saint Markovia		https://ddonexus.com/Quest/Sunrise
 The Chamber of Raiyum	12	Miroc Thrice-Born	Zawabi's Refuge	Tomb of the Wizard-King		https://ddonexus.com/Quest/The_Chamber_of_Raiyum
 The Final Vintage	12	Davian Martikov	The Land of Barovia	The Wizard of Wines		https://ddonexus.com/Quest/The_Final_Vintage
 Wrath of the Earth	12	Grilsha Targolova	The Land of Barovia	Yester Hill		https://ddonexus.com/Quest/Wrath_of_the_Earth
@@ -472,7 +472,7 @@ Mad Tea Party	31	Jirko Lukresh	The Land of Barovia	Wachterhaus		https://ddonexus
 Oath of Vengeance	31	Zigmund Kovalev	The Land of Barovia	Argynvostholt		https://ddonexus.com/Quest/Oath_of_Vengeance/Legendary
 Ravens' Bane	31	Muriel Vinshaw	The Land of Barovia	The Ruins of Berez		https://ddonexus.com/Quest/Ravens_Bane/Legendary
 Sealed in Amber	31	Kasimir Velikov	The Land of Barovia	The Amber Temple		https://ddonexus.com/Quest/Sealed_in_Amber/Legendary
-Sunrise	31	Ireena Kolyana	The Land of Barovia	The Abbey of Saint Markovia		https://ddonexus.com/Quest/Sunrise/Legendary
+Sunrise	31	Ireena Kolyana	Blood on the Vine Tavern · The Land of Barovia	The Abbey of Saint Markovia		https://ddonexus.com/Quest/Sunrise/Legendary
 The Final Vintage	31	Davian Martikov	The Land of Barovia	The Wizard of Wines		https://ddonexus.com/Quest/The_Final_Vintage/Legendary
 A Frosty Reception	32	Lady Borealis	Wynwood Hall · The Hut from Beyond · The Marketplace · Zawabi's Refuge · Daedalean Kraken · Alcorin's Forge - Staging Area · Morgrave University - Upper Commons · Outskirts of Myth Drannor · Gravenhollow	Bitterspine Palace		https://ddonexus.com/Quest/A_Frosty_Reception/Legendary
 A Sharn Welcome	32	Anton Westmore	Sharn - Clifftop Tower District			https://ddonexus.com/Sagas/Masterminds_of_Sharn_%28Legendary%29
@@ -483,7 +483,7 @@ Blown Deadline	32	Dunwich Mornathan	Sharn - Clifftop Tower District	The Temple o
 Combatting Corruption	32	Thistledown	The Feywild	Roots of the Blessed Tree		https://ddonexus.com/Quest/Combatting_Corruption/Legendary
 Danger at Dunwater	32	Eliander Fireborn	The Snapping Line Inn · The Gatekeepers' Grove · The Marketplace · The Eye of Kol Korran	Lizardfolk Lair		https://ddonexus.com/Quest/Danger_at_Dunwater/Legendary
 Down You Go	32	Hole in the Ground	Saltmarsh	Hole in the Ground	Saltmarsh	https://ddonexus.com/Quest/1879269036/Legendary
-Dread Sea Scrolls	32	Iris Joll	The Hut from Beyond · Gravenhollow	Northshore Wharves		https://ddonexus.com/Quest/Dread_Sea_Scrolls/Legendary
+Dread Sea Scrolls	32	Iris Joll	The Hut from Beyond · Gravenhollow	Northshore Wharves	The Hut from Beyond	https://ddonexus.com/Quest/Dread_Sea_Scrolls/Legendary
 Eye Know Whodunnit	32	Alban Kimble	Lordsmarch Plaza	Crawben Bix's Construction Site		https://ddonexus.com/Quest/Eye_Know_Whodunnit/Legendary
 Finding Dorris	32	Quigley Tangleford	Sharn - Cliffside Docks District	Finding Dorris		https://ddonexus.com/Quest/Finding_Dorris/Legendary
 House of Pain	32	Muldan Heartsun	Sharn - Clifftop Tower District	Callestan		https://ddonexus.com/Quest/House_of_Pain/Legendary
@@ -596,3 +596,8 @@ Stealing from Sorcere	37	Altnil T'orgh	Gravenhollow	Sorcere		https://ddonexus.co
 The Fetid Wedding	37	Mobopho	Gravenhollow			https://ddonexus.com/Sagas/Terror_of_Demogorgon_%28Legendary%29
 The Price of an Egg	37	Jurdor the Provisioner	Gravenhollow	The Wormwrithings		https://ddonexus.com/Quest/The_Price_of_an_Egg/Legendary
 Tower of Vengeance	37	Grin Ousstyl	Gravenhollow	The Road to Vizeran's Tower		https://ddonexus.com/Quest/Tower_of_Vengeance/Legendary
+Stormcleave Outpost	8	Alciana d'Deneith	Anvilfire Inn	Stormcleave Outpost	Anvilfire Inn	https://ddowiki.com/page/Anvilfire_Inn
+Stromvauld's Mine	8	Laird Stromvauld	Anvilfire Inn	Stromvauld's Mine	Anvilfire Inn	https://ddowiki.com/page/Anvilfire_Inn
+Hiding in Plain Sight	10	Inquisitive Ingaram	The Wayward Lobster	Cartamon's Shipping Warehouse	The Harbor	https://erdrique.wordpress.com/2016/02/03/looking-at-hiding-in-plain-sight/
+The Forgotten Caverns	6	Thurd Steelhand	The Ever Full Flagon	Forgotten Caverns	House Kundarak Enclave	User-supplied tavern quest notes
+Taming the Flames	7	Master Thorpe	The Ever Full Flagon	Scorched Caverns	House Kundarak Enclave	User-supplied tavern quest notes

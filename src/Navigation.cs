@@ -63,13 +63,15 @@ internal sealed class Navigation {
         var n=NexusCatalog.Find(q.Name,q.Key.Level);
         // Keep each listed candidate when the journal and reference agree on the giver.
         // The journal area remains the primary remote goal; in a listed area search locally.
-        return n!=null&&(Engine.SameText(q.Npc,n.Npc)||FireCavesGiver(q))?n.GiverAreas:null;
+        return n!=null&&(NexusCatalog.GiverMatches(q.Npc,n)||FireCavesGiver(q))?n.GiverAreas:null;
     }
     static bool FireCavesGiver(Quest q)=>q.Key.Level==5&&
         (Engine.SameText(q.Name,"The Stones Run Red")||Engine.SameText(q.Name,"Brood of Flame"))&&
         (Engine.SameText(q.Npc,"Idas")||Engine.SameText(q.Npc,"Bloodeye"));
     static string GiverArea(Quest q){
         if(FireCavesGiver(q))return "Barrel's Bottom";
+        if(StaticMapCatalog.AnvilfireGiver(q.Name,q.Key.Level) is {} innGiver&&Engine.SameText(q.Npc,innGiver))return StaticMapCatalog.AnvilfireInn;
+        if(NexusCatalog.ConfirmedGiverArea(q.Name,q.Key.Level,q.Npc) is {} verified)return verified;
         var known=GiverAreas(q);
         if(known is {Length:1}&&Engine.SameArea(known[0],"Barrel's Bottom")&&
            (string.IsNullOrWhiteSpace(q.Location)||Engine.SameArea(q.Location,"Three-Barrel Cove")))return known[0];
@@ -123,6 +125,7 @@ internal sealed class Navigation {
         var n=PinFor(w,DestinationKind.QuestGiver,saved);var e=PinFor(w,DestinationKind.Entrance,saved);var a=PinFor(w,DestinationKind.AreaEntrance,saved);
         if(n==null&&e==null&&a==null){
             if(r.Accepted){
+                if(StaticMapCatalog.DirectEntryContact(r)&&Engine.SameArea(w.AreaName,r.EntranceArea))return "Check with "+r.Npc+" in "+r.EntranceArea+" to enter the quest. No local contact position available.";
                 string door=r.CatalogEntrance.Length>0?r.CatalogEntrance:r.Entrance;
                 string exterior=r.EntranceArea.Length>0?$" in {r.EntranceArea}":" (exterior area not verified)";
                 string next=w.AreaDestination.Length>0&&!Engine.SameArea(w.AreaName,w.AreaDestination)?$" Next area: {w.AreaDestination}.":"";
@@ -137,7 +140,7 @@ internal sealed class Navigation {
         if(r.AreaOnly)return area;
         var labels=new List<string>();
         if(WantsNpc)labels.Add($"Quest giver: {(n!=null?"located":"not located")}");
-        if(WantsEntrance)labels.Add($"Entrance: {(e!=null?"located":"not located")}");
+        if(WantsEntrance)labels.Add(e!=null&&(e.Source==StaticMapCatalog.AnvilfireEstimateSource||e.Source==StaticMapCatalog.InteriorEstimateSource)?"Quest entry contact: "+r.Npc+" (estimated)":$"Entrance: {(e!=null?"located":"not located")}");
         if(area.Length>0)labels.Add(area);
         return string.Join(" · ",labels);
     }

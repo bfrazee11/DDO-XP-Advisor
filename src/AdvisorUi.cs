@@ -154,7 +154,7 @@ internal sealed class AdvisorUi : IDisposable {
                 if(!historyView&&nav.Active){
                     ImGui.TextColored(Accent,nav.Request?.Name??"");
                     if(snap.World.AreaDestination.Length>0&&nav.MatchesWorld(snap.World))
-                        ImGui.TextWrapped(RouteCatalog.Step(snap.World.AreaName,snap.World.AreaDestination));
+                        ImGui.TextWrapped(RouteCatalog.Step(snap.World.AreaName,snap.World.AreaDestination,nav.Request));
                     else ImGui.TextWrapped(nav.Status(snap.World,destinations,s));
                     if(ImGui.SmallButton("Recheck route"))RecalculateRoute();
                     ImGui.SameLine();if(ImGui.SmallButton("Stop")){nav.Stop();reader.SetWorldTarget(null);}
@@ -446,7 +446,7 @@ internal sealed class AdvisorUi : IDisposable {
             if(entrance==null&&npc==null&&nav.MatchesWorld(world)&&world.AreaCandidates is {Length:>0} legs){
                 string next=area?.Label??world.AreaDestination;
                 if(string.IsNullOrWhiteSpace(next))next=legs[0];
-                ImGui.TextWrapped(RouteCatalog.Step(world.AreaName,next));
+                ImGui.TextWrapped(RouteCatalog.Step(world.AreaName,next,req));
                 if(world.PlannedRoutes is {Length:>0} plans){
                     var route=plans.FirstOrDefault(p=>Engine.SameArea(p[0],next))??plans[0];
                     string conditions=RouteCatalog.Conditions(world.AreaName,route);
@@ -455,7 +455,7 @@ internal sealed class AdvisorUi : IDisposable {
                         ImGui.TextWrapped(string.Join(" → ",route));
                         foreach(var alt in plans.Where(p=>!Engine.SameArea(p[0],next)).Take(6)){
                             string note=RouteCatalog.Conditions(world.AreaName,alt);
-                            ImGui.TextWrapped(RouteCatalog.Step(world.AreaName,alt[0])+" | "+alt.Length+" transitions"+(note.Length>0?" | "+note:""));
+                            ImGui.TextWrapped(RouteCatalog.Step(world.AreaName,alt[0],req)+" | "+alt.Length+" transitions"+(note.Length>0?" | "+note:""));
                         }
                         ImGui.TreePop();
                     }

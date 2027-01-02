@@ -122,3 +122,10 @@ Automated C# model tests run with the Windows build/sign script. The offline sou
 - Confirm an accurate existing live or manually corrected door is unchanged.
 - Test a remaining uncaptured quest door and an optional explorer arrow; ensure the map estimate does not disappear beyond the old crop bounds.
 - Check Wynwood Hall gate is unchanged and no unrelated map receives the translation.
+
+## v0.2.5 Anvilfire Inn smoke test
+- Select each of the three quests outside House Deneith and confirm the route proceeds through the enclave to Anvilfire Inn.
+- Enter the inn and check the area identity, then confirm the contact arrows for Alciana d'Deneith, Kirstana of Fairhaven and Laird Stromvauld.
+- Accept each quest and verify the entrance or labeled contact fallback, plus the return/turn-in route.
+- Navigate to Marketplace from inside the inn, confirm a live exit if exposed, and capture the exit manually if not.
+- Enter another House Deneith building; confirm the inn contact estimates do not appear there.

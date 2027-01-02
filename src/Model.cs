@@ -262,7 +262,7 @@ public static class Engine {
     public static string[][] AreaRoutes(NavigationTarget req,string current){
         if(!req.AreaOnly&&!req.Accepted&&req.SeekNpc&&req.GiverAreas?.Any(g=>SameArea(current,g))==true)return [];
         var goal=AreaGoal(req);
-        var primary=RouteCatalog.Paths(current,goal,req.TravelLinks,req.AvoidAreas);
+        var primary=RouteCatalog.QuestPaths(req,current,goal);
         if(primary.Length==0&&req.AvoidAreas is {Length:>0})primary=RouteCatalog.Paths(current,goal,req.TravelLinks);
         if(!req.AreaOnly&&!req.Accepted&&req.SeekNpc&&primary.Length==0&&req.GiverAreas is {Length:>0} candidates)
             return candidates.SelectMany(g=>RouteCatalog.Paths(current,g,req.TravelLinks,req.AvoidAreas))
@@ -436,12 +436,16 @@ public static class Engine {
         var s=StaticMapCatalog.BaseArea(text.Trim()).ToLowerInvariant();if(s.StartsWith("the "))s=s[4..];
         s=string.Join(" ",s.Split(' ',StringSplitOptions.RemoveEmptyEntries));
         return s switch{
+            "windspyre sparrow" or "windspyre falcon" or "windspyre gryphon" or "volant signet" or "volant manifest" or "volant alcazar" or "stormglory bolt" or "stormglory tempest" or "stormglory typhoon" or "daedalean glaive" or "daedalean trefoil" or "daedalean kraken" or "guild ship" or "guild airship"=>"guild airship",
+            "blood and wine tavern" or "blood on the vine tavern"=>"blood on the vine tavern",
+            "village of tanaroa"=>"isle of dread - village of tanaroa",
             "gatekeeper's grove" or "gatekeepers grove" or "gatekeepers’ grove" or "gatekeeper’s grove"=>"gatekeepers' grove",
             "stormreach harbor"=>"harbor",
             "the twelve enclave" or "twelve enclave"=>"twelve",
             "house jorasco"=>"house jorasco enclave",
             "house kundarak"=>"house kundarak enclave",
             "house deneith"=>"house deneith enclave",
+            "anvil fire inn"=>"anvilfire inn",
             "house phiarlan"=>"house phiarlan enclave",
             "house cannith"=>"house cannith enclave",
             "hall of heroes (eberron)"=>"hall of heroes - eberron",

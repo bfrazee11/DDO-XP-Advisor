@@ -20,9 +20,38 @@ internal static class RouteCatalog {
         e.Labels.Any(n=>Engine.SameText(n,label)||Engine.SameArea(n,label)));
     public static TravelLink? Link(string from,string to)=>BuiltIn.FirstOrDefault(e=>Engine.SameArea(e.From,from)&&Engine.SameArea(e.To,to));
     public static bool LiveOnly(string from,string to)=>Link(from,to)?.LiveOnly==true;
-    public static string Step(string from,string to){
+    static (string Hub,string Menu)? BaroviaDestination(NavigationTarget req){
+        // Travel menu destinations are wilderness drop points, not separate game areas.
+        foreach(var row in new (string Quest,string Hub,string Menu)[]{
+            ("Death House","Blood on the Vine Tavern","Death House"),
+            ("Fresh-baked Dreams","Blood on the Vine Tavern","Old Bonegrinder"),
+            ("An Invitation to Dinner","Blood on the Vine Tavern","Castle Ravenloft"),
+            ("Oath of Vengeance","Blue Water Inn","Argynvostholt"),
+            ("A Raven at the Door","Blue Water Inn","the Servant's Quarters of Castle Ravenloft"),
+            ("Mad Tea Party","Blue Water Inn","Wachterhaus"),
+            ("Sealed in Amber","Blue Water Inn","the Amber Temple"),
+            ("The Final Vintage","van Richten's Tower","the Wizard of Wines"),
+            ("Wrath of the Earth","van Richten's Tower","Yester Hill"),
+            ("Ravens' Bane","van Richten's Tower","the Ruins of Berez"),
+            ("Sunrise","van Richten's Tower","the Abbey of Saint Markovia")
+        })if(Engine.SameText(req.Name,row.Quest))return(row.Hub,row.Menu);
+        return null;
+    }
+    public static string[][] QuestPaths(NavigationTarget req,string current,string goal){
+        if(Engine.SameArea(goal,"The Land of Barovia")&&BaroviaDestination(req) is {} drop&&
+           new[]{"Blood on the Vine Tavern","Blue Water Inn","van Richten's Tower"}.Any(h=>Engine.SameArea(h,current))&&
+           !Engine.SameArea(current,drop.Hub)){
+            // All hub pairs have verified direct guide choices. Do not route back into the wilderness first.
+            if(req.AvoidAreas?.Any(a=>Engine.SameArea(a,drop.Hub))!=true)
+                return [[drop.Hub,goal],[goal]];
+        }
+        return Paths(current,goal,req.TravelLinks,req.AvoidAreas);
+    }
+    public static string Step(string from,string to,NavigationTarget? request=null){
         var leg=Link(from,to);
         if(leg==null)return "Travel to "+to;
+        if(request!=null&&Engine.SameArea(to,"The Land of Barovia")&&BaroviaDestination(request) is {} drop&&Engine.SameArea(from,drop.Hub))
+            return "Speak to "+leg.Labels[0]+" -> "+drop.Menu;
         string action=leg.Labels.Length==0?"Travel to "+to:
             (leg.LiveOnly?"Speak to ":"Use ")+leg.Labels[0]+(leg.Menu.Length>0?" -> "+leg.Menu:" -> "+to);
         return action+(leg.Condition.Length>0?" (optional: "+leg.Condition+")":"");

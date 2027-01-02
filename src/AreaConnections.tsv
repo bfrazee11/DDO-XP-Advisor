@@ -238,15 +238,15 @@ House Kundarak Enclave	The Red Fens		User-supplied map and travel notes
 The Red Fens	House Kundarak Enclave		User-supplied map and travel notes			
 House Jorasco Enclave	The Land of Barovia	Barovia mists	User-supplied map and travel notes		Initial entry via Into the Mists	
 The Land of Barovia	Blood on the Vine Tavern		User-supplied map and travel notes			
-Blood on the Vine Tavern	The Land of Barovia		User-supplied map and travel notes			
+Blood on the Vine Tavern	The Land of Barovia	Yevgeni Krushkin	User-confirmed travel menu	Choose a nearby wilderness destination (or use the local exit)		NPC
 Blood on the Vine Tavern	House Jorasco Enclave	Exit table	User-supplied map and travel notes	House Jorasco		
 Blood on the Vine Tavern	Eveningstar	Exit table	User-supplied map and travel notes	Eveningstar		
 The Land of Barovia	Blue Water Inn		User-supplied map and travel notes			
-Blue Water Inn	The Land of Barovia		User-supplied map and travel notes			
+Blue Water Inn	The Land of Barovia	Wensencia Ulrich	User-confirmed travel menu	Choose a nearby wilderness destination (or use the local exit)		NPC
 Blue Water Inn	House Jorasco Enclave	Exit table	User-supplied map and travel notes	House Jorasco		
 Blue Water Inn	Eveningstar	Exit table	User-supplied map and travel notes	Eveningstar		
 The Land of Barovia	van Richten's Tower		User-supplied map and travel notes			
-van Richten's Tower	The Land of Barovia		User-supplied map and travel notes			
+van Richten's Tower	The Land of Barovia	Szoldar Szoldarovich	User-confirmed travel menu	Choose a nearby wilderness destination (or use the local exit)		NPC
 van Richten's Tower	House Jorasco Enclave	Exit table	User-supplied map and travel notes	House Jorasco		
 van Richten's Tower	Eveningstar	Exit table	User-supplied map and travel notes	Eveningstar		
 Blood on the Vine Tavern	Guild Airship	Exit table	User-supplied map and travel notes	Guild Airship	Requires an available guild airship	
@@ -256,6 +256,29 @@ Ludendorf City Hall	Lamordia	Land of Lamordia entrance	User-supplied map and tra
 Lamordia	Ludendorf City Hall	Ludendorf City Hall	User-supplied map and travel notes			
 Ludendorf City Hall	House Jorasco Enclave	Portal table near Hedda Tosvig	User-supplied map and travel notes	House Jorasco		
 Ludendorf City Hall	Guild Airship	Portal table near Hedda Tosvig	User-supplied map and travel notes	Guild Airship	Requires an available guild airship	
-The Harbor	Isle of Dread	Wulth Sulfork	User-supplied map and travel notes	Isle of Dread	Intro quest access may be required	NPC
+The Harbor	Isle of Dread	Wulth Sulfork	User-supplied map and travel notes	Isle of Dread (first visit: enter Captive of the Hidden God, take the wilderness gate, then enter Village of Tanaroa; quest completion not required)		NPC
 Barrel's Bottom	Three-Barrel Cove	Three-Barrel Cove wilderness entrance;Three-Barrel Cove	https://ddonexus.com/Map/Barrels_Bottom/Map1			
 Three-Barrel Cove	Barrel's Bottom	Barrel's Bottom	https://ddonexus.com/Map/Barrels_Bottom/Map1			
+House Deneith Enclave	Anvilfire Inn	Anvilfire Inn	https://ddowiki.com/page/Anvilfire_Inn			
+Anvilfire Inn	House Deneith Enclave	Exit;House Deneith Enclave	https://ddowiki.com/page/Anvilfire_Inn			
+Korthos Village	The Wavecrest Tavern	The Wavecrest Tavern	User-confirmed travel notes			
+The Wavecrest Tavern	Korthos Village	Exit;Korthos Village	User-confirmed travel notes			
+The Harbor	The Leaky Dinghy	The Leaky Dinghy	User-confirmed travel notes			
+The Leaky Dinghy	The Harbor	Exit;The Harbor	User-confirmed travel notes			
+The Harbor	The Wayward Lobster	The Wayward Lobster	User-confirmed travel notes			
+The Wayward Lobster	The Harbor	Exit;The Harbor	User-confirmed travel notes			
+House Deneith Enclave	Hammersmith's Inn	Hammersmith's Inn	User-confirmed travel notes			
+Hammersmith's Inn	House Deneith Enclave	Exit;House Deneith Enclave	User-confirmed travel notes			
+House Kundarak Enclave	The Ever Full Flagon	The Ever Full Flagon	User-confirmed travel notes			
+The Ever Full Flagon	House Kundarak Enclave	Exit;House Kundarak Enclave	User-confirmed travel notes			
+House Phiarlan Enclave	Bogwater Tavern	Bogwater Tavern	User-confirmed travel notes			
+Bogwater Tavern	House Phiarlan Enclave	Exit;House Phiarlan Enclave	User-confirmed travel notes			
+Blood on the Vine Tavern	Blue Water Inn	Yevgeni Krushkin	User-confirmed travel notes	Blue Water Inn in Vallaki		NPC
+Blood on the Vine Tavern	van Richten's Tower	Yevgeni Krushkin	User-confirmed travel notes	van Richten's Tower		NPC
+Blue Water Inn	Blood on the Vine Tavern	Wensencia Ulrich	User-confirmed travel notes	Blood on the Vine Tavern, in the Village of Barovia		NPC
+Blue Water Inn	van Richten's Tower	Wensencia Ulrich	User-confirmed travel notes	van Richten's Tower		NPC
+van Richten's Tower	Blood on the Vine Tavern	Szoldar Szoldarovich	User-confirmed travel notes	Blood on the Vine Tavern, in the Village of Barovia		NPC
+van Richten's Tower	Blue Water Inn	Szoldar Szoldarovich	User-confirmed travel notes	Blue Water Inn in Vallaki		NPC
+Isle of Dread	Isle of Dread - Village of Tanaroa	Village of Tanaroa	User-confirmed travel notes			
+Isle of Dread - Village of Tanaroa	Isle of Dread	Isle of Dread wilderness	User-confirmed travel notes			
+The Harbor	Isle of Dread - Village of Tanaroa	Wulth Sulfork	User-confirmed travel notes	First visit: enter Captive of the Hidden God, use wilderness gate, proceed to Village of Tanaroa; completion not required		NPC
