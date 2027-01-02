@@ -263,6 +263,7 @@ public static class Engine {
         if(!req.AreaOnly&&!req.Accepted&&req.SeekNpc&&req.GiverAreas?.Any(g=>SameArea(current,g))==true)return [];
         var goal=AreaGoal(req);
         var primary=RouteCatalog.Paths(current,goal,req.TravelLinks,req.AvoidAreas);
+        if(primary.Length==0&&req.AvoidAreas is {Length:>0})primary=RouteCatalog.Paths(current,goal,req.TravelLinks);
         if(!req.AreaOnly&&!req.Accepted&&req.SeekNpc&&primary.Length==0&&req.GiverAreas is {Length:>0} candidates)
             return candidates.SelectMany(g=>RouteCatalog.Paths(current,g,req.TravelLinks,req.AvoidAreas))
                 .OrderBy(p=>p.Length).ThenBy(p=>p[0],StringComparer.OrdinalIgnoreCase)
@@ -437,6 +438,20 @@ public static class Engine {
         return s switch{
             "gatekeeper's grove" or "gatekeepers grove" or "gatekeepers’ grove" or "gatekeeper’s grove"=>"gatekeepers' grove",
             "stormreach harbor"=>"harbor",
+            "the twelve enclave" or "twelve enclave"=>"twelve",
+            "house jorasco"=>"house jorasco enclave",
+            "house kundarak"=>"house kundarak enclave",
+            "house deneith"=>"house deneith enclave",
+            "house phiarlan"=>"house phiarlan enclave",
+            "house cannith"=>"house cannith enclave",
+            "hall of heroes (eberron)"=>"hall of heroes - eberron",
+            "hall of heroes (forgotten realms)"=>"hall of heroes - forgotten realms",
+            "land of lamordia"=>"lamordia",
+            "sharn clifftop tower district" or "sharn - tower district" or "clifftop tower district"=>"sharn - clifftop tower district",
+            "cliffside docks district" or "sharn cliffside docks district"=>"sharn - cliffside docks district",
+            "aussircaex’s valley"=>"aussircaex's valley",
+            "three barrel cove"=>"three-barrel cove",
+            "spinner’s prison"=>"spinner's prison",
             "eveningstar cavern"=>"eveningstar caverns",
             "house from beyond"=>"hut from beyond",
             "king’s forest" or "kings forest"=>"king's forest",

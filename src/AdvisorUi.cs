@@ -26,6 +26,7 @@ internal sealed class AdvisorUi : IDisposable {
     bool writable=true,destinationsWritable=true,dirty,reset,disposed;
     string message="";
     bool settingsOpen,guideResetConfirm,restoreProfileConfirm;
+    bool historyView;
     string guideName="New guide",guideSearch="",guideText="",guideArea="",pointSearch="";
     Guid selectedGuideStep;
     string guideRouteToken="";
@@ -112,7 +113,7 @@ internal sealed class AdvisorUi : IDisposable {
             !nav.MatchesWorld(w)||!Engine.Fresh(w,DateTime.UtcNow)||DateTime.UtcNow<nextDestinationSave)return;
         var updated=new List<SavedDestination>(destinations);bool changed=false;
         foreach(var pin in new[]{w.Npc,w.Entrance,w.AreaEntrance}){
-            if(pin==null||Engine.IsEstimatedPin(pin)||pin.Area!=w.Area||pin.Region!=w.Region||pin.Instance!=w.Instance||!Engine.Valid(pin.Position))continue;
+            if(pin==null||pin.Source.StartsWith("Live transport NPC",StringComparison.Ordinal)||Engine.IsEstimatedPin(pin)||pin.Area!=w.Area||pin.Region!=w.Region||pin.Instance!=w.Instance||!Engine.Valid(pin.Position))continue;
             string storageKey=pin.Kind==DestinationKind.AreaEntrance?Engine.AreaRouteKey(w.AreaDestination):w.QuestKey;
             var old=updated.FindIndex(d=>d.QuestKey==storageKey&&d.Kind==pin.Kind&&d.Area==w.Area&&d.Region==w.Region);
             if(old>=0&&(!updated[old].Observed||Engine.SameCoordinateFrame(w,updated[old])&&Engine.Distance(updated[old].Position,pin.Position)<5&&
@@ -133,29 +134,34 @@ internal sealed class AdvisorUi : IDisposable {
         if(settingsOpen&&current!=null)SettingsWindow(snap);
         if(!plugin.WindowVisible)return;
         bool open=plugin.WindowVisible;
-        if(reset){ImGui.SetNextWindowPos(new Vector2(60,80),ImGuiCond.Always);ImGui.SetNextWindowSize(new Vector2(790,620),ImGuiCond.Always);reset=false;}
-        else ImGui.SetNextWindowSize(new Vector2(790,620),ImGuiCond.FirstUseEver);
-        Resizable(new Vector2(380,300));
+        if(reset){ImGui.SetNextWindowPos(new Vector2(60,80),ImGuiCond.Always);ImGui.SetNextWindowSize(new Vector2(360,420),ImGuiCond.Always);reset=false;}
+        else ImGui.SetNextWindowSize(new Vector2(360,420),ImGuiCond.FirstUseEver);
+        Resizable(new Vector2(270,240));
         ImGui.SetNextWindowBgAlpha(Math.Clamp(s.WindowOpacity,.2f,1f));
         ImGui.PushStyleColor(ImGuiCol.Text,s.TextColor);
         ImGui.PushStyleColor(ImGuiCol.TitleBgActive,new Vector4(Accent.X*.28f,Accent.Y*.28f,Accent.Z*.28f,1));
         ImGui.PushStyleColor(ImGuiCol.Button,new Vector4(Accent.X*.31f,Accent.Y*.31f,Accent.Z*.31f,1));
-        if(ImGui.Begin("DDO XP Advisor###DDOXPAdvisor",ref open,ImGuiWindowFlags.None)){
-            PushScaledFont(new Vector2(790,620));
+        if(ImGui.Begin("DDO XP Advisor###DDOXPAdvisorCompactGuide",ref open,ImGuiWindowFlags.None)){
+            PushScaledFont(new Vector2(360,420));
             if(snap.Character is {} c)ImGui.TextColored(Accent,$"{c.Name}   •   Level {c.Level}   •   {Engine.TierFor(c.Level)}");
             else ImGui.TextUnformatted("Log in to a character.");
             if(current!=null){
                 ImGui.SetNextItemWidth(Math.Max(100,ImGui.GetContentRegionAvail().X*.55f));
-                if(Choose("##View",ref s.View)){Changed();if(s.View==AdvisorView.Guide)guideRouteToken="";}
-                ImGui.SameLine();if(ImGui.Button("Settings"))settingsOpen=!settingsOpen;
-                ImGui.SameLine();if(ImGui.SmallButton(s.Compact?"Full":"Compact")){s.Compact=!s.Compact;Changed();}
-                if(!s.Compact){
-                    if(snap.Character?.TierXp is long xp&&s.NextLevelXpTarget>0){var left=Math.Max(0,s.NextLevelXpTarget-xp);var xpRate=snap.Session?.XpPerMinute(DateTime.UtcNow);ImGui.TextDisabled($"Next level (manual target): {left:N0} XP{(xpRate is >0?$" · ~{left/xpRate:N0} min":"")}");}
-                    if(snap.Character?.TierXp is long capXp&&s.LevelCapXpTarget>0)ImGui.TextDisabled($"Cap (manual target): {Math.Max(0,s.LevelCapXpTarget-capXp):N0} XP");
-                    ImGui.TextWrapped(snap.Status);if(message.Length>0&&ImGui.TreeNode("Status details")){ImGui.TextWrapped(message);ImGui.TreePop();}}
-                float footer=ImGui.GetFrameHeightWithSpacing()*2.8f;
+                if(Choose("##View",ref s.View)){Changed();if(s.View==AdvisorView.Guide)guideRouteToken="";historyView=false;}
+                ImGui.SameLine();if(ImGui.SmallButton("Settings"))settingsOpen=!settingsOpen;
+                if(ImGui.SmallButton(historyView?"Quests":"XP history"))historyView=!historyView;
+                ImGui.SameLine();if(ImGui.SmallButton(s.ShowArrowOverlay?"Hide arrow":"Show arrow")){s.ShowArrowOverlay=!s.ShowArrowOverlay;Changed();}
+                if(!historyView&&nav.Active){
+                    ImGui.TextColored(Accent,nav.Request?.Name??"");
+                    if(snap.World.AreaDestination.Length>0&&nav.MatchesWorld(snap.World))
+                        ImGui.TextWrapped(RouteCatalog.Step(snap.World.AreaName,snap.World.AreaDestination));
+                    else ImGui.TextWrapped(nav.Status(snap.World,destinations,s));
+                    if(ImGui.SmallButton("Recheck route"))RecalculateRoute();
+                    ImGui.SameLine();if(ImGui.SmallButton("Stop")){nav.Stop();reader.SetWorldTarget(null);}
+                }
+                float footer=ImGui.GetFrameHeightWithSpacing()*3.1f;
                 if(ImGui.BeginChild("##AdvisorContent",new Vector2(0,Math.Max(60,ImGui.GetContentRegionAvail().Y-footer)))){
-                    switch(s.View){
+                    if(historyView)SessionTab(snap);else switch(s.View){
                         case AdvisorView.Recommended:Recommendations(snap);break;
                         case AdvisorView.Favor:FavorView(snap);break;
                         case AdvisorView.Guide:GuideView(snap);break;
@@ -174,8 +180,8 @@ internal sealed class AdvisorUi : IDisposable {
         if(snap.Session is not {} ss){ImGui.TextDisabled("Waiting for session data");return;}
         var rate=ss.XpPerMinute(DateTime.UtcNow);
         ImGui.TextColored(Accent,ss.HasCounter?$"Session XP  {ss.CharacterXp:N0}":$"Reported XP  {ss.QuestXp:N0}");
-        ImGui.SameLine();ImGui.TextUnformatted($" |  XP/min  {rate?.ToString("N0")??"—"}");
-        ImGui.TextUnformatted($"Turn-ins observed  {ss.TurnedIn}    |    Quest reports  {ss.Reports}");
+        ImGui.TextUnformatted($"XP/min  {rate?.ToString("N0")??"—"}   |   {ss.ElapsedMinutes(DateTime.UtcNow):N0} min");
+        ImGui.TextUnformatted($"Reports {ss.Reports}  |  Turn-ins {ss.TurnedIn}");
     }
     void SettingsWindow(Snapshot snap){
         ImGui.SetNextWindowSize(new Vector2(670,580),ImGuiCond.FirstUseEver);Resizable(new Vector2(350,260));
@@ -197,10 +203,15 @@ internal sealed class AdvisorUi : IDisposable {
     void GuideSelect(){
         if(ImGui.BeginCombo("Guide",ActiveGuide?.Name??"Choose a guide")){
             foreach(var g in profile.Guides)if(ImGui.Selectable(g.Name+"##"+g.Id,profile.ActiveGuide==g.Id))SelectGuide(g);
+            foreach(var name in BuiltInGuides.Names)if(ImGui.Selectable("Preset: "+name+"##preset"+name)){
+                var existing=profile.Guides.FirstOrDefault(g=>g.Name==name);
+                if(existing==null){existing=BuiltInGuides.Create(name);profile.Guides.Add(existing);}
+                SelectGuide(existing);
+            }
             ImGui.EndCombo();
         }
     }
-    Quest? ResolveQuest(Snapshot snap,GuideStep step)=>snap.Quests.FirstOrDefault(q=>q.Key==step.Quest&&!Engine.ExcludedType(q));
+    Quest? ResolveQuest(Snapshot snap,GuideStep step)=>BuiltInGuides.Resolve(step,snap.Quests);
     void RouteGuide(Snapshot snap,bool force=false){
         var g=ActiveGuide;if(g==null)return;var progress=profile.Progress(g);
         if(progress.Index<0||progress.Index>=g.Steps.Count){if(force){nav.Stop();reader.SetWorldTarget(null);}return;}
@@ -232,27 +243,43 @@ internal sealed class AdvisorUi : IDisposable {
         GuideSelect();if(ImGui.Button("Edit / create guides"))settingsOpen=true;
         if(ActiveGuide is not {} g)return;
         var progress=profile.Progress(g);progress.Index=Math.Clamp(progress.Index,0,g.Steps.Count);
-        ImGui.ProgressBar(g.Steps.Count==0?0:(float)progress.Done.Count/g.Steps.Count,new Vector2(-1,0),$"{progress.Done.Count}/{g.Steps.Count} checked");
+        ImGui.ProgressBar(g.Steps.Count==0?0:(float)progress.Done.Count/g.Steps.Count,new Vector2(-1,0),$"{(g.Steps.Count==0?0:100.0*progress.Done.Count/g.Steps.Count):0}% complete");
         if(progress.Index<g.Steps.Count){
             var step=g.Steps[progress.Index];
             ImGui.TextColored(Accent,step.Name);
             ImGui.TextWrapped(step.Kind==GuideKind.Quest?progress.Phase switch{GuidePhase.Accept=>"Accept quest from giver",GuidePhase.Enter=>"Enter and complete quest",_=>"Return to quest giver / turn in"}:step.Kind==GuideKind.Wilderness?"Optional destination • no completion required":step.Kind.ToString());
+            if(step.Band.Length>0)ImGui.TextDisabled("Character level "+step.Band);
+            if(step.Note.Length>0)ImGui.TextWrapped(step.Note);
+            if(step.Kind==GuideKind.Quest&&ResolveQuest(snap,step)==null)ImGui.TextWrapped("Exact quest not in current journal. Refresh the in-game journal or advance manually.");
             if(step.Area.Length>0)ImGui.TextDisabled(step.Area);
             if(snap.Character is {} c&&!GuideFiles.Applies(step,c,profile.Settings.Party))ImGui.TextDisabled("Condition not met — skip or proceed manually.");
-            if(step.Repeat>1)ImGui.TextUnformatted($"Repeat {progress.Repeats+1}/{step.Repeat}");
+            if(step.Repeat>1){
+                ImGui.TextUnformatted($"Repeat {progress.Repeats+1}/{step.Repeat}");
+                if(step.Note.StartsWith("Reaper → Elite → Hard → Normal")){
+                    string[] difficulties=["Reaper","Elite","Hard","Normal"];
+                    ImGui.TextColored(Accent,"Planned run: "+(progress.Repeats<4?difficulties[progress.Repeats]:"Reaper"));
+                }
+            }
         }else ImGui.TextColored(Accent,"End of guide");
         if(ImGui.Button("Previous"))GuideMove(snap,g,Math.Max(0,progress.Index-1));
         ImGui.SameLine();if(ImGui.Button("Next / skip"))GuideMove(snap,g,progress.Index+1);
         ImGui.SameLine();if(ImGui.Button("Return to guide"))RouteGuide(snap,true);
         if(progress.Index<g.Steps.Count&&ImGui.Button("Complete step")){progress.Complete(g);Changed();RouteGuide(snap,true);}
         if(ImGui.Checkbox("Automatic quest steps",ref profile.Settings.AutoGuide))Changed();
-        for(int i=0;i<g.Steps.Count;i++){
-            var step=g.Steps[i];ImGui.PushID(step.Id.ToString());bool done=progress.Done.Contains(step.Id);
-            if(ImGui.Checkbox("##Done",ref done)){
-                if(done){progress.Done.Add(step.Id);if(i==progress.Index){GuideMove(snap,g,i+1);}}else progress.Done.Remove(step.Id);Changed();
+        void StepRow(int i){
+            var step=g.Steps[i];ImGui.PushID(step.Id.ToString());
+            if(ImGui.Selectable($"{(i==progress.Index?"▶ ":"")}{step.Name}{(step.Optional?" (optional)":"")}",i==progress.Index))GuideMove(snap,g,i);
+            if(ImGui.IsItemHovered()&&ImGui.BeginTooltip()){
+                ImGui.TextWrapped(step.Note.Length>0?step.Note:step.Kind.ToString());ImGui.EndTooltip();
             }
-            ImGui.SameLine();if(ImGui.Selectable($"{(i==progress.Index?"> ":"")}{step.Name}{(step.Optional?" (optional)":"")}",i==progress.Index))GuideMove(snap,g,i);
             ImGui.PopID();
+        }
+        foreach(var group in g.Steps.Select((step,index)=>(step,index)).GroupBy(x=>x.step.Band)){
+            if(group.Key.Length==0){foreach(var entry in group)StepRow(entry.index);continue;}
+            if(ImGui.TreeNode("Level "+group.Key+" · "+group.Count()+" steps")){
+                foreach(var entry in group)StepRow(entry.index);
+                ImGui.TreePop();
+            }
         }
     }
     void AddStep(LevelGuide guide,GuideStep step){guide.Steps.Add(step);Changed();}
@@ -403,26 +430,36 @@ internal sealed class AdvisorUi : IDisposable {
         var npc=nav.WantsNpc?nav.BearingFor(world,DestinationKind.QuestGiver,destinations,s):null;
         var entrance=nav.WantsEntrance?nav.BearingFor(world,DestinationKind.Entrance,destinations,s):null;
         var area=nav.BearingFor(world,DestinationKind.AreaEntrance,destinations,s);
-        ImGui.SetNextWindowSize(new Vector2(340,180),ImGuiCond.FirstUseEver);
-        Resizable(new Vector2(190,90));
+        ImGui.SetNextWindowSize(new Vector2(260,150),ImGuiCond.FirstUseEver);
+        Resizable(new Vector2(185,90));
         ImGui.SetNextWindowBgAlpha(s.ShowArrowBackground?Math.Clamp(s.ArrowBackgroundOpacity,0,1):0);
         if(ImGui.Begin("Quest navigation###XPAdvisorArrowOverlay",ImGuiWindowFlags.NoCollapse)){
-            PushScaledFont(new Vector2(340,180));
+            PushScaledFont(new Vector2(260,150));
             ImGui.TextWrapped(req.Name);
             if(!s.ArrowOnly&&!req.AreaOnly){
                 ImGui.TextDisabled(req.Accepted?"Accepted • quest entrance":nav.WantsNpc?"Before acceptance • quest giver":"Quest entrance");
                 if(req.Accepted&&req.EntranceArea.Length>0)ImGui.TextWrapped("Entrance area: "+req.EntranceArea);
             }
-            var scale=Scale(new Vector2(340,180));
+            var scale=Scale(new Vector2(260,150));
             double now=System.Diagnostics.Stopwatch.GetTimestamp()/(double)System.Diagnostics.Stopwatch.Frequency;
             if(entrance!=null||npc!=null)area=null;
-            if(area!=null)ImGui.TextWrapped("Next area: "+area.Label);
-            else if(entrance==null&&npc==null&&nav.MatchesWorld(world)&&world.AreaCandidates is {Length:>0} legs)
-                ImGui.TextWrapped((world.PlannedRoutes is {Length:>0}?"Next area: ":"Checking direct portal to: ")+legs[0]+(legs.Length>1?" (or via "+legs[1]+")":""));
-            if(entrance==null&&npc==null&&nav.MatchesWorld(world)&&world.PlannedRoutes is {Length:>0} plans){
-                string? next=area?.Label??world.AreaDestination;
-                var route=plans.FirstOrDefault(p=>Engine.SameArea(p[0],next))??plans[0];
-                ImGui.TextWrapped($"{route.Length} area transition(s) remaining: {string.Join(" > ",route)}");
+            if(entrance==null&&npc==null&&nav.MatchesWorld(world)&&world.AreaCandidates is {Length:>0} legs){
+                string next=area?.Label??world.AreaDestination;
+                if(string.IsNullOrWhiteSpace(next))next=legs[0];
+                ImGui.TextWrapped(RouteCatalog.Step(world.AreaName,next));
+                if(world.PlannedRoutes is {Length:>0} plans){
+                    var route=plans.FirstOrDefault(p=>Engine.SameArea(p[0],next))??plans[0];
+                    string conditions=RouteCatalog.Conditions(world.AreaName,route);
+                    if(conditions.Length>0)ImGui.TextWrapped("Conditional route: "+conditions);
+                    if(!s.ArrowOnly&&ImGui.TreeNode("Route / alternatives")){
+                        ImGui.TextWrapped(string.Join(" → ",route));
+                        foreach(var alt in plans.Where(p=>!Engine.SameArea(p[0],next)).Take(6)){
+                            string note=RouteCatalog.Conditions(world.AreaName,alt);
+                            ImGui.TextWrapped(RouteCatalog.Step(world.AreaName,alt[0])+" | "+alt.Length+" transitions"+(note.Length>0?" | "+note:""));
+                        }
+                        ImGui.TreePop();
+                    }
+                }
             }
             area=SmoothArrow(world,DestinationKind.AreaEntrance,area,s,now);
             npc=SmoothArrow(world,DestinationKind.QuestGiver,npc,s,now);
@@ -503,6 +540,7 @@ internal sealed class AdvisorUi : IDisposable {
     }
     void Recommendations(Snapshot snap){
         var s=profile.Settings;
+        if(ImGui.TreeNode("Quest filters")){
         if(ImGui.Checkbox("Best XP on Reaper at my level",ref s.BestReaperAtLevel))Changed();
         if(s.BestReaperAtLevel){
             ImGui.TextWrapped("Ranks character XP (not RXP), highest total first, at your current level. No difficulty access check.");
@@ -539,7 +577,10 @@ internal sealed class AdvisorUi : IDisposable {
             ImGui.TreePop();
         }
         if(ImGui.Checkbox("Hide completed quests",ref s.HideCompleted))Changed();
-        ImGui.InputText("Search quests / packs / sagas",ref search,200);
+        ImGui.TreePop();}
+        ImGui.SetNextItemWidth(-1);
+        ImGui.InputText("##QuestSearch",ref search,200);
+        if(ImGui.IsItemHovered()&&ImGui.BeginTooltip()){ImGui.TextUnformatted("Search quests, packs or sagas");ImGui.EndTooltip();}
         var rows=Engine.Rank(snap,profile,false,search);
         if(s.GroupByArea)rows=rows.GroupBy(r=>r.Quest.Location).SelectMany(g=>g).ToArray();
         ImGui.TextUnformatted($"{rows.Length} matching quests");
@@ -550,37 +591,33 @@ internal sealed class AdvisorUi : IDisposable {
         if(rows.Length==0)ImGui.TextWrapped("No quests match the filters. Open the game's journal / compendium, or clear filters.");
         if(!snap.JournalFresh)ImGui.TextWrapped("Refresh the in-game journal to update accepted/completed status. Rankings use the last reported quests.");
         ImGui.Separator();
-        if(ImGui.BeginChild("##QPList",new Vector2(0,Math.Max(90,ImGui.GetWindowHeight()*.37f)))){
-            foreach(var r in rows){
-                ImGui.PushID(r.Quest.Key.ToString());
-                string label=$"L{r.Quest.Key.Level,2}   {QuestTitle(r.Quest)}{(Engine.IsAccepted(r.Quest)?" [accepted]":"")}";
-                bool clicked=ImGui.Selectable(label,selected==r.Quest.Key);
-                if(clicked){
-                    if(selected!=r.Quest.Key){nav.Stop();confirmSpot=false;}
-                    selected=r.Quest.Key;
-                    if(s.AutoNavigateSelection)StartGuidance(r.Quest);
+        if(rows.Length==0)return;
+        void Entry(Result r){
+            var q=r.Quest;
+            ImGui.PushID(q.Key.ToString());
+            string label=$"L{q.Key.Level}  {QuestTitle(q)}{(Engine.IsAccepted(q)?" • active":"")}";
+            if(ImGui.TreeNode(label)){
+                ImGui.TextWrapped($"{XpLabel(r,s)}  |  {Rate(r,s)}  |  {TimeLabel(r,s)}");
+                ImGui.TextWrapped("Giver: "+q.Npc+" · "+Navigation.GiverAreaLabel(q));
+                string exterior=Engine.EntranceAreaFor(q);
+                if(exterior.Length>0)ImGui.TextWrapped("Entrance: "+exterior);
+                if(ImGui.SmallButton(nav.Target?.Key==q.Key?"Recheck guidance":"Navigate")){
+                    selected=q.Key;
+                    if(nav.Target?.Key==q.Key)RecalculateRoute();else StartGuidance(q);
                 }
-                if(ImGui.IsItemHovered()&&ImGui.BeginTooltip()){
-                    ImGui.TextUnformatted($"{r.Quest.Adventure}  |  {r.Quest.Location}");
-                    ImGui.TextUnformatted($"XP: {r.XP?.ToString("N0")??"?"}    minutes: {r.Minutes?.ToString("0.0")??"?"}");
-                    ImGui.TextUnformatted(r.Source);if(r.RateSamples>0)ImGui.TextUnformatted($"Observed avg: {r.AverageXpPerMinute:N0} {(Engine.EffectiveGoal(s)==Goal.ReaperXP?"RXP":"XP")}/min across {r.RateSamples} matching run(s), including travel estimate.");var saga=SagaCatalog.For(r.Quest.Name,r.Quest.Key.Level);if(saga.Length>0)ImGui.TextWrapped("Saga: "+string.Join(", ",saga));ImGui.EndTooltip();
-                }
-                ImGui.TextWrapped("    Giver area: "+Navigation.GiverAreaLabel(r.Quest));
-                if(Engine.EntranceAreaFor(r.Quest) is { Length: >0 } exterior&&!Engine.SameArea(exterior,r.Quest.Location))ImGui.TextWrapped("    Entrance area: "+exterior);
-                ImGui.TextWrapped($"    {XpLabel(r,s)} | {Rate(r,s)} | {TimeLabel(r,s)}");
-                ImGui.PopID();
+                if(ImGui.TreeNode("Quest details")){Detail(r,s);ImGui.TreePop();}
+                ImGui.TreePop();
             }
-        }ImGui.EndChild();
-        if(rows.FirstOrDefault(r=>r.Quest.Key==selected) is not {} item)return;
-        Detail(item,s);
-        if(ImGui.Button("Start 2D guidance"))StartGuidance(item.Quest);
-        if(ImGui.Button("Stop guidance")){nav.Stop();reader.SetWorldTarget(null);confirmSpot=false;}
-        if(nav.Active)ImGui.TextWrapped(nav.Status(snap.World,destinations));
-        if(ImGui.TreeNode("Other recommended quests in this area")){
-            foreach(var r in rows.Where(r=>r.Quest.Key!=item.Quest.Key&&r.Quest.Location==item.Quest.Location).Take(15))
-                ImGui.TextUnformatted($"{QuestTitle(r.Quest)} · {Rate(r,s)}");
-            ImGui.TreePop();
+            ImGui.PopID();
         }
+        if(s.GroupByArea){
+            foreach(var group in rows.GroupBy(r=>r.Quest.Location)){
+                if(ImGui.TreeNode($"{Navigation.DisplayArea(group.Key)} ({group.Count()})")){
+                    foreach(var r in group)Entry(r);
+                    ImGui.TreePop();
+                }
+            }
+        }else foreach(var r in rows)Entry(r);
     }
     static void Detail(Result r,Options s){
         ImGui.TextWrapped(QuestTitle(r.Quest));
@@ -762,9 +799,9 @@ internal sealed class AdvisorUi : IDisposable {
             sessionHistoryKey=identity;historyLiveId=live?.Id;viewedSession=null;confirmSessionReset=false;
             sessionHistory=null;Reload();
         }
-        if(ImGui.Button("Refresh session history"))Reload();
+        if(ImGui.SmallButton("Refresh"))Reload();
         ImGui.SameLine();
-        if(ImGui.Button("Start new XP session"))confirmSessionReset=true;
+        if(ImGui.SmallButton("New session"))confirmSessionReset=true;
         if(confirmSessionReset){
             ImGui.TextWrapped("Archive the current session and start at zero?");
             if(ImGui.Button("Confirm new session")){reader.RequestSessionReset();viewedSession=null;confirmSessionReset=false;}
@@ -795,17 +832,15 @@ internal sealed class AdvisorUi : IDisposable {
         ImGui.Separator();
         if(value.Quests.Length==0){ImGui.TextWrapped("Completed quests will appear here when DH5 sends an XP report.");return;}
         if(value.Reports>value.Quests.Length)ImGui.TextWrapped("Showing the latest 1,000 quest reports; totals include earlier reports.");
-        if(ImGui.BeginTable("##SessionQuestRows",4)){
-            ImGui.TableSetupColumn("Quest");ImGui.TableSetupColumn("Total XP");ImGui.TableSetupColumn("Time (min)");ImGui.TableSetupColumn("XP/min");
-            ImGui.TableHeadersRow();
-            foreach(var q in value.Quests.Reverse()){
-                ImGui.TableNextRow();ImGui.TableNextColumn();
-                ImGui.TextWrapped(q.Name);ImGui.TextDisabled($"{(q.Level.HasValue?$"L{q.Level} ":"")}{q.Difficulty}");
-                ImGui.TableNextColumn();ImGui.TextUnformatted(q.TotalXp?.ToString("N0")??"Unknown");
-                ImGui.TableNextColumn();ImGui.TextUnformatted(q.Minutes?.ToString("0.0")??"Unknown");
-                ImGui.TableNextColumn();ImGui.TextUnformatted(q.XpPerMinute?.ToString("N0")??"Unknown");
+        foreach(var q in value.Quests.Reverse()){
+            ImGui.PushID(q.At.Ticks.ToString()+q.Name);
+            if(ImGui.TreeNode($"{q.Name} · {q.TotalXp?.ToString("N0")??"?"} XP")){
+                ImGui.TextWrapped($"{(q.Level.HasValue?$"L{q.Level} ":"")}{q.Difficulty}  |  {q.Minutes?.ToString("0.0")??"?"} min");
+                ImGui.TextWrapped($"XP/min: {q.XpPerMinute?.ToString("N0")??"Unknown"}");
+                ImGui.TextDisabled(q.At.ToLocalTime().ToString("g"));
+                ImGui.TreePop();
             }
-            ImGui.EndTable();
+            ImGui.PopID();
         }
     }
     void Settings(){

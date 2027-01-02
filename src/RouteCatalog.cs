@@ -1,7 +1,7 @@
 namespace DDO.XPAdvisor;
 
 // Directed factual area links. No world geometry, account-access checks, or movement automation.
-public sealed record TravelLink(string From,string To,string[] Labels,string Source);
+public sealed record TravelLink(string From,string To,string[] Labels,string Source,string Menu="",string Condition="",bool LiveOnly=false);
 internal static class RouteCatalog {
     static readonly TravelLink[] BuiltIn=Read();
     static TravelLink[] Read(){
@@ -10,14 +10,28 @@ internal static class RouteCatalog {
         using var sr=new StreamReader(stream);
         return sr.ReadToEnd().Split('\n',StringSplitOptions.RemoveEmptyEntries).Skip(1)
             .Select(l=>l.TrimEnd('\r').Split('\t'))
-            .Where(x=>x.Length==4&&x[0].Length>0&&x[1].Length>0&&x[3].StartsWith("https://",StringComparison.Ordinal))
-            .Select(x=>new TravelLink(x[0],x[1],x[2].Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries),x[3])).ToArray();
+            .Where(x=>x.Length>=4&&x[0].Length>0&&x[1].Length>0&&x[3].Length>0)
+            .Select(x=>new TravelLink(x[0],x[1],x[2].Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries),x[3],x.Length>4?x[4]:"",x.Length>5?x[5]:"",x.Length>6&&x[6]=="NPC")).ToArray();
     }
     public static int Count=>BuiltIn.Length;
     public static bool IsKnownArea(string? area)=>BuiltIn.Any(e=>Engine.SameArea(e.From,area)||Engine.SameArea(e.To,area));
     public static bool KnownLink(string from,string to)=>BuiltIn.Any(e=>Engine.SameArea(e.From,from)&&Engine.SameArea(e.To,to));
     public static bool LabelMatches(string from,string to,string? label)=>BuiltIn.Any(e=>Engine.SameArea(e.From,from)&&Engine.SameArea(e.To,to)&&
         e.Labels.Any(n=>Engine.SameText(n,label)||Engine.SameArea(n,label)));
+    public static TravelLink? Link(string from,string to)=>BuiltIn.FirstOrDefault(e=>Engine.SameArea(e.From,from)&&Engine.SameArea(e.To,to));
+    public static bool LiveOnly(string from,string to)=>Link(from,to)?.LiveOnly==true;
+    public static string Step(string from,string to){
+        var leg=Link(from,to);
+        if(leg==null)return "Travel to "+to;
+        string action=leg.Labels.Length==0?"Travel to "+to:
+            (leg.LiveOnly?"Speak to ":"Use ")+leg.Labels[0]+(leg.Menu.Length>0?" → "+leg.Menu:" → "+to);
+        return action+(leg.Condition.Length>0?" (optional: "+leg.Condition+")":"");
+    }
+    public static string Conditions(string from,IEnumerable<string> route){
+        var conditions=new List<string>();
+        foreach(var next in route){var leg=Link(from,next);if(leg is {Condition.Length:>0})conditions.Add(leg.Condition);from=next;}
+        return string.Join("; ",conditions.Distinct());
+    }
     public static TravelLink[] SavedLinks(IEnumerable<SavedDestination> saved)=>saved
         .Where(d=>d.Kind==DestinationKind.AreaEntrance&&(d.TravelVerified||!d.Observed&&d.PreferManual)&&
             !string.IsNullOrWhiteSpace(d.AreaName)&&!string.IsNullOrWhiteSpace(d.Label)&&!Engine.SameArea(d.AreaName,d.Label)&&
@@ -65,19 +79,30 @@ internal static class RouteCatalog {
         if(!edges.TryGetValue(startKey,out var exits))return [];
         var blocked=(avoid??[]).Select(Engine.AreaRouteKey).ToHashSet();
         blocked.Add(startKey);blocked.Remove(goalKey);
-        var paths=new List<string[]>();
+        var paths=new List<(string[] Route,int Conditions)>();
         foreach(var exit in exits){
             string firstKey=Engine.AreaRouteKey(exit.To);
             if(blocked.Contains(firstKey))continue;
-            var queue=new Queue<string[]>();queue.Enqueue([exit.To]);
-            var seen=new HashSet<string>(blocked){firstKey};
-            while(queue.TryDequeue(out var route)){
+            var queue=new PriorityQueue<(string[] Route,int Conditions),(int Conditions,int Hops)>();
+            int initial=exit.Condition.Length>0?1:0;
+            queue.Enqueue(([exit.To],initial),(initial,1));
+            var seen=new HashSet<string>(blocked);
+            while(queue.TryDequeue(out var state,out _)){
+                var route=state.Route;
                 string key=Engine.AreaRouteKey(route[^1]);
-                if(key==goalKey){route[^1]=goal;paths.Add(route);break;}
+                if(!seen.Add(key))continue;
+                if(key==goalKey){route[^1]=goal;paths.Add((route,state.Conditions));break;}
                 if(!edges.TryGetValue(key,out var further))continue;
-                foreach(var next in further)if(seen.Add(Engine.AreaRouteKey(next.To)))queue.Enqueue([..route,next.To]);
+                foreach(var next in further)if(!seen.Contains(Engine.AreaRouteKey(next.To))){
+                    int count=state.Conditions+(next.Condition.Length>0?1:0);
+                    queue.Enqueue(([..route,next.To],count),(count,route.Length+1));
+                }
             }
         }
-        return paths.OrderBy(p=>p.Length).ThenBy(p=>p[0],StringComparer.OrdinalIgnoreCase).ToArray();
+        // Keep nearby alternatives and genuine shortcuts, not sprawling detours through unrelated hubs.
+        if(paths.Count==0)return [];
+        int safest=paths.Min(p=>p.Conditions);
+        int shortest=paths.Where(p=>p.Conditions==safest).Min(p=>p.Route.Length);
+        return paths.Where(p=>p.Route.Length<=shortest+1).OrderBy(p=>p.Conditions).ThenBy(p=>p.Route.Length).ThenBy(p=>p.Route[0],StringComparer.OrdinalIgnoreCase).Select(p=>p.Route).ToArray();
     }
 }

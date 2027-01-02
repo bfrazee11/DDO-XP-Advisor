@@ -296,14 +296,14 @@ internal sealed class Dh5Reader : IDisposable {
         var names=new[]{entityName,alternateName,Text(get((uint)DdoProperty.Name)),Text(get((uint)DdoProperty.MapNote_StringInfo)),Text(get((uint)DdoProperty.PortalPlaceName))};
         bool label=names.Any(n=>Engine.PortalAreaName(n,area));
         // Exact documented transporter NPC/object label; position is an estimate until confirmed.
-        if(names.Any(n=>RouteCatalog.LabelMatches(from,area,n)))return 75;
+        if(names.Any(n=>RouteCatalog.LabelMatches(from,area,n)))return RouteCatalog.LiveOnly(from,area)&&note==null?130:75;
         if(label&&(areaNote||destination))return 85;
         // An exact area/exit label may be visible without its properties. This is only
         // an estimate for a documented public connection, never a fuzzy NPC match.
         if(Engine.KnownPublicTravelLink(from,area)&&label)return names.Any(n=>Engine.ExplicitAreaPortalLabel(n,area))?65:60;
         return 0;
     }
-    static string AreaPortalSource(int confidence,string prefix)=>confidence>=120?prefix+" verified area portal":prefix+" area portal marker estimate";
+    static string AreaPortalSource(int confidence,string prefix)=>confidence==130?"Live transport NPC":confidence>=120?prefix+" verified area portal":prefix+" area portal marker estimate";
     static World Waiting(string why)=>World.Empty with{Diagnostic=why};
     async Task<World> ReadWorld(Character c,NavigationTarget req) {
         try{
@@ -516,6 +516,7 @@ internal sealed class Dh5Reader : IDisposable {
                     }
                     IProperty? Get(uint id)=>portalMetadata.TryGetValue(point.WeenieId,out var metadata)?metadata?.GetProperty(id):null;
                     if(wantArea)foreach(var nextArea in areaCandidates){
+                        if(RouteCatalog.LiveOnly(area,nextArea))continue;
                         int score=AreaPortalConfidence(Get,point.Name,null,nextArea,area);
                         if(score>0||Engine.PortalAreaName(point.Name,nextArea))
                             cachedAreas.Add(new(PinAt(nextArea,DestinationKind.AreaEntrance),score>=120?90:55));
@@ -555,12 +556,13 @@ internal sealed class Dh5Reader : IDisposable {
                     staticStatus=entrance!=null||npc!=null?"Static marker matched.":"Static marker matched; map coordinate projection unavailable.";
                 }
                 foreach(var candidate in areaCandidates){
+                    if(RouteCatalog.LiveOnly(area,candidate))continue;
                     if(StaticMapCatalog.AreaPortal(sheet,candidate) is not {} portal)continue;
                     if(StaticPin(portal,candidate,DestinationKind.AreaEntrance) is {} ap)connections.Add(new(ap,45));
                 }
                 if(staticStatus.Length==0)staticStatus=$"Static map: {sheet.Markers.Count(m=>m.Door)} entrance markers.";
             }
-            areaPortal=Engine.BestAreaPortal(areaCandidates,connections);
+            areaPortal=Engine.BestAreaPortal(areaCandidates,connections.Where(c=>!RouteCatalog.LiveOnly(area,c.Pin.Name)||c.Pin.Source.StartsWith("Live transport NPC",StringComparison.Ordinal)));
             if(areaPortal!=null)areaDestination=areaPortal.Name;
             if(Volatile.Read(ref target) is not {} latest||latest.QuestKey!=req.QuestKey||latest.Accepted!=req.Accepted||latest.SeekNpc!=req.SeekNpc||!Engine.SameTextOrEmpty(latest.EntranceArea,req.EntranceArea)||scanEpoch!=Volatile.Read(ref areaEpoch))return Waiting("Area or selection changed");
             string diag=!located?"Using map position; live entity matching needs local instance data":

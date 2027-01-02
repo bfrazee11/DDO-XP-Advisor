@@ -1,0 +1,413 @@
+Guide	Band	Kind	Name	QuestLevel	Repeat	Optional	Note
+Heroic XP speed route	1	Note	XP balls	0	1	yes	Use available XP consumables manually
+Heroic XP speed route	2–3	Quest	The Kobolds' New Ringleader	2	4		Reaper → Elite → Hard → Normal
+Heroic XP speed route	2–3	Quest	Bringing the Light	2	1		Reaper
+Heroic XP speed route	2–3	Quest	The Smuggler's Warehouse	2	1		Reaper
+Heroic XP speed route	2–3	Quest	Durk's Got A Secret	2	1		Reaper
+Heroic XP speed route	2–3	Quest	Walk the Butcher's Path	2	1		Reaper
+Heroic XP speed route	2–3	Quest	Recovering the Lost Tome	2	1		Reaper
+Heroic XP speed route	2–3	Quest	Haverdasher	2	1		Reaper
+Heroic XP speed route	2–3	Quest	Garrison's Missing Pack	2	1		Reaper
+Heroic XP speed route	2–3	Quest	Information is Key	2	1		Reaper
+Heroic XP speed route	2–3	Quest	Missing in Action	3	1		Reaper
+Heroic XP speed route	2–3	Quest	The Sunken Sewer	3	1		Reaper
+Heroic XP speed route	4–5	Quest	The Stones Run Red	5	4		Reaper → Elite → Hard → Normal
+Heroic XP speed route	4–5	Quest	Brood of Flame	5	1		Reaper
+Heroic XP speed route	4–5	Quest	The Legend of Two-Toed Tobias	5	1		Reaper
+Heroic XP speed route	4–5	Quest	The Troglodytes' Get	6	1		Reaper
+Heroic XP speed route	4–5	Quest	Old Grey Garl	7	1		Reaper
+Heroic XP speed route	4–5	Quest	Prove Your Worth	5	1		Reaper
+Heroic XP speed route	4–5	Quest	Ghost of a Chance	5	1		Reaper
+Heroic XP speed route	6–7	Quest	Make Believe	5	1		Reaper
+Heroic XP speed route	6–7	Quest	The Endless Revels	5	1		Reaper
+Heroic XP speed route	6–7	Quest	The Knight Who Cried Windmill	6	1		Reaper
+Heroic XP speed route	6–7	Quest	A Frosty Reception	5	1		Reaper
+Heroic XP speed route	6–7	Quest	Quid Pro Quo	6	1		Reaper
+Heroic XP speed route	6–7	Quest	The Icemount Curse	6	1		Reaper
+Heroic XP speed route	6–7	Quest	Combatting Corruption	5	1		Reaper
+Heroic XP speed route	6–7	Quest	Wake Me Up Inside	5	1		Reaper
+Heroic XP speed route	6–7	Quest	The Thornwright	6	1		Reaper
+Heroic XP speed route	6–7	Quest	Witch Hunt	5	1		Reaper
+Heroic XP speed route	6–7	Quest	Needle in a Fey Stack	6	1		Reaper
+Heroic XP speed route	6–7	Quest	The Legend of the Lost Locket	5	1		Reaper
+Heroic XP speed route	6–7	Quest	Immortality Lessons	6	1		Reaper
+Heroic XP speed route	8–9	Quest	Captive of the Hidden God	7	1		Reaper
+Heroic XP speed route	8–9	Quest	All Hail the King	7	1		Reaper
+Heroic XP speed route	8–9	Quest	Bullywugs and Booby Traps	7	1		Reaper
+Heroic XP speed route	8–9	Quest	Plundering Pirates' Point	7	1		Reaper
+Heroic XP speed route	8–9	Quest	Spiders and Flies	7	1		Reaper
+Heroic XP speed route	8–9	Quest	The Curse and the Captive Crustacean	7	1		Reaper
+Heroic XP speed route	8–9	Quest	The Stone Crypt Chronicle	7	1		Reaper
+Heroic XP speed route	8–9	Quest	The Trouble with Tar Pits	7	1		Reaper
+Heroic XP speed route	8–9	Quest	Trials of the Triceratops	7	1		Reaper
+Heroic XP speed route	8–9	Quest	Whispers of Return	7	1		Reaper
+Heroic XP speed route	8–9	Quest	Wild Thing	7	1		Reaper
+Heroic XP speed route	8–9	Quest	Fall of the Forbidden Temple	8	1		Reaper
+Heroic XP speed route	10	Quest	Tharashk Arena	8	1		Reaper
+Heroic XP speed route	10	Quest	The Prisoner	8	1		Reaper
+Heroic XP speed route	10	Quest	The Jungle of Khyber	9	1		Reaper
+Heroic XP speed route	10	Quest	Haywire Foundry	9	1		Reaper
+Heroic XP speed route	11	Quest	The Shadow Crypt	9	8		Reaper → Elite → Hard → Normal → Reaper ×4
+Heroic XP speed route	12	Note	Optional difficulty change	0	1	yes	Switch from R1 to R4 if desired
+Heroic XP speed route	12	Note	Tempest’s Spine	0	1	yes	Manual raid; join if suitable
+Heroic XP speed route	12	Quest	Into the Mists	10	1		Reaper
+Heroic XP speed route	12	Quest	Death House	10	1		Reaper
+Heroic XP speed route	12	Quest	Fresh-baked Dreams	10	1		Reaper
+Heroic XP speed route	12	Quest	An Invitation to Dinner	10	1		Reaper
+Heroic XP speed route	12	Quest	Oath of Vengeance	11	1		Reaper
+Heroic XP speed route	12	Quest	A Raven at the Door	11	1		Reaper
+Heroic XP speed route	12	Quest	Mad Tea Party	11	1		Reaper
+Heroic XP speed route	12	Quest	Sealed in Amber	11	1		Reaper
+Heroic XP speed route	12	Quest	The Final Vintage	12	1		Reaper
+Heroic XP speed route	12	Quest	Wrath of the Earth	12	1		Reaper
+Heroic XP speed route	12	Quest	Ravens' Bane	12	1		Reaper
+Heroic XP speed route	12	Quest	Sunrise	12	1		Reaper
+Heroic XP speed route	12	Note	Vault of Night 5–6	0	1	yes	Join an existing group only; do not start a group for this
+Heroic XP speed route	13–14	Quest	Diplomatic Impunity	12	1		Reaper
+Heroic XP speed route	13–14	Quest	Frame Work	12	1		Reaper
+Heroic XP speed route	13–14	Quest	Eyes of Stone	12	1		Reaper
+Heroic XP speed route	13–14	Quest	Assault on Summerfield	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Blockade Buster	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Undermine	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Siegebreaker	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Book Burning	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Death Hosts This Banquet	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Ettercap Incursion	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Oghma's Song	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Portal to Below	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Secrets of the Red Wizards	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Seeds of Decay	13	1		Reaper
+Heroic XP speed route	13–14	Quest	The House of Gems	13	1		Reaper
+Heroic XP speed route	13–14	Quest	The Key to the Mythal	13	1		Reaper
+Heroic XP speed route	13–14	Quest	The Safehold	13	1		Reaper
+Heroic XP speed route	13–14	Quest	The Zulkir's Plan	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Times Long Past	13	1		Reaper
+Heroic XP speed route	13–14	Quest	Voices of the Dead	13	1		Reaper
+Heroic XP speed route	15	Quest	Feast or Famine	13	1		Reaper
+Heroic XP speed route	15	Quest	Trial by Fire	13	1		Reaper
+Heroic XP speed route	15	Quest	The Maze of Madness	13	1		Reaper
+Heroic XP speed route	15	Quest	Foundation of Discord	13	1		Reaper
+Heroic XP speed route	15	Quest	A Cry for Help	13	1		Reaper
+Heroic XP speed route	15	Quest	A Cabal for One	14	1		Reaper
+Heroic XP speed route	15	Quest	The Crucible	14	1		Reaper
+Heroic XP speed route	15	Quest	Madstone Crater	14	1		Reaper
+Heroic XP speed route	15	Quest	The Prison of the Planes	14	1		Reaper
+Heroic XP speed route	15	Quest	Gianthold Tor	14	1		Reaper
+Heroic XP speed route	16	Note	Reaver's Fate	0	1	yes	Manual raid only if familiar with it
+Heroic XP speed route	16	Quest	Desecrated Temple of Vol	14	1		Reaper
+Heroic XP speed route	16	Quest	Inferno of the Damned	14	1		Reaper
+Heroic XP speed route	16	Quest	Flesh Maker's Laboratory	14	1		Reaper
+Heroic XP speed route	16	Quest	Ghosts of Perdition	14	1		Reaper
+Heroic XP speed route	17	Quest	Litany of the Dead	15	1		Reaper
+Heroic XP speed route	17	Quest	Lost at Sea	15	1		Reaper
+Heroic XP speed route	17	Quest	A Sharn Welcome	15	1		Reaper
+Heroic XP speed route	17	Quest	Red Rain	15	1		Reaper
+Heroic XP speed route	17	Quest	Best Laid Plans	15	1		Reaper
+Heroic XP speed route	17	Quest	The Same Old Song	15	1		Reaper
+Heroic XP speed route	17	Quest	Just Business	15	1		Reaper
+Heroic XP speed route	17	Quest	Ruinous Schemes	15	1		Reaper
+Heroic XP speed route	17	Quest	Smash and Burn	15	1		Reaper
+Heroic XP speed route	17	Quest	The Wraithcallers	15	1		Reaper
+Heroic XP speed route	17	Quest	Thralls of the Fungus Lord	15	1		Reaper
+Heroic XP speed route	17	Quest	Roll Call	16	1		Reaper
+Heroic XP speed route	17	Quest	Scavenger Hunt	16	1		Reaper
+Heroic XP speed route	17	Quest	Security Detail	16	1		Reaper
+Heroic XP speed route	17	Quest	The Magma Must Flow	16	1		Reaper
+Heroic XP speed route	18	Quest	No Refunds	16	1		Reaper
+Heroic XP speed route	18	Quest	House of Pain	16	1		Reaper
+Heroic XP speed route	18	Quest	Blown Deadline	16	1		Reaper
+Heroic XP speed route	18	Quest	Reach for the Sky	16	1		Reaper
+Heroic XP speed route	18	Note	Claim all completed saga XP rewards	0	1		
+Heroic XP speed route	18	Quest	The Sane Asylum	17	1	yes	Reaper
+Heroic XP speed route	18	Quest	The Lord of Stone	17	1	yes	Reaper
+Heroic XP speed route	18	Quest	Members Only	17	1	yes	Reaper
+Heroic XP speed route	18	Quest	The Offshore Account	17	1	yes	Reaper
+Heroic XP speed route	18	Quest	Safety in Numbers	17	1	yes	Reaper
+Heroic XP speed route	18	Quest	The Underlane Assignment	17	1	yes	Reaper
+Heroic & Epic favor route	1	Note	Character level 1	0	1		Elite · supplied end-of-band favor target: 30 (not a verified total)
+Heroic & Epic favor route	1	Quest	The Cannith Crystal	1	1		Elite
+Heroic & Epic favor route	1	Quest	The Storehouse's Secret	1	1		Elite
+Heroic & Epic favor route	1	Quest	Heyton's Rest	1	1		Elite
+Heroic & Epic favor route	1	Quest	The Collaborator	1	1		Elite
+Heroic & Epic favor route	2	Note	Character level 2	0	1		Reaper · supplied end-of-band favor target: 80 (not a verified total)
+Heroic & Epic favor route	2	Quest	Bringing the Light	2	1		Reaper
+Heroic & Epic favor route	2	Quest	The Smuggler's Warehouse	2	1		Reaper
+Heroic & Epic favor route	2	Quest	The Kobolds' New Ringleader	2	1		Reaper
+Heroic & Epic favor route	2	Quest	The Kobolds' New Ringleader	2	1		Elite
+Heroic & Epic favor route	2	Quest	Stealthy Repossession	2	1		Elite
+Heroic & Epic favor route	2	Quest	Garrison's Missing Pack	2	1		Reaper
+Heroic & Epic favor route	3	Note	Character level 3	0	1		Reaper · supplied end-of-band favor target: 174 (not a verified total)
+Heroic & Epic favor route	3	Quest	Durk's Got A Secret	2	1		Reaper
+Heroic & Epic favor route	3	Quest	Walk the Butcher's Path	2	1		Reaper
+Heroic & Epic favor route	3	Quest	Recovering the Lost Tome	2	1		Reaper
+Heroic & Epic favor route	3	Quest	Haverdasher	2	1		Reaper
+Heroic & Epic favor route	3	Quest	Information is Key	2	1		Reaper
+Heroic & Epic favor route	3	Quest	Information is Key	2	1		Elite
+Heroic & Epic favor route	3	Quest	The Kobolds' Den: Clan Gnashtooth	3	1		Reaper
+Heroic & Epic favor route	3	Quest	The Kobold's Den: Rescuing Arlos	3	1		Reaper
+Heroic & Epic favor route	3	Quest	Venn's Trail: Clan Tunnelworm	4	1		Reaper
+Heroic & Epic favor route	3	Quest	Venn's Trail: Venn's Fate	4	1		Reaper
+Heroic & Epic favor route	4	Note	Character level 4	0	1		Reaper · supplied end-of-band favor target: 255 (not a verified total)
+Heroic & Epic favor route	4	Quest	Where There's Smoke...	3	1		Reaper
+Heroic & Epic favor route	4	Quest	The Home of Memory	3	1		Reaper
+Heroic & Epic favor route	4	Quest	Heart of the Problem	3	1		Reaper
+Heroic & Epic favor route	4	Quest	Rosemary's Ballad	3	1		Reaper
+Heroic & Epic favor route	4	Quest	The Sacred Bounty	3	1		Reaper
+Heroic & Epic favor route	4	Quest	The Captives	3	1		Reaper
+Heroic & Epic favor route	4	Quest	Housekeeping	3	1		Reaper
+Heroic & Epic favor route	4	Quest	Redfang the Unruled	3	1		Reaper
+Heroic & Epic favor route	4	Quest	The Swiped Signet	3	1		Reaper
+Heroic & Epic favor route	5	Note	Character level 5	0	1		Reaper · supplied end-of-band favor target: 351 (not a verified total)
+Heroic & Epic favor route	5	Quest	The Sacred Helm	3	1		Reaper
+Heroic & Epic favor route	5	Quest	The Cloven-jaw Scourge: Blockade	3	1		Reaper
+Heroic & Epic favor route	5	Quest	The Cloven-jaw Scourge: Caverns of Shaagh	4	1		Reaper
+Heroic & Epic favor route	5	Quest	Halls of Shan-To-Kor	5	1		Reaper
+Heroic & Epic favor route	5	Quest	The Depths of Despair	4	1		Reaper
+Heroic & Epic favor route	5	Quest	The Depths of Darkness	4	1		Reaper
+Heroic & Epic favor route	5	Quest	The Depths of Doom	5	1		Reaper
+Heroic & Epic favor route	5	Quest	The Depths of Discord	5	1		Reaper
+Heroic & Epic favor route	5	Quest	Irestone Inlet	4	1		Reaper
+Heroic & Epic favor route	5	Quest	Guard Duty	5	1		Reaper
+Heroic & Epic favor route	6	Note	Character level 6	0	1		Reaper · supplied end-of-band favor target: 417 (not a verified total)
+Heroic & Epic favor route	6	Quest	The Legend of Two-Toed Tobias	5	1		Reaper
+Heroic & Epic favor route	6	Quest	Prove Your Worth	5	1		Reaper
+Heroic & Epic favor route	6	Quest	Ghost of a Chance	5	1		Reaper
+Heroic & Epic favor route	6	Quest	The Stones Run Red	5	1		Reaper
+Heroic & Epic favor route	6	Quest	Brood of Flame	5	1		Reaper
+Heroic & Epic favor route	7	Note	Character level 7	0	1		Reaper · supplied end-of-band favor target: 513 (not a verified total)
+Heroic & Epic favor route	7	Quest	The Mystery of Delera's Tomb	5	1		Reaper
+Heroic & Epic favor route	7	Quest	Wake Me Up Inside	5	1		Reaper
+Heroic & Epic favor route	7	Quest	Make Believe	5	1		Reaper
+Heroic & Epic favor route	7	Quest	The Endless Revels	5	1		Reaper
+Heroic & Epic favor route	7	Quest	The Knight Who Cried Windmill	6	1		Reaper
+Heroic & Epic favor route	7	Quest	A Frosty Reception	5	1		Reaper
+Heroic & Epic favor route	7	Quest	Quid Pro Quo	6	1		Reaper
+Heroic & Epic favor route	7	Quest	The Icemount Curse	6	1		Reaper
+Heroic & Epic favor route	7	Quest	Combatting Corruption	5	1		Reaper
+Heroic & Epic favor route	8	Note	Character level 8	0	1		Reaper · supplied end-of-band favor target: 714 (not a verified total)
+Heroic & Epic favor route	8	Quest	The Thornwright	6	1		Reaper
+Heroic & Epic favor route	8	Quest	Witch Hunt	5	1		Reaper
+Heroic & Epic favor route	8	Quest	Needle in a Fey Stack	6	1		Reaper
+Heroic & Epic favor route	8	Quest	The Legend of the Lost Locket	5	1		Reaper
+Heroic & Epic favor route	8	Quest	Immortality Lessons	6	1		Reaper
+Heroic & Epic favor route	8	Note	Take Feywild Saga	0	1		
+Heroic & Epic favor route	8	Quest	The Iron Mines: Freeing Achka	6	1		Reaper
+Heroic & Epic favor route	8	Quest	The Iron Mines: Justice for Grust	6	1		Reaper
+Heroic & Epic favor route	8	Quest	The Grey Moon's Den: The Trollish Scourge	7	1		Reaper
+Heroic & Epic favor route	8	Quest	The Grey Moon's Den: Extermination	7	1		Reaper
+Heroic & Epic favor route	8	Quest	Redwillow's Ruins	6	1		Reaper
+Heroic & Epic favor route	8	Quest	Dead Predators	6	1		Reaper
+Heroic & Epic favor route	8	Quest	Mirra's Sleepless Nights	6	1		Reaper
+Heroic & Epic favor route	8	Quest	Purge the Heretics	6	1		Reaper
+Heroic & Epic favor route	8	Quest	Caged Trolls	6	1		Reaper
+Heroic & Epic favor route	8	Quest	The Troglodytes' Get	6	1		Reaper
+Heroic & Epic favor route	8	Quest	Old Grey Garl	7	1		Reaper
+Heroic & Epic favor route	8	Quest	The Scoundrel's Run	7	1		Reaper
+Heroic & Epic favor route	9	Note	Character level 9	0	1		Reaper · supplied end-of-band favor target: 849 (not a verified total)
+Heroic & Epic favor route	9	Quest	The Tear of Dhakaan	7	1		Reaper
+Heroic & Epic favor route	9	Quest	Gwylan's Stand	7	1		Reaper
+Heroic & Epic favor route	9	Quest	The Black Loch	7	1		Reaper
+Heroic & Epic favor route	9	Quest	Bargain of Blood	7	1		Reaper
+Heroic & Epic favor route	9	Quest	Storm the Beaches	7	1		Reaper
+Heroic & Epic favor route	9	Quest	The Tide Turns	7	1		Reaper
+Heroic & Epic favor route	9	Quest	The Pit	7	1		Reaper
+Heroic & Epic favor route	9	Quest	The Missing Party	7	1		Reaper
+Heroic & Epic favor route	9	Quest	Free Delera	7	1		Reaper
+Heroic & Epic favor route	10	Note	Character level 10	0	1		Reaper · supplied end-of-band favor target: 1,071 (not a verified total)
+Heroic & Epic favor route	10	Quest	Stormcleave Outpost	8	1		Reaper
+Heroic & Epic favor route	10	Quest	Stromvauld's Mine	8	1		Reaper
+Heroic & Epic favor route	10	Quest	Spies in the House	8	1		Reaper
+Heroic & Epic favor route	10	Quest	The Xorian Cipher	8	1		Reaper
+Heroic & Epic favor route	10	Quest	Tharashk Arena	8	1		Reaper
+Heroic & Epic favor route	10	Quest	The Prisoner	8	1		Reaper
+Heroic & Epic favor route	10	Quest	Thrall of the Necromancer	8	1		Reaper
+Heroic & Epic favor route	10	Quest	The Temple Outpost: Captives of the Cult	8	1		Reaper
+Heroic & Epic favor route	10	Quest	The Temple Outpost: The Libram of the Six	8	1		Reaper
+Heroic & Epic favor route	10	Quest	The Fane of the Six: Cleansing the Temple	9	1		Reaper
+Heroic & Epic favor route	10	Quest	The Fane of the Six: Fall of the Prelate	9	1		Reaper
+Heroic & Epic favor route	10	Quest	The Sanctum: Quench the Flames	10	1		Reaper
+Heroic & Epic favor route	10	Quest	The Sanctum: Church of the Fury	10	1		Reaper
+Heroic & Epic favor route	11	Note	Character level 11	0	1		Reaper · supplied end-of-band favor target: 1,152 (not a verified total)
+Heroic & Epic favor route	11	Quest	The Jungle of Khyber	9	1		Reaper
+Heroic & Epic favor route	11	Quest	Haywire Foundry	9	1		Reaper
+Heroic & Epic favor route	11	Quest	The Claw of Vulkoor	9	1		Reaper
+Heroic & Epic favor route	11	Quest	Fathom the Depths	9	1		Reaper · optional DDoor skip
+Heroic & Epic favor route	11	Quest	White Plume Mountain	9	1		Reaper
+Heroic & Epic favor route	11	Note	Claim Three-Barrel Cove saga XP	0	1		
+Heroic & Epic favor route	12	Note	Character level 12	0	1		Reaper · supplied end-of-band favor target: 1,278 (not a verified total)
+Heroic & Epic favor route	12	Quest	Into the Mists	10	1		Reaper
+Heroic & Epic favor route	12	Quest	Death House	10	1		Reaper
+Heroic & Epic favor route	12	Quest	Fresh-baked Dreams	10	1		Reaper
+Heroic & Epic favor route	12	Quest	An Invitation to Dinner	10	1		Reaper
+Heroic & Epic favor route	12	Quest	Reclamation	10	1		Reaper
+Heroic & Epic favor route	12	Quest	Sykros' Jewel	10	1		Reaper
+Heroic & Epic favor route	12	Quest	Hiding in Plain Sight	10	1		Reaper
+Heroic & Epic favor route	12	Quest	Black and Blue	10	1		Reaper
+Heroic & Epic favor route	12	Note	Tempest's Spine (manual raid)	0	1		
+Heroic & Epic favor route	13	Note	Character level 13	0	1		Reaper · supplied end-of-band favor target: 1,578 (not a verified total)
+Heroic & Epic favor route	13	Quest	Oath of Vengeance	11	1		Reaper
+Heroic & Epic favor route	13	Quest	A Raven at the Door	11	1		Reaper
+Heroic & Epic favor route	13	Quest	Mad Tea Party	11	1		Reaper
+Heroic & Epic favor route	13	Quest	Sealed in Amber	11	1		Reaper
+Heroic & Epic favor route	13	Quest	The Enemy Within	11	1		Reaper
+Heroic & Epic favor route	13	Quest	Dreams of Insanity	11	1		Reaper
+Heroic & Epic favor route	13	Quest	From Beyond the Grave	11	1		Reaper
+Heroic & Epic favor route	13	Quest	And the Dead Shall Rise...	11	1		Reaper
+Heroic & Epic favor route	13	Quest	Purge the Fallen Shrine	11	1		Reaper
+Heroic & Epic favor route	13	Quest	The Chamber of Rahmat	10	1		Reaper
+Heroic & Epic favor route	13	Quest	The Chamber of Raiyum	12	1		Reaper
+Heroic & Epic favor route	13	Quest	Maraud the Mines	11	1		Reaper
+Heroic & Epic favor route	13	Quest	An Offering of Blood	11	1		Reaper
+Heroic & Epic favor route	13	Quest	Raid the Vulkoorim	11	1		Reaper
+Heroic & Epic favor route	13	Quest	The Spawn of Whisperdoom	11	1		Reaper
+Heroic & Epic favor route	14	Note	Character level 14	0	1		Reaper · supplied end-of-band favor target: 1,722 (not a verified total)
+Heroic & Epic favor route	14	Quest	The Final Vintage	12	1		Reaper
+Heroic & Epic favor route	14	Quest	Wrath of the Earth	12	1		Reaper
+Heroic & Epic favor route	14	Quest	Ravens' Bane	12	1		Reaper
+Heroic & Epic favor route	14	Quest	Sunrise	12	1		Reaper
+Heroic & Epic favor route	14	Quest	An Element of Chaos	12	1		Reaper
+Heroic & Epic favor route	14	Quest	Eye Know Whodunnit	12	1		Reaper
+Heroic & Epic favor route	14	Quest	Seizing the Dawn	12	1		Reaper
+Heroic & Epic favor route	14	Quest	Beautiful Nightmares	12	1		Reaper
+Heroic & Epic favor route	15	Note	Character level 15	0	1		Reaper · supplied end-of-band favor target: 1,932 (not a verified total)
+Heroic & Epic favor route	15	Quest	Feast or Famine	13	1		Reaper
+Heroic & Epic favor route	15	Quest	Trial by Fire	13	1		Reaper
+Heroic & Epic favor route	15	Quest	The Maze of Madness	13	1		Reaper
+Heroic & Epic favor route	15	Quest	Foundation of Discord	13	1		Reaper
+Heroic & Epic favor route	15	Quest	A Cry for Help	13	1		Reaper
+Heroic & Epic favor route	15	Quest	Memoirs of an Illusory Larcener	13	1		Reaper
+Heroic & Epic favor route	15	Quest	Assault on Summerfield	13	1		Reaper
+Heroic & Epic favor route	15	Quest	Blockade Buster	13	1		Reaper
+Heroic & Epic favor route	15	Quest	Undermine	13	1		Reaper
+Heroic & Epic favor route	15	Quest	Siegebreaker	13	1		Reaper
+Heroic & Epic favor route	15	Quest	The Archons' Trial	13	1		Reaper
+Heroic & Epic favor route	15	Quest	Demon Assault	13	1		Reaper
+Heroic & Epic favor route	15	Quest	The Devil's Details	13	1		Reaper
+Heroic & Epic favor route	16	Note	Character level 16	0	1		Reaper · supplied end-of-band favor target: 2,187 (not a verified total)
+Heroic & Epic favor route	16	Quest	A Cabal for One	14	1		Reaper
+Heroic & Epic favor route	16	Quest	The Crucible	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Madstone Crater	14	1		Reaper
+Heroic & Epic favor route	16	Quest	The Prison of the Planes	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Gianthold Tor	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Desecrated Temple of Vol	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Inferno of the Damned	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Flesh Maker's Laboratory	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Ghosts of Perdition	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Night Falls on Stormreach	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Quarantine	14	1		Reaper
+Heroic & Epic favor route	16	Quest	The Madness of Crowds	14	1		Reaper
+Heroic & Epic favor route	16	Quest	The Age of Rage	14	1		Reaper
+Heroic & Epic favor route	16	Quest	Toxic Treatment	14	1		Reaper
+Heroic & Epic favor route	17	Note	Character level 17	0	1		Reaper · supplied end-of-band favor target: 2,415 (not a verified total)
+Heroic & Epic favor route	17	Quest	Lost at Sea	15	1		Reaper
+Heroic & Epic favor route	17	Quest	A Sharn Welcome	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Red Rain	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Best Laid Plans	15	1		Reaper
+Heroic & Epic favor route	17	Quest	The Same Old Song	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Just Business	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Smash and Burn	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Thralls of the Fungus Lord	15	1		Reaper
+Heroic & Epic favor route	17	Quest	The Wraithcallers	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Ruinous Schemes	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Missing	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Sinister Storage	15	1		Reaper
+Heroic & Epic favor route	17	Quest	Fear Factory	15	1		Reaper
+Heroic & Epic favor route	17	Quest	In The Flesh	15	1		Reaper
+Heroic & Epic favor route	18	Note	Character level 18	0	1		Reaper · supplied end-of-band favor target: 2,553 (not a verified total)
+Heroic & Epic favor route	18	Quest	No Refunds	16	1		Reaper
+Heroic & Epic favor route	18	Quest	House of Pain	16	1		Reaper
+Heroic & Epic favor route	18	Quest	Blown Deadline	16	1		Reaper
+Heroic & Epic favor route	18	Quest	Reach for the Sky	16	1		Reaper
+Heroic & Epic favor route	18	Quest	Scavenger Hunt	16	1		Reaper
+Heroic & Epic favor route	18	Quest	The Magma Must Flow	16	1		Reaper
+Heroic & Epic favor route	18	Quest	Security Detail	16	1		Reaper
+Heroic & Epic favor route	18	Quest	Roll Call	16	1		Reaper
+Heroic & Epic favor route	18	Note	Claim Sharn main saga XP	0	1		
+Heroic & Epic favor route	18	Note	Claim Sharn Cogs saga XP	0	1		
+Heroic & Epic favor route	18	Note	Claim Gianthold saga XP	0	1		
+Heroic & Epic favor route	18	Note	Claim Ravenloft saga XP	0	1		
+Heroic & Epic favor route	20	Note	Character level 20	0	1		Reaper · supplied end-of-band favor target: 2,607 (not a verified total)
+Heroic & Epic favor route	20	Quest	Treasure Hunt	21	1		Reaper
+Heroic & Epic favor route	20	Quest	The Bugbear Bandits	21	1		Reaper
+Heroic & Epic favor route	20	Quest	Obstructing the Orcs	21	1		Reaper
+Heroic & Epic favor route	20	Quest	Watch Your Step	21	1		Reaper
+Heroic & Epic favor route	20	Quest	The Hobgoblin Horde	21	1		Reaper
+Heroic & Epic favor route	20	Quest	Violent Delights	21	1		Reaper
+Heroic & Epic favor route	20	Quest	Total Chaos	22	1		Reaper
+Heroic & Epic favor route	20	Quest	Caged Beast	21	1		Reaper
+Heroic & Epic favor route	20	Quest	Tharashk Arena	21	1		Reaper
+Heroic & Epic favor route	20	Quest	The Prisoner	21	1		Reaper
+Heroic & Epic favor route	20	Quest	The Jungle of Khyber	22	1		Reaper
+Heroic & Epic favor route	20	Quest	Haywire Foundry	22	1		Reaper
+Heroic & Epic favor route	21	Note	Character level 21	0	1		Reaper · supplied end-of-band favor target: 2,691 (not a verified total)
+Heroic & Epic favor route	21	Quest	The Lords of Dust	21	1		Reaper
+Heroic & Epic favor route	21	Quest	Servants of the Overlord	21	1		Reaper
+Heroic & Epic favor route	21	Quest	The Spinner of Shadows	21	1		Reaper
+Heroic & Epic favor route	21	Quest	Beyond the Rift	21	1		Reaper
+Heroic & Epic favor route	22	Note	Character level 22	0	1		Reaper · supplied end-of-band favor target: 2,901 (not a verified total)
+Heroic & Epic favor route	22	Quest	Impossible Demands	21	1		Reaper
+Heroic & Epic favor route	22	Quest	The Unquiet Graves	21	1		Reaper
+Heroic & Epic favor route	22	Quest	The Lost Thread	21	1		Reaper
+Heroic & Epic favor route	22	Quest	The Battle for Eveningstar	21	1		Reaper
+Heroic & Epic favor route	22	Quest	Don't Drink the Water	22	1		Reaper
+Heroic & Epic favor route	22	Quest	The House of Death Undone	22	1		Reaper
+Heroic & Epic favor route	22	Quest	The House of Rusted Blades	22	1		Reaper
+Heroic & Epic favor route	22	Quest	The House of Broken Chains	22	1		Reaper
+Heroic & Epic favor route	22	Quest	The Portal Opens	22	1		Reaper
+Heroic & Epic favor route	23	Note	Character level 23	0	1		Reaper · supplied end-of-band favor target: 3,144 (not a verified total)
+Heroic & Epic favor route	23	Quest	Trial By Fury	23	1		Reaper
+Heroic & Epic favor route	23	Quest	The Deal and the Demon	23	1		Reaper
+Heroic & Epic favor route	23	Quest	Reclaiming the Rift	23	1		Reaper
+Heroic & Epic favor route	23	Quest	Outbreak	23	1		Reaper
+Heroic & Epic favor route	23	Quest	Overgrowth	23	1		Reaper
+Heroic & Epic favor route	23	Quest	Thorn and Paw	23	1		Reaper
+Heroic & Epic favor route	23	Quest	The Druid's Curse	23	1		Reaper
+Heroic & Epic favor route	23	Quest	Detour	24	1		Reaper
+Heroic & Epic favor route	23	Quest	Lost in the Swamp	24	1		Reaper
+Heroic & Epic favor route	23	Quest	A Stay at the Inn	24	1		Reaper
+Heroic & Epic favor route	23	Quest	Rest Stop	24	1		Reaper
+Heroic & Epic favor route	23	Quest	The End of the Road	24	1		Reaper
+Heroic & Epic favor route	24	Note	Character level 24	0	1		Reaper · supplied end-of-band favor target: 3,183 (not a verified total)
+Heroic & Epic favor route	24	Quest	Kind of a Big Deal	21	1		Reaper
+Heroic & Epic favor route	24	Quest	The Price of Freedom	25	1		Reaper · bring a character with Search
+Heroic & Epic favor route	24	Quest	Memory Lapse	23	1		Reaper
+Heroic & Epic favor route	24	Quest	Another Man's Treasure	21	1		Reaper
+Heroic & Epic favor route	25	Note	Character level 25	0	1		Reaper · supplied end-of-band favor target: 3,264 (not a verified total)
+Heroic & Epic favor route	25	Quest	The Chamber of Raiyum	22	1		Reaper
+Heroic & Epic favor route	25	Quest	An Offering of Blood	21	1		Reaper
+Heroic & Epic favor route	25	Quest	Spies in the House	21	1		Reaper
+Heroic & Epic favor route	25	Quest	The Legend of Two-Toed Tobias	25	1		Reaper
+Heroic & Epic favor route	25	Quest	The Friar's Niece	23	1		Reaper 1
+Heroic & Epic favor route	25	Quest	The Old Archives	23	1		Reaper 1
+Heroic & Epic favor route	25	Quest	The Crypt of Gerard Dryden	23	1		Reaper 1
+Heroic & Epic favor route	25	Quest	Setting the Wards: The Lower Cathedral	23	1		Reaper 1
+Heroic & Epic favor route	25	Quest	Setting the Wards: The Patriarchs' Crypt	23	1		Reaper 1
+Heroic & Epic favor route	25	Quest	Return to the Sanctuary	23	1		Reaper 1
+Heroic & Epic favor route	25	Quest	Endgame: Marguerite	23	1		Reaper 1
+Heroic & Epic favor route	25	Quest	Endgame: The Archbishop's Fate	23	1		Reaper 1
+Heroic & Epic favor route	26	Note	Character level 26	0	1		Reaper · supplied end-of-band favor target: 3,264 (not a verified total)
+Heroic & Epic favor route	26	Quest	Feast or Famine	24	1		Reaper
+Heroic & Epic favor route	26	Quest	A Cabal for One	24	1		Reaper
+Heroic & Epic favor route	26	Quest	The Crucible	24	1		Reaper
+Heroic & Epic favor route	26	Quest	Madstone Crater	24	1		Reaper
+Heroic & Epic favor route	26	Quest	Trial by Fire	24	1		Reaper
+Heroic & Epic favor route	26	Quest	The Maze of Madness	24	1		Reaper
+Heroic & Epic favor route	26	Quest	The Prison of the Planes	24	1		Reaper
+Heroic & Epic favor route	26	Quest	Foundation of Discord	24	1		Reaper
+Heroic & Epic favor route	26	Quest	A Cry for Help	24	1		Reaper
+Heroic & Epic favor route	26	Quest	Gianthold Tor	24	1		Reaper
+Heroic & Epic favor route	26	Note	Claim Gianthold saga	0	1		
+Heroic & Epic favor route	27	Note	Character level 27	0	1		Reaper · supplied end-of-band favor target: 3,366 (not a verified total)
+Heroic & Epic favor route	27	Quest	Friends in Low Places	26	1		Reaper
+Heroic & Epic favor route	27	Quest	A Lesson in Deception	26	1		Reaper
+Heroic & Epic favor route	27	Quest	The Thrill of the Hunt	26	1		Reaper
+Heroic & Epic favor route	27	Quest	Army of Shadow	26	1		Reaper
+Heroic & Epic favor route	27	Quest	Through a Mirror Darkly	26	1		Reaper
+Heroic & Epic favor route	28	Note	Character level 28	0	1		Reaper · supplied end-of-band favor target: 3,489 (not a verified total)
+Heroic & Epic favor route	28	Quest	A Study in Sable	26	1		Reaper
+Heroic & Epic favor route	28	Quest	The Tracker's Trap	27	1		Reaper
+Heroic & Epic favor route	28	Quest	Lines of Supply	27	1		Reaper
+Heroic & Epic favor route	28	Quest	Breaking the Ranks	27	1		Reaper
+Heroic & Epic favor route	28	Quest	A Break In the Ice	27	1		Reaper
+Heroic & Epic favor route	28	Quest	What Goes Up	27	1		Reaper
+Heroic & Epic favor route	28	Note	Claim Eveningstar sagas: Fidalee Fallowfield, Gizla, Istine Madrovelle, Belvedere Huntsilver, Lady Azana Winter	0	1		

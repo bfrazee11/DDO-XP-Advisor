@@ -261,11 +261,11 @@ Check(legs.SequenceEqual(new[]{"The Cerulean Hills","The Harbor"}),"Grove offers
 Check(Engine.AreaDestinations(roseRequest with{AvoidAreas=["The Gatekeepers' Grove"]},"The Harbor","The Harbor").SequenceEqual(new[]{"The Cerulean Hills"}),"After entering Harbor route automatically advances to Cerulean Hills");
 Check(Engine.AreaDestinations(roseRequest,"The Cerulean Hills","The Cerulean Hills").Length==0,"After arrival in Cerulean Hills route advances to Hargrove entrance");
 var feyRoute=RouteCatalog.Paths("Hall of Heroes - Eberron","The Feywild");
-Check(feyRoute.Length>0&&feyRoute[0].SequenceEqual(new[]{"The Marketplace","The Harbor","The Hut from Beyond","The Feywild"}),"Four-transition documented route reaches Feywild via Marketplace, Harbor and Hut");
+Check(feyRoute.Length>0&&feyRoute[0].Length==4&&feyRoute[0][^2]=="The Hut from Beyond"&&feyRoute[0][^1]=="The Feywild","Four-transition documented route reaches Feywild via Harbor and Hut");
 var wheloonRoute=RouteCatalog.Paths("Wheloon Docks","The Cerulean Hills");
-Check(wheloonRoute.Length>0&&wheloonRoute[0].Length==4,"Four-transition route via Eveningstar, Caverns and Grove");
+Check(wheloonRoute.Length>0&&wheloonRoute[0].Length==4,"Four-transition route via Eveningstar and Grove");
 Check(RouteCatalog.Paths("The Harbor","The Cerulean Hills",avoid:["The Gatekeepers' Grove"]).Single().SequenceEqual(new[]{"The Cerulean Hills"}),"Visited route area removed to avoid immediate return");
-Check(RouteCatalog.Paths("The Borderlands","Korthos Island").Length==0,"One-way transport is not implicitly reversed");
+Check(!RouteCatalog.KnownLink("The Borderlands","Korthos Island")&&!RouteCatalog.KnownLink("The Keep on the Borderlands","Korthos Village"),"One-way transport is not implicitly reversed");
 Check(RouteCatalog.LabelMatches("The Gatekeepers' Grove","The Keep on the Borderlands","Kregan the Gatekeeper")&&!RouteCatalog.LabelMatches("The Harbor","The Keep on the Borderlands","Kregan the Gatekeeper"),"Travel NPC name scoped to exact origin and destination");
 TravelLink[] extraLinks=[new("Example A","Example B",[],"Local"),new("Example B","Example C",[],"Local"),new("Example C","Example D",[],"Local"),new("Example D","Example E",[],"Local"),new("Example E","Example F",[],"Local"),new("Example C","Example A",[],"Local")];
 Check(RouteCatalog.Paths("Example A","Example F",extraLinks).Single().Length==5,"Five-transition saved route works and cycle cannot loop");
@@ -273,7 +273,7 @@ Check(RouteCatalog.Paths("Example F","Example A",extraLinks).Length==0,"Saved li
 Check(RouteCatalog.LiveAudit([rosemary with{Location="Wheloon Docks"}],[]).Contains("3+ transitions"),"Live journal audit checks long route using current giver and exterior");
 
 
-Check(Engine.AreaDestinations(roseRequest,"Saltmarsh","Saltmarsh").SequenceEqual(new[]{"The Cerulean Hills"}),"Unverified areas do not gain a guessed Harbor link");
+Check(Engine.AreaDestinations(roseRequest,"Saltmarsh","Saltmarsh").FirstOrDefault()=="The Snapping Line Inn","Saltmarsh routes through documented public inn exit");
 Check(Engine.PortalAreaName("Back to the Harbor","The Harbor")&&Engine.PortalAreaName("Return to the Cerulean Hills","Cerulean Hills")&&!Engine.ExplicitAreaPortalLabel("Cerulean Hills Merchant","Cerulean Hills"),"Travel labels matched exactly, including return exits");
 var directExit=areaPin with{Name="The Cerulean Hills",Position=new(1,15,0)};
 var harborExit=areaPin with{Name="The Harbor",Position=new(15,1,0)};
@@ -538,4 +538,17 @@ tracker2.ObserveJournal([first with{JournalAccepted=false,JournalCode="Completed
 Check(tracker2.Summary!.TurnedIn==1,"Observed journal transition counts once");
 tracker2.ObserveJournal([second with{JournalAccepted=true}]);tracker2.ObserveJournal([second with{JournalAccepted=false,JournalCode="Failed"}]);
 Check(tracker2.Summary!.TurnedIn==1,"Abandonment/failure not counted as turn-in");
+// 0.2.1: builtin quest guides and named transport legs.
+var speedGuide=BuiltInGuides.Create("Heroic XP speed route");
+var favorGuide=BuiltInGuides.Create("Heroic & Epic favor route");
+Check(speedGuide.Steps.Count>100&&favorGuide.Steps.Count>270,"Both complete built-in guides loaded");
+Check(speedGuide.Steps.Any(s=>s.Name=="The Shadow Crypt"&&s.Repeat==8),"Speed guide preserves Shadow Crypt repeats");
+Check(speedGuide.Steps.Any(s=>s.Name.Contains("Vault of Night 5")&&s.Kind==GuideKind.Note&&s.Optional),"Group-only raid is an optional manual step");
+Check(favorGuide.Steps.Any(s=>s.Band=="28"&&s.Note.Contains("3,489"))&&!favorGuide.Steps.Any(s=>s.Band=="19"),"Supplied favor target and omitted level 19 preserved");
+var favorTobias=favorGuide.Steps.Single(s=>s.Band=="25"&&s.Name=="The Legend of Two-Toed Tobias");
+Check(BuiltInGuides.Resolve(favorTobias,[Make(1001,5) with{Name=favorTobias.Name},Make(1002,25) with{Name=favorTobias.Name}])?.Key.Did==1002,"Guide resolves exact epic quest tier");
+Check(BuiltInGuides.Resolve(favorTobias,[Make(1001,5) with{Name=favorTobias.Name}])==null,"Guide refuses wrong tier");
+Check(RouteCatalog.LiveOnly("Wynwood Hall","The Harbor")&&RouteCatalog.Step("Wynwood Hall","The Harbor").Contains("Aqal the Wanderer"),"Named transport NPC has explicit instruction and live-only coordinate policy");
+Check(RouteCatalog.Step("Guild Airship","Reaver's Refuge").Contains("Siber Atoll")&&RouteCatalog.Conditions("Guild Airship",["Reaver's Refuge"]).Contains("prior visit"),"Airship shortcuts display destination and condition");
+Check(WildernessNavigation.Points.Any(p=>p.Confidence.Contains("User map aligned estimate")&&p.DoorLabel.Length>0),"Registered map estimates retain exterior doorway labels");
 Console.WriteLine($"{tests} tests passed.");

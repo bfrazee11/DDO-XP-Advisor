@@ -81,6 +81,10 @@ internal sealed class Navigation {
         if(kind==DestinationKind.AreaEntrance&&w.AreaCandidates is {Length:>0} choices){
             foreach(var next in choices){
                 var scoped=w with{AreaDestination=next,AreaEntrance=w.AreaEntrance is {} p&&Engine.SameArea(p.Name,next)?p:null};
+                if(RouteCatalog.LiveOnly(w.AreaName,next)){
+                    if(scoped.AreaEntrance is {} live&&live.Source.StartsWith("Live transport NPC",StringComparison.Ordinal))return Engine.ResolvePin(scoped,r.QuestKey,kind,Array.Empty<SavedDestination>(),DateTime.UtcNow);
+                    continue;
+                }
                 if(Engine.ResolvePin(scoped,r.QuestKey,kind,saved,DateTime.UtcNow) is {} found)return found;
             }
             return null;
@@ -100,7 +104,8 @@ internal sealed class Navigation {
         if(CustomPoint!=null&&CustomPin(w)==null&&Engine.SameArea(w.AreaName,AreaTarget))return "Custom waypoint is on a different map sheet.";
         if(WildernessTarget is {} point){
             if(WildernessNavigation.SmallRoomMap(w,point))return "Inside the destination room. Advance manually when ready.";
-            if(WildernessNavigation.Pin(w,point) is {} pin)return "Estimated map waypoint: "+pin.Name+". Not a verified walkable route.";
+            if(WildernessNavigation.Pin(w,point) is {} pin)return point.DoorLabel.Length>0?"Approximate exterior doorway: "+point.DoorLabel+". Advance manually inside.": "Estimated map waypoint: "+pin.Name+". Not a verified walkable route; rare spawns may vary.";
+            if(Engine.SameArea(w.AreaName,point.BaseArea)&&point.Type=="rares"&&Engine.SameArea(point.BaseArea,"The Cogs"))return "Random rare encounter: no fixed spawn location. Search manually.";
             if(Engine.SameArea(w.AreaName,point.BaseArea))return "No confirmed route on this map sheet. Check the doorway/map; advance manually if desired.";
         }
         if(r.AreaOnly&&string.IsNullOrWhiteSpace(w.AreaDestination))return "You are in the requested area.";

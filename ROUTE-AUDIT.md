@@ -71,3 +71,5 @@ Candidate giver-to-entrance pairs:
 - QuestRouteAudit.tsv: every catalog quest-level entry, known endpoints, source URLs, calculated route and unresolved origins.
 - src/AreaConnections.tsv: directional links and individual source URLs. Standard gate returns may be represented as bidirectional; transport NPC returns are not inferred automatically.
 - Coverage is conservative. Not every public area or teleport option is documented, and entry/access prerequisites are deliberately not checked.
+
+Note: the route and bestower audits below reflect the previous dataset snapshot. v0.2.1 directed connections and new registered map markers are maintained in src/AreaConnections.tsv and src/WildernessNavigation.tsv.

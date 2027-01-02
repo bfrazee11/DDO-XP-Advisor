@@ -11,7 +11,8 @@ public enum ArrowStyle { Triangle, Chevron, Compass }
 public sealed class GuideStep {
     public Guid Id=Guid.NewGuid();
     public GuideKind Kind;
-    public string Name="", Area="", Target="";
+    public string Name="", Area="", Target="", Band="", Note="";
+    public int QuestLevel;
     public QuestKey Quest;
     public bool Optional;
     public int MinLevel, MaxLevel, Repeat=1;
@@ -23,6 +24,36 @@ public sealed class LevelGuide {
     public Guid Id=Guid.NewGuid();
     public string Name="New guide";
     public List<GuideStep> Steps=[];
+}
+// Built-in user-supplied leveling plans are copied per character on selection.
+public static class BuiltInGuides {
+    static readonly string[][] Rows=Read();
+    static string[][] Read(){
+        using var stream=typeof(BuiltInGuides).Assembly.GetManifestResourceStream("BuiltInGuides.tsv");
+        if(stream==null)return [];
+        using var reader=new StreamReader(stream);
+        return reader.ReadToEnd().Split('\n',StringSplitOptions.RemoveEmptyEntries).Skip(1)
+            .Select(line=>line.TrimEnd('\r').Split('\t')).Where(row=>row.Length==8).ToArray();
+    }
+    public static string[] Names=>Rows.Select(row=>row[0]).Distinct().ToArray();
+    public static LevelGuide Create(string name){
+        var guide=new LevelGuide{Name=name};
+        foreach(var row in Rows.Where(row=>row[0]==name)){
+            guide.Steps.Add(new GuideStep{Kind=row[2]=="Quest"?GuideKind.Quest:GuideKind.Note,
+                Band=row[1],Name=row[3],QuestLevel=int.TryParse(row[4],out int level)?level:0,
+                Repeat=int.TryParse(row[5],out int count)?Math.Clamp(count,1,100):1,Optional=row[6]=="yes",Note=row[7]});
+        }
+        return guide;
+    }
+    public static Quest? Resolve(GuideStep step,IEnumerable<Quest> journal){
+        if(step.Kind!=GuideKind.Quest)return null;
+        var rows=journal.Where(q=>!Engine.ExcludedType(q)).ToArray();
+        if(step.Quest.Did!=0&&rows.FirstOrDefault(q=>q.Key==step.Quest) is {} exact)return exact;
+        // Never bind to another difficulty tier or ambiguous name.
+        var matches=rows.Where(q=>Engine.SameText(q.Name,step.Name)&&(step.QuestLevel>0?q.Key.Level==step.QuestLevel:
+            int.TryParse(step.Band.Split('–')[0],out var band)&&(q.Key.Level>=20)==(band>=20))).Take(2).ToArray();
+        return matches.Length==1?matches[0]:null;
+    }
 }
 public sealed class GuideProgress {
     public int Index, Repeats;
@@ -46,7 +77,7 @@ public static class GuideFiles {
         if(json.Length>1_000_000)throw new InvalidDataException("Guide too large.");
         var g=JsonSerializer.Deserialize<LevelGuide>(json,Json)??throw new InvalidDataException("Empty guide.");
         if(string.IsNullOrWhiteSpace(g.Name)||g.Name.Length>200||g.Steps==null||g.Steps.Count>2000||
-            g.Steps.Any(s=>s==null||!Enum.IsDefined(s.Kind)||s.Name==null||s.Area==null||s.Target==null||s.Party==null||s.Repeat<1||s.Repeat>100))
+            g.Steps.Any(s=>s==null||!Enum.IsDefined(s.Kind)||s.Name==null||s.Area==null||s.Target==null||s.Band==null||s.Note==null||s.Party==null||s.Repeat<1||s.Repeat>100))
             throw new InvalidDataException("Invalid guide.");
         g.Id=Guid.NewGuid();foreach(var s in g.Steps)s.Id=Guid.NewGuid();return g;
     }
@@ -85,6 +116,7 @@ public static class FavorCatalog {
 public sealed record WildernessPoint(string AreaTier,string Type,string Name,uint Area,uint Image,int Width,int Height,float X,float Y,string Confidence,string Source){
     public string Key=>$"{AreaTier}|{Type}|{Name}|{Image:X8}|{X:R}|{Y:R}";
     public string BaseArea=>StaticMapCatalog.BaseArea(AreaTier);
+    public string DoorLabel=>Confidence.Contains("; exterior door: ")?Confidence.Split("; exterior door: ")[1]:"";
 }
 public sealed record WildernessDoor(string AreaTier,string Name,uint Exterior,uint Interior,int Width,int Height,float X,float Y,bool SmallRoom,string[] Objectives);
 public static class WildernessNavigation {
@@ -95,8 +127,8 @@ public static class WildernessNavigation {
         using var reader=new StreamReader(stream);reader.ReadLine();string? line;
         while((line=reader.ReadLine())!=null)yield return line.Split('\t');
     }
-    public static readonly WildernessPoint[] Points=Rows("WildernessNavigation.tsv").Where(a=>a.Length>=12)
-        .Select(a=>new WildernessPoint(a[0],a[1],a[2],Hex(a[3]),Hex(a[4]),(int)Num(a[5]),(int)Num(a[6]),Num(a[7]),Num(a[8]),a[10],a[11]))
+    public static readonly WildernessPoint[] Points=Rows("WildernessNavigation.tsv").Where(a=>a.Length>=13)
+        .Select(a=>new WildernessPoint(a[0],a[1],a[2],Hex(a[3]),Hex(a[4]),(int)Num(a[5]),(int)Num(a[6]),Num(a[7]),Num(a[8]),a[11],a[12]))
         .Where(p=>p.Image!=0&&p.Width>0&&p.Height>0&&p.X is >=0 and <=100&&p.Y is >=0 and <=100&&!(p.Type=="explorer"&&p.AreaTier.Contains("Barovia",StringComparison.OrdinalIgnoreCase))).ToArray();
     public static readonly WildernessDoor[] Doors=Rows("WildernessDoors.tsv").Where(a=>a.Length>=10)
         .Select(a=>new WildernessDoor(a[0],a[1],Hex(a[2]),Hex(a[3]),(int)Num(a[4]),(int)Num(a[5]),Num(a[6]),Num(a[7]),a[8]=="yes",a[9].Split(';'))).ToArray();
@@ -107,7 +139,8 @@ public static class WildernessNavigation {
         return Engine.Valid(point)?new(w.Area,w.Region,w.Instance,point,label,DestinationKind.Entrance,"Wilderness map estimate"):null;
     }
     public static Pin? Pin(World w,WildernessPoint p){
-        if(w.MapPoint?.Image==p.Image&&w.Area==p.Area){var d=Door(p);if(d?.SmallRoom==true||p.Confidence.Contains("Exterior doorway only")||p.Image is 0x4105F904 or 0x4103CD34 or 0x4104CDD7)return null;return Project(w,p.Image,p.Width,p.Height,p.X,p.Y,p.Name);}
+        if(p.Type=="rares"&&Engine.SameArea(p.BaseArea,"The Cogs"))return null; // no fixed rare spawn positions
+        if(w.MapPoint?.Image==p.Image&&w.Area==p.Area){var d=Door(p);if(d?.SmallRoom==true||p.Confidence.Contains("Exterior doorway only")||p.Image is 0x4105F904 or 0x4103CD34 or 0x4104CDD7)return null;return Project(w,p.Image,p.Width,p.Height,p.X,p.Y,p.DoorLabel.Length>0?p.DoorLabel:p.Name);}
         if(Door(p) is {} door)return Project(w,door.Exterior,door.Width,door.Height,door.X,door.Y,door.Name);
         return null;
     }

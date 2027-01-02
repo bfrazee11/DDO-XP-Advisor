@@ -101,3 +101,9 @@ Automated C# model tests run with the Windows build/sign script. The offline sou
 - In Saltmarsh, check Hole in the Ground and Campsite as named interaction estimates, not physical door detections.
 - Before accepting a public-hub quest, ensure a doorway is not offered as an NPC location unless the exact names match; after acceptance the entrance arrow is expected.
 - Verify rows in tools/MapEntranceUpdates.tsv against live positions. Estimates are not automatically saved and the old manual correction feature remains.
+
+## v0.2.1 live smoke tests
+- Switch between Recommended/Guide/Wilderness, resize compact overlay and independently toggle/drag the arrow, then inspect archived XP sessions.
+- Select each built-in guide; confirm band ordering, Heroic/Epic matching, repeats and intended difficulty, optional manual raids, saga claims and progress after restart.
+- Travel from Grove to Harbor/Cerulean, Hall to Feywild via Hut, and Wynwood Hall via Aqal. Verify the exact transport menu text and no cached NPC arrow when the live object is absent.
+- Check representative registered rare exterior doorway estimates against the matching game map sheet. Verify Cogs random rares are manual and unknown interiors do not project cross-map arrows.
