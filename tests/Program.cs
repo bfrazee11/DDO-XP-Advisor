@@ -380,7 +380,7 @@ Check(!Engine.SameCoordinateFrame(frameWorld,oldPoint)&&Engine.SameCoordinateFra
 Check(!Engine.SameCoordinateFrame(frameWorld with{OutdoorGrid=false,CellId=1},framePoint with{OutdoorGrid=false,LandblockRaw=258}),"Indoor saved point from different cell rejected");
 // 0.1.7: exact map identity, static entrances beyond loaded objects and safe stage fallback.
 var cerulean=StaticMapCatalog.FindImage(StaticMapCatalog.CeruleanImage)!;
-Check(StaticMapCatalog.SheetCount==78&&StaticMapCatalog.DoorCount==348&&cerulean.Markers.Count(m=>m.Door)==6,"Static map resource: 78 area/map sheets, 348 entrance/interaction markers including all six Cerulean doors");
+Check(StaticMapCatalog.SheetCount==79&&StaticMapCatalog.DoorCount==348&&cerulean.Markers.Count(m=>m.Door)==6,"Static map resource: 79 area/map sheets, 348 entrance/interaction markers including all six Cerulean doors");
 Check(StaticMapCatalog.CurrentArea(0x70007434,0,"The Harbor","The Harbor")=="The Cerulean Hills"&&
       StaticMapCatalog.CurrentArea(999,cerulean.Image,"The Harbor","The Harbor")=="The Cerulean Hills","Known live map image/area takes precedence over stale social area");
 Check(Engine.AreaDestinations(heartReq,"The Cerulean Hills","The Harbor").First()=="The Cerulean Hills"&&Engine.AreaDestinations(heartReq,"The Harbor","The Cerulean Hills").Length==0,"Map identity overrides stale social location in route decisions");
@@ -566,4 +566,25 @@ Check(Engine.AreaDestinations(revelsReq,"Wynwood Hall","Wynwood Hall").FirstOrDe
 var feySheet=StaticMapCatalog.FindImage(0x410519A7)!;
 Check(StaticMapCatalog.Entrance(feySheet,revelsReq)?.Name=="Cascading Springs Cottage","After zone transition Revels resolves its own exterior quest door");
 Check(Engine.BestAreaPortal(["The Feywild"],[new(confirmedGate!,115)])==confirmedGate,"Captured gate is a usable area arrow candidate");
+// 0.2.3: shared Three-Barrel image must be scoped to the town or wilderness area ID.
+var barrelTown=StaticMapCatalog.FindImage(StaticMapCatalog.ThreeBarrelImage,StaticMapCatalog.BarrelsBottomArea)!;
+var barrelWild=StaticMapCatalog.FindImage(StaticMapCatalog.ThreeBarrelImage,StaticMapCatalog.ThreeBarrelArea)!;
+Check(barrelTown.Area=="Barrel's Bottom"&&barrelWild.Area=="Three-Barrel Cove"&&StaticMapCatalog.FindImage(StaticMapCatalog.ThreeBarrelImage)==null,"Same map image resolves to distinct town and wilderness IDs, never without scope");
+Check(StaticMapCatalog.CurrentArea(StaticMapCatalog.BarrelsBottomArea,StaticMapCatalog.ThreeBarrelImage,"Three-Barrel Cove","")=="Barrel's Bottom","Town identity no longer masquerades as the wilderness");
+Check(StaticMapCatalog.AreaPortal(barrelTown,"Three-Barrel Cove") is {Name:"Three-Barrel Cove"}&&StaticMapCatalog.AreaPortal(barrelWild,"Barrel's Bottom") is {Name:"Barrel's Bottom"},"Town/wilderness travel markers are separated");
+Check(StaticMapCatalog.AreaPortal(barrelTown,"Idas")==null,"Named mapped NPC is never a travel portal");
+foreach(var pair in new[]{(Name:"The Stones Run Red",Npc:"Idas"),(Name:"Brood of Flame",Npc:"Bloodeye")}){
+    var fireQuest=Make(500001,5) with{Name=pair.Name,Npc=pair.Npc,Location="Three-Barrel Cove",Entrance="The Fire Caves",JournalAccepted=false};
+    var fireNav=new Navigation();fireNav.Start(fireQuest,new Options());var fireReq=fireNav.Request!;
+    Check(fireReq.Area=="Barrel's Bottom"&&fireReq.EntranceArea=="Three-Barrel Cove",pair.Name+": town giver is independent of wilderness door");
+    Check(Engine.AreaDestinations(fireReq,"The Harbor","The Harbor").FirstOrDefault()=="Barrel's Bottom",pair.Name+": Harbor travel leads to the town first");
+    Check(Engine.AreaDestinations(fireReq,"Three-Barrel Cove","Three-Barrel Cove").FirstOrDefault()=="Barrel's Bottom",pair.Name+": unaccepted wilderness quest routes back to its giver");
+    var fireNpc=StaticMapCatalog.QuestGiver(barrelTown,fireReq);
+    Check(fireNpc is {Npc:true}&&fireNpc.Name==pair.Npc&&StaticMapCatalog.QuestGiver(barrelWild,fireReq)==null,pair.Name+": static giver marker scoped to town");
+    var giverPin=StaticMapCatalog.Project(barrelTown,fireNpc!,StaticMapCatalog.ThreeBarrelImage,1.5f,1500,1450,new Vector3(100,200,300),StaticMapCatalog.BarrelsBottomArea);
+    Check(giverPin!=null&&!StaticMapCatalog.Project(barrelTown,fireNpc!,StaticMapCatalog.ThreeBarrelImage,1.5f,1500,1450,new Vector3(100,200,300),StaticMapCatalog.ThreeBarrelArea).HasValue,pair.Name+": giver arrow projection rejects same-image wrong area");
+    fireNav.Refresh(fireQuest with{JournalAccepted=true},new Options());fireReq=fireNav.Request!;
+    Check(Engine.AreaDestinations(fireReq,"Barrel's Bottom","Barrel's Bottom").FirstOrDefault()=="Three-Barrel Cove"&&Engine.AreaDestinations(fireReq,"Three-Barrel Cove","Three-Barrel Cove").Length==0,pair.Name+": accepted quest routes to wilderness then door");
+    Check(StaticMapCatalog.Entrance(barrelWild,fireReq) is {Name:"Fire Caves",Did:0x700028CE}&&StaticMapCatalog.Entrance(barrelTown,fireReq)==null&&StaticMapCatalog.QuestGiver(barrelTown,fireReq)==null,pair.Name+": shared Fire Caves door only on wilderness sheet after acceptance");
+}
 Console.WriteLine($"{tests} tests passed.");

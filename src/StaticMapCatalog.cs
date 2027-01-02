@@ -5,7 +5,7 @@ namespace DDO.XPAdvisor;
 
 // Factual map-marker names and normalized locations from DDO Nexus public and wilderness map pages.
 // No map images, game assets, movement automation or 3D drawing.
-internal sealed record MapMarker(bool Door,string Name,uint Did,float Left,float Top,string[] Quests,bool Interaction=false);
+internal sealed record MapMarker(bool Door,string Name,uint Did,float Left,float Top,string[] Quests,bool Interaction=false,bool Npc=false);
 internal sealed record MapSheet(string Area,string Slug,uint Image,int Width,int Height,float Scale,MapMarker[] Markers,uint AreaDid=0);
 internal static class StaticMapCatalog {
     public const uint CeruleanArea=0x70007434,CeruleanImage=0x4100C93D;
@@ -13,7 +13,8 @@ internal static class StaticMapCatalog {
     public const uint SaltmarshArea=0x700357A5,SnappingLineInnArea=0x700357AB,SnappingLineInnImage=0x41053E81;
     // Observed in-game gate location, confirmed by the player while standing at the eastern exit.
     public const uint WynwoodArea=0x70034B9F,WynwoodImage=0x41051A40;
-    public static string KnownAreaName(uint area)=>area switch{WynwoodArea=>"Wynwood Hall",CeruleanArea=>"The Cerulean Hills",SaltmarshArea=>"Saltmarsh",SnappingLineInnArea=>"The Snapping Line Inn",_=>""};
+    public const uint BarrelsBottomArea=0x700251F3,ThreeBarrelArea=0x70002B01,ThreeBarrelImage=0x4100A072;
+    public static string KnownAreaName(uint area)=>area switch{BarrelsBottomArea=>"Barrel's Bottom",ThreeBarrelArea=>"Three-Barrel Cove",WynwoodArea=>"Wynwood Hall",CeruleanArea=>"The Cerulean Hills",SaltmarshArea=>"Saltmarsh",SnappingLineInnArea=>"The Snapping Line Inn",_=>""};
     const string Source="DDO Nexus static";
     static readonly MapSheet[] Sheets=Read();
     static readonly Dictionary<string,(MapSheet Sheet,MapMarker Marker)[]> DoorLookup=Sheets
@@ -33,9 +34,9 @@ internal static class StaticMapCatalog {
             var markers=new List<MapMarker>();
             foreach(var field in row.Skip(6)){
                 var p=field.Split('~');
-                if(p.Length!=6||p[0] is not ("D" or "W" or "I")||string.IsNullOrWhiteSpace(p[1])||!Number(p[3],out float x)||!Number(p[4],out float y)||x<0||x>100||y<0||y>100)continue;
+                if(p.Length!=6||p[0] is not ("D" or "W" or "I" or "N")||string.IsNullOrWhiteSpace(p[1])||!Number(p[3],out float x)||!Number(p[4],out float y)||x<0||x>100||y<0||y>100)continue;
                 Hex(p[2],out uint door);
-                markers.Add(new(p[0]!="W",p[1],door,x,y,p[5].Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries),p[0]=="I"));
+                markers.Add(new(p[0] is "D" or "I",p[1],door,x,y,p[5].Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries),p[0]=="I",p[0]=="N"));
             }
             var source=row[1].Split('@'); uint areaDid=0;
             if(source.Length>1&&!Hex(source[1],out areaDid))continue;
@@ -91,7 +92,7 @@ internal static class StaticMapCatalog {
         return named.Length==1?named[0]:null;
     }
     public static MapMarker? AreaPortal(MapSheet sheet,string target){
-        var exact=sheet.Markers.Where(m=>!m.Door&&Engine.PortalAreaName(m.Name,target)).ToArray();
+        var exact=sheet.Markers.Where(m=>!m.Door&&!m.Npc&&Engine.PortalAreaName(m.Name,target)).ToArray();
         return exact.Length==1?exact[0]:null;
     }
     // A player-confirmed outdoor position uses the live map identity, not the older Nexus
@@ -102,6 +103,12 @@ internal static class StaticMapCatalog {
            Math.Abs(map.Scale-1.25f)>.025f||!Engine.SameArea(from,"Wynwood Hall")||!Engine.SameArea(target,"The Feywild"))return null;
         // Capture: MapPoint=(396,301), outdoor-grid position preserved from the actual gate.
         return new(area,region,instance,new Vector3(9757.339f,33518.65f,805.1129f),"The Feywild",DestinationKind.AreaEntrance,ConfirmedPortalSource);
+    }
+    // Named, individually mapped quest givers must never be interpreted as doors or area exits.
+    public static MapMarker? QuestGiver(MapSheet sheet,NavigationTarget req){
+        if(!PickupHere(req,sheet.Area)||string.IsNullOrWhiteSpace(req.Npc))return null;
+        var matches=sheet.Markers.Where(m=>m.Npc&&Engine.SameText(m.Name,req.Npc)).Take(2).ToArray();
+        return matches.Length==1?matches[0]:null;
     }
     public static bool PickupHere(NavigationTarget req,string actualArea)=>!req.AreaOnly&&req.SeekNpc&&!req.Accepted&&
         (Engine.SameArea(BaseArea(req.Area),actualArea)||req.GiverAreas?.Any(n=>Engine.SameArea(BaseArea(n),actualArea))==true);

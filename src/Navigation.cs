@@ -63,9 +63,19 @@ internal sealed class Navigation {
         var n=NexusCatalog.Find(q.Name,q.Key.Level);
         // Keep each listed candidate when the journal and reference agree on the giver.
         // The journal area remains the primary remote goal; in a listed area search locally.
-        return n!=null&&Engine.SameText(q.Npc,n.Npc)?n.GiverAreas:null;
+        return n!=null&&(Engine.SameText(q.Npc,n.Npc)||FireCavesGiver(q))?n.GiverAreas:null;
     }
-    public NavigationTarget? Request=>Target is {} q?new(q.Key.ToString(),q.Name,q.Npc,q.Location,catalogDoor.Length>0?catalogDoor:q.Entrance,
+    static bool FireCavesGiver(Quest q)=>q.Key.Level==5&&
+        (Engine.SameText(q.Name,"The Stones Run Red")||Engine.SameText(q.Name,"Brood of Flame"))&&
+        (Engine.SameText(q.Npc,"Idas")||Engine.SameText(q.Npc,"Bloodeye"));
+    static string GiverArea(Quest q){
+        if(FireCavesGiver(q))return "Barrel's Bottom";
+        var known=GiverAreas(q);
+        if(known is {Length:1}&&Engine.SameArea(known[0],"Barrel's Bottom")&&
+           (string.IsNullOrWhiteSpace(q.Location)||Engine.SameArea(q.Location,"Three-Barrel Cove")))return known[0];
+        return q.Location;
+    }
+    public NavigationTarget? Request=>Target is {} q?new(q.Key.ToString(),q.Name,q.Npc,GiverArea(q),catalogDoor.Length>0?catalogDoor:q.Entrance,
         q.AliasDids.Append(q.Key.Did).Distinct().Where(id=>id!=0).ToArray(),false,!turnIn&&Engine.IsAccepted(q),seekNpc,turnIn?"":entranceArea,catalogDoor,q.DestinationDids?.ToArray(),GiverAreas(q),savedTravel,Avoid):
         AreaTarget.Length>0?new(WildernessTarget?.Key??(CustomPoint!=null?"WAYPOINT:"+customArea+":"+CustomPoint.Image+":"+CustomPoint.X+":"+CustomPoint.Y:Engine.AreaRouteKey(AreaTarget)),WildernessTarget?.Name??(CustomPoint!=null?customName:AreaTarget),"",AreaTarget,"",[],true,false,false,TravelLinks:savedTravel,AvoidAreas:Avoid):null;
     public bool MatchesWorld(World w)=>Request is {} r&&w.QuestKey==r.QuestKey&&w.Accepted==r.Accepted&&w.SeekNpc==r.SeekNpc&&Engine.SameTextOrEmpty(w.TargetEntranceArea,r.EntranceArea);

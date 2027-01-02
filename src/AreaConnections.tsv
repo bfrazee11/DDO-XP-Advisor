@@ -137,8 +137,8 @@ Sharn - Cliffside Docks District	The Harbor	Captain Alban Dranmore	User-supplied
 The Gatekeepers' Grove	Amrath	Uthor Granth	User-supplied map and travel notes	Amrath		NPC
 The Twelve Enclave	The Gatekeepers' Grove	Norogorn Thaq	User-supplied map and travel notes	The Gatekeepers' Grove		NPC
 The Harbor	Ataraxia's Haven	Nadine Shipton	User-supplied map and travel notes	Ataraxia's Haven		NPC
-The Harbor	Three-Barrel Cove	Nadine Shipton	User-supplied map and travel notes	Three-Barrel Cove		NPC
-House Deneith Enclave	Three-Barrel Cove	Evi Joss	User-supplied map and travel notes	Three-Barrel Cove		NPC
+The Harbor	Barrel's Bottom	Nadine Shipton	User-supplied map and travel notes	Three-Barrel Cove		NPC
+House Deneith Enclave	Barrel's Bottom	Evi Joss	User-supplied map and travel notes	Three-Barrel Cove		NPC
 House Phiarlan Enclave	Tangleroot Gorge	Wransyl of Vedykar	User-supplied map and travel notes	Tangleroot Gorge		NPC
 House Phiarlan Enclave	The Ruins of Threnal	Jalizco Hellios	User-supplied map and travel notes	The Ruins of Threnal		NPC
 Eveningstar	Tethyamar Mining Outpost	Arman Argentine	User-supplied map and travel notes	Tethyamar Mining Outpost		NPC
@@ -257,3 +257,5 @@ Lamordia	Ludendorf City Hall	Ludendorf City Hall	User-supplied map and travel no
 Ludendorf City Hall	House Jorasco Enclave	Portal table near Hedda Tosvig	User-supplied map and travel notes	House Jorasco		
 Ludendorf City Hall	Guild Airship	Portal table near Hedda Tosvig	User-supplied map and travel notes	Guild Airship	Requires an available guild airship	
 The Harbor	Isle of Dread	Wulth Sulfork	User-supplied map and travel notes	Isle of Dread	Intro quest access may be required	NPC
+Barrel's Bottom	Three-Barrel Cove	Three-Barrel Cove wilderness entrance;Three-Barrel Cove	https://ddonexus.com/Map/Barrels_Bottom/Map1			
+Three-Barrel Cove	Barrel's Bottom	Barrel's Bottom	https://ddonexus.com/Map/Barrels_Bottom/Map1			

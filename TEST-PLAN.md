@@ -110,3 +110,9 @@ Automated C# model tests run with the Windows build/sign script. The offline sou
 
 ## v0.2.2 live smoke test
 - With no saved Wynwood exit, accept The Endless Revels and select guidance inside Wynwood Hall. Verify the separate arrow targets the east walkway gate. Enter it and verify the destination updates to Cascading Springs Cottage. Confirm other map sheets never receive this captured gate.
+
+## v0.2.3 live smoke test
+- Select The Stones Run Red before acceptance in Barrel's Bottom; verify the arrow points to Idas. Repeat for Brood of Flame, following the actual journal giver where applicable.
+- Accept either quest, verify arrow to wilderness exit, then Fire Caves entrance after transition.
+- Select an unaccepted quest while in Three-Barrel Cove wilderness; verify guidance back to town. Confirm Harbor and Deneith transport routes terminate in Barrel's Bottom.
+- Confirm the town and wilderness map markers do not appear in the wrong physical area even though the map image is shared.

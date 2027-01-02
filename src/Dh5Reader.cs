@@ -545,6 +545,10 @@ internal sealed class Dh5Reader : IDisposable {
                     var point=Position(marker);
                     return point is Vector3 v&&Engine.Valid(v)?new(map.AreaDid,region,instance,v,label,kind,StaticMapCatalog.Label(calibrated,kind,marker.Interaction)):null;
                 }
+                if(npc==null&&StaticMapCatalog.QuestGiver(sheet,req) is {} giverMarker){
+                    npc=StaticPin(giverMarker,giverMarker.Name,DestinationKind.QuestGiver);
+                    if(npc!=null)staticStatus="Mapped quest giver matched.";
+                }
                 if(!req.AreaOnly&&(knownExterior||req.EntranceArea.Length==0)&&StaticMapCatalog.Entrance(sheet,req) is {} marker){
                     if(entrance==null&&doors.Count==0&&(req.Accepted||!req.SeekNpc))
                         entrance=StaticPin(marker,marker.Name,DestinationKind.Entrance);
