@@ -1,4 +1,4 @@
-# DDO XP Advisor 0.2.1 – Dungeon Helper 5
+# DDO XP Advisor 0.2.2 – Dungeon Helper 5
 
 <!-- xp-advisor-release-docs -->
 **[Download signed plugin](https://github.com/bfrazee11/DDO-XP-Advisor/releases/latest)** | [Release notes](RELEASE-NOTES.md) | [Release history](release-notes/)
@@ -6,6 +6,7 @@
 DDO XP Advisor is a community plugin that helps find efficient quests, plan leveling guides, track session XP, and navigate to quest givers, public-area exits, and wilderness destinations.
 
 ## What's new
+- Wynwood Hall east walkway: built-in confirmed gate to the Feywild, using an in-game coordinate capture scoped to the actual map.
 - Compact, resizable quest-guide window with expandable quest lists and mode drop-down: Recommended, Favor, Guide, and Wilderness. A separate independent navigation arrow.
 - Integrated live session XP, XP/min, observed turn-ins and a session-history view.
 - Expanded quest-level filtering: up to 40 levels above or below your character, or all reported quest levels. The Reaper-at-level preset remains exact-level.

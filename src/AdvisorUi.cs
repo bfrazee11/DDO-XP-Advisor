@@ -113,7 +113,7 @@ internal sealed class AdvisorUi : IDisposable {
             !nav.MatchesWorld(w)||!Engine.Fresh(w,DateTime.UtcNow)||DateTime.UtcNow<nextDestinationSave)return;
         var updated=new List<SavedDestination>(destinations);bool changed=false;
         foreach(var pin in new[]{w.Npc,w.Entrance,w.AreaEntrance}){
-            if(pin==null||pin.Source.StartsWith("Live transport NPC",StringComparison.Ordinal)||Engine.IsEstimatedPin(pin)||pin.Area!=w.Area||pin.Region!=w.Region||pin.Instance!=w.Instance||!Engine.Valid(pin.Position))continue;
+            if(pin==null||pin.Source.StartsWith("Live transport NPC",StringComparison.Ordinal)||pin.Source==StaticMapCatalog.ConfirmedPortalSource||Engine.IsEstimatedPin(pin)||pin.Area!=w.Area||pin.Region!=w.Region||pin.Instance!=w.Instance||!Engine.Valid(pin.Position))continue;
             string storageKey=pin.Kind==DestinationKind.AreaEntrance?Engine.AreaRouteKey(w.AreaDestination):w.QuestKey;
             var old=updated.FindIndex(d=>d.QuestKey==storageKey&&d.Kind==pin.Kind&&d.Area==w.Area&&d.Region==w.Region);
             if(old>=0&&(!updated[old].Observed||Engine.SameCoordinateFrame(w,updated[old])&&Engine.Distance(updated[old].Position,pin.Position)<5&&
@@ -517,7 +517,7 @@ internal sealed class AdvisorUi : IDisposable {
         ImGui.BeginGroup();
         ImGui.TextColored(rgba,role);
         ImGui.TextWrapped($"{b.Label} · {(b.Arrived?(b.Estimated?"Marker reached (approx.)":"Arrived"):$"{b.Distance:0.0} units (horizontal)")}");
-        if(b.Estimated||b.Source.Contains("physical quest entrance",StringComparison.OrdinalIgnoreCase)||b.Source=="Last verified location"||b.Source=="Saved destination"||b.Source=="Manually corrected entrance"||b.Source=="Manually corrected area portal"||b.Source.Contains("entrance marker estimate",StringComparison.OrdinalIgnoreCase)||b.Source.StartsWith("Mapster cache",StringComparison.Ordinal)||b.Source.StartsWith("DDO Nexus static",StringComparison.Ordinal))ImGui.TextDisabled(b.Source);
+        if(b.Estimated||b.Source.Contains("physical quest entrance",StringComparison.OrdinalIgnoreCase)||b.Source=="Last verified location"||b.Source=="Saved destination"||b.Source=="Manually corrected entrance"||b.Source=="Manually corrected area portal"||b.Source==StaticMapCatalog.ConfirmedPortalSource||b.Source.Contains("entrance marker estimate",StringComparison.OrdinalIgnoreCase)||b.Source.StartsWith("Mapster cache",StringComparison.Ordinal)||b.Source.StartsWith("DDO Nexus static",StringComparison.Ordinal))ImGui.TextDisabled(b.Source);
         if(!b.Estimated&&Math.Abs(b.HeightDifference)>3)ImGui.TextDisabled(b.HeightDifference>0?"Destination above":"Destination below");
         ImGui.EndGroup();
     }

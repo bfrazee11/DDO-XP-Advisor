@@ -24,7 +24,7 @@ internal static class RouteCatalog {
         var leg=Link(from,to);
         if(leg==null)return "Travel to "+to;
         string action=leg.Labels.Length==0?"Travel to "+to:
-            (leg.LiveOnly?"Speak to ":"Use ")+leg.Labels[0]+(leg.Menu.Length>0?" → "+leg.Menu:" → "+to);
+            (leg.LiveOnly?"Speak to ":"Use ")+leg.Labels[0]+(leg.Menu.Length>0?" -> "+leg.Menu:" -> "+to);
         return action+(leg.Condition.Length>0?" (optional: "+leg.Condition+")":"");
     }
     public static string Conditions(string from,IEnumerable<string> route){

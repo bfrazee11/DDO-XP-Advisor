@@ -11,7 +11,9 @@ internal static class StaticMapCatalog {
     public const uint CeruleanArea=0x70007434,CeruleanImage=0x4100C93D;
     // Observed independent area IDs in local Mapster records; inn ID also reported by user.
     public const uint SaltmarshArea=0x700357A5,SnappingLineInnArea=0x700357AB,SnappingLineInnImage=0x41053E81;
-    public static string KnownAreaName(uint area)=>area switch{CeruleanArea=>"The Cerulean Hills",SaltmarshArea=>"Saltmarsh",SnappingLineInnArea=>"The Snapping Line Inn",_=>""};
+    // Observed in-game gate location, confirmed by the player while standing at the eastern exit.
+    public const uint WynwoodArea=0x70034B9F,WynwoodImage=0x41051A40;
+    public static string KnownAreaName(uint area)=>area switch{WynwoodArea=>"Wynwood Hall",CeruleanArea=>"The Cerulean Hills",SaltmarshArea=>"Saltmarsh",SnappingLineInnArea=>"The Snapping Line Inn",_=>""};
     const string Source="DDO Nexus static";
     static readonly MapSheet[] Sheets=Read();
     static readonly Dictionary<string,(MapSheet Sheet,MapMarker Marker)[]> DoorLookup=Sheets
@@ -91,6 +93,15 @@ internal static class StaticMapCatalog {
     public static MapMarker? AreaPortal(MapSheet sheet,string target){
         var exact=sheet.Markers.Where(m=>!m.Door&&Engine.PortalAreaName(m.Name,target)).ToArray();
         return exact.Length==1?exact[0]:null;
+    }
+    // A player-confirmed outdoor position uses the live map identity, not the older Nexus
+    // Wynwood map (0x41050F17). Do not project this point into another region/map/cell.
+    public const string ConfirmedPortalSource="Built-in confirmed area portal";
+    public static Pin? ConfirmedAreaPortal(uint area,byte region,uint instance,bool outdoor,MapPosition? map,string from,string target){
+        if(area!=WynwoodArea||region!=4||!outdoor||map is not {Valid:true}||map.Image!=WynwoodImage||
+           Math.Abs(map.Scale-1.25f)>.025f||!Engine.SameArea(from,"Wynwood Hall")||!Engine.SameArea(target,"The Feywild"))return null;
+        // Capture: MapPoint=(396,301), outdoor-grid position preserved from the actual gate.
+        return new(area,region,instance,new Vector3(9757.339f,33518.65f,805.1129f),"The Feywild",DestinationKind.AreaEntrance,ConfirmedPortalSource);
     }
     public static bool PickupHere(NavigationTarget req,string actualArea)=>!req.AreaOnly&&req.SeekNpc&&!req.Accepted&&
         (Engine.SameArea(BaseArea(req.Area),actualArea)||req.GiverAreas?.Any(n=>Engine.SameArea(BaseArea(n),actualArea))==true);

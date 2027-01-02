@@ -551,4 +551,19 @@ Check(BuiltInGuides.Resolve(favorTobias,[Make(1001,5) with{Name=favorTobias.Name
 Check(RouteCatalog.LiveOnly("Wynwood Hall","The Harbor")&&RouteCatalog.Step("Wynwood Hall","The Harbor").Contains("Aqal the Wanderer"),"Named transport NPC has explicit instruction and live-only coordinate policy");
 Check(RouteCatalog.Step("Guild Airship","Reaver's Refuge").Contains("Siber Atoll")&&RouteCatalog.Conditions("Guild Airship",["Reaver's Refuge"]).Contains("prior visit"),"Airship shortcuts display destination and condition");
 Check(WildernessNavigation.Points.Any(p=>p.Confidence.Contains("User map aligned estimate")&&p.DoorLabel.Length>0),"Registered map estimates retain exterior doorway labels");
+// 0.2.2: in-game capture identifies a different Wynwood Hall map than the reference.
+var wynwoodMap=new MapPosition(StaticMapCatalog.WynwoodImage,1.25f,396,301);
+var confirmedGate=StaticMapCatalog.ConfirmedAreaPortal(StaticMapCatalog.WynwoodArea,4,42,true,wynwoodMap,"Wynwood Hall","The Feywild");
+Check(confirmedGate is {Kind:DestinationKind.AreaEntrance,Name:"The Feywild",Instance:42}&&confirmedGate.Position==new Vector3(9757.339f,33518.65f,805.1129f),"Wynwood exit uses the exact captured outdoor gate coordinates");
+Check(StaticMapCatalog.CurrentArea(StaticMapCatalog.WynwoodArea,StaticMapCatalog.WynwoodImage,"","")=="Wynwood Hall","Live Wynwood map identity recognized");
+Check(StaticMapCatalog.ConfirmedAreaPortal(StaticMapCatalog.WynwoodArea,4,42,true,wynwoodMap with{Image=0x41050F17},"Wynwood Hall","The Feywild")==null,"Old Wynwood map cannot use the captured gate");
+Check(StaticMapCatalog.ConfirmedAreaPortal(0x70033B86,4,42,true,wynwoodMap,"Wynwood Hall","The Feywild")==null,"Wrong area ID cannot use the captured gate");
+Check(StaticMapCatalog.ConfirmedAreaPortal(StaticMapCatalog.WynwoodArea,1,42,true,wynwoodMap,"Wynwood Hall","The Feywild")==null&&StaticMapCatalog.ConfirmedAreaPortal(StaticMapCatalog.WynwoodArea,4,42,false,wynwoodMap,"Wynwood Hall","The Feywild")==null,"Wrong region and indoor frames rejected");
+Check(StaticMapCatalog.ConfirmedAreaPortal(StaticMapCatalog.WynwoodArea,4,42,true,wynwoodMap with{Scale=1.5f},"Wynwood Hall","The Feywild")==null&&StaticMapCatalog.ConfirmedAreaPortal(StaticMapCatalog.WynwoodArea,4,42,true,wynwoodMap,"Wynwood Hall","The Harbor")==null,"Wrong scale or destination rejected");
+var revels=Make(150006,5) with{Name="The Endless Revels",Npc="Windsor Gruff",Location="Wynwood Hall",Entrance="Cascading Springs Cottage",JournalAccepted=true};
+var revelsNav=new Navigation();revelsNav.Start(revels,new Options());var revelsReq=revelsNav.Request!;
+Check(Engine.AreaDestinations(revelsReq,"Wynwood Hall","Wynwood Hall").FirstOrDefault()=="The Feywild"&&Engine.AreaDestinations(revelsReq,"The Feywild","The Feywild").Length==0,"Revels advances from Wynwood gate to wilderness entrance stage");
+var feySheet=StaticMapCatalog.FindImage(0x410519A7)!;
+Check(StaticMapCatalog.Entrance(feySheet,revelsReq)?.Name=="Cascading Springs Cottage","After zone transition Revels resolves its own exterior quest door");
+Check(Engine.BestAreaPortal(["The Feywild"],[new(confirmedGate!,115)])==confirmedGate,"Captured gate is a usable area arrow candidate");
 Console.WriteLine($"{tests} tests passed.");

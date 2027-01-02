@@ -562,6 +562,12 @@ internal sealed class Dh5Reader : IDisposable {
                 }
                 if(staticStatus.Length==0)staticStatus=$"Static map: {sheet.Markers.Count(m=>m.Door)} entrance markers.";
             }
+            if(located){
+                foreach(var candidate in areaCandidates){
+                    if(StaticMapCatalog.ConfirmedAreaPortal(map.AreaDid,region,instance,outdoor,mapPoint,area,candidate) is {} confirmed)
+                        connections.Add(new(confirmed,115));
+                }
+            }
             areaPortal=Engine.BestAreaPortal(areaCandidates,connections.Where(c=>!RouteCatalog.LiveOnly(area,c.Pin.Name)||c.Pin.Source.StartsWith("Live transport NPC",StringComparison.Ordinal)));
             if(areaPortal!=null)areaDestination=areaPortal.Name;
             if(Volatile.Read(ref target) is not {} latest||latest.QuestKey!=req.QuestKey||latest.Accepted!=req.Accepted||latest.SeekNpc!=req.SeekNpc||!Engine.SameTextOrEmpty(latest.EntranceArea,req.EntranceArea)||scanEpoch!=Volatile.Read(ref areaEpoch))return Waiting("Area or selection changed");

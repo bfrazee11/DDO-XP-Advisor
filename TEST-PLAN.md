@@ -107,3 +107,6 @@ Automated C# model tests run with the Windows build/sign script. The offline sou
 - Select each built-in guide; confirm band ordering, Heroic/Epic matching, repeats and intended difficulty, optional manual raids, saga claims and progress after restart.
 - Travel from Grove to Harbor/Cerulean, Hall to Feywild via Hut, and Wynwood Hall via Aqal. Verify the exact transport menu text and no cached NPC arrow when the live object is absent.
 - Check representative registered rare exterior doorway estimates against the matching game map sheet. Verify Cogs random rares are manual and unknown interiors do not project cross-map arrows.
+
+## v0.2.2 live smoke test
+- With no saved Wynwood exit, accept The Endless Revels and select guidance inside Wynwood Hall. Verify the separate arrow targets the east walkway gate. Enter it and verify the destination updates to Cascading Springs Cottage. Confirm other map sheets never receive this captured gate.

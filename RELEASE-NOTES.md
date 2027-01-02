@@ -1,3 +1,14 @@
+# DDO XP Advisor v0.2.2
+
+- Fixed the missing Wynwood Hall → Feywild exit arrow with a player-confirmed outdoor-grid gate location. Scope is exact area ID, region, live map image and scale.
+- The gateway works without a locally saved portal or a nearby live gate entity. Local manual corrections and verified live portals retain priority.
+- Once inside the Feywild, existing quest-specific entrance guidance resumes, including Cascading Springs Cottage for The Endless Revels.
+- Transport instructions use an ASCII arrow to avoid unsupported font glyphs.
+
+Local Release build, 302 automated tests and metadata security preflight verified. Live DH5 testing remains pending.
+
+---
+
 # DDO XP Advisor v0.2.1
 
 ## Changes
