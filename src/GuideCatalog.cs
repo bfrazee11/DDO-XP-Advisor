@@ -134,8 +134,16 @@ public static class WildernessNavigation {
         .Select(a=>new WildernessDoor(a[0],a[1],Hex(a[2]),Hex(a[3]),(int)Num(a[4]),(int)Num(a[5]),Num(a[6]),Num(a[7]),a[8]=="yes",a[9].Split(';'))).ToArray();
     public static WildernessDoor? Door(WildernessPoint p)=>Doors.FirstOrDefault(d=>d.AreaTier==p.AreaTier&&d.Interior==p.Image&&d.Objectives.Any(o=>Engine.SameText(o,p.Name)));
     static Pin? Project(World w,uint image,int width,int height,float x,float y,string label){
-        if(w.MapPoint is not {Valid:true} map||map.Image!=image||map.X>width||map.Y>height||width<=0||height<=0)return null;
-        var point=w.Player+new Vector3((width*x/100-map.X)/map.Scale,(map.Y-height*y/100)/map.Scale,0);
+        if(w.MapPoint is not {Valid:true} map||map.Image!=image||width<=0||height<=0)return null;
+        Vector3 point;
+        if(image==StaticMapCatalog.FeywildImage){
+            if(!w.OutdoorGrid||w.Region!=4||width!=1970||height!=1907||
+               StaticMapCatalog.FeywildProject(new Vector2(width*x/100,height*y/100),image,map.Scale,map.X,map.Y,w.Player,w.Area) is not Vector3 calibrated)return null;
+            point=calibrated;
+        }else{
+            if(map.X>width||map.Y>height)return null;
+            point=w.Player+new Vector3((width*x/100-map.X)/map.Scale,(map.Y-height*y/100)/map.Scale,0);
+        }
         return Engine.Valid(point)?new(w.Area,w.Region,w.Instance,point,label,DestinationKind.Entrance,"Wilderness map estimate"):null;
     }
     public static Pin? Pin(World w,WildernessPoint p){

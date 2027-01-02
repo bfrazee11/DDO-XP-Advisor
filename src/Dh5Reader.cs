@@ -445,7 +445,7 @@ internal sealed class Dh5Reader : IDisposable {
             string scanKey=$"{scanEpoch}|{req.QuestKey}|{map.AreaDid}|{region}|{instance}|{req.Accepted}|{req.SeekNpc}|{req.EntranceArea}|{string.Join(",",areaCandidates)}|{outdoor}|{(outdoor?0u:playerBlock.GetValueOrDefault())}|{(outdoor?(ushort)0:playerCell.GetValueOrDefault())}";
             if(fullScanKey!=scanKey){fullScanKey=scanKey;fullScanAt=DateTime.MinValue;fullEntrance=null;fullAreaPortals=[];}
             Vector3? staticPoint=null;
-            if(sheet!=null&&located&&loc!=null&&staticDoor!=null){
+            if(sheet!=null&&located&&loc!=null&&staticDoor!=null&&(sheet.Image!=StaticMapCatalog.FeywildImage||outdoor&&region==4)){
                 staticPoint=sheet.Image==StaticMapCatalog.CeruleanImage&&outdoor?
                     StaticMapCatalog.CeruleanPosition(sheet,staticDoor,loc.LandblockRaw,local,pos):
                     StaticMapCatalog.Project(sheet,staticDoor,map.MapImageId,map.MapScale,map.PlayerMapOffsetPixelsX,map.PlayerMapOffsetPixelsY,pos,map.AreaDid);
@@ -536,7 +536,7 @@ internal sealed class Dh5Reader : IDisposable {
             // Published static markers are usable beyond the client object-streaming radius.
             // They remain estimates and never overwrite a verified saved position.
             string staticStatus="";
-            if(sheet!=null&&located&&loc!=null){
+            if(sheet!=null&&located&&loc!=null&&(sheet.Image!=StaticMapCatalog.FeywildImage||outdoor&&region==4)){
                 bool calibrated=sheet.Image==StaticMapCatalog.CeruleanImage&&outdoor;
                 Vector3? Position(MapMarker marker)=>calibrated?
                     StaticMapCatalog.CeruleanPosition(sheet,marker,loc.LandblockRaw,local,pos):

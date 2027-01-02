@@ -1,9 +1,8 @@
-# DDO XP Advisor v0.2.3
+# DDO XP Advisor v0.2.4
 
-- Fixed missing navigation arrows for Heroic The Stones Run Red and Brood of Flame.
-- Corrected the shared map image ambiguity between Barrel's Bottom and Three-Barrel Cove wilderness.
-- Added map-based quest giver fallback markers for Idas and Bloodeye, plus the town-to-wilderness transition. Both accepted quests target the shared Fire Caves entrance.
-- Updated transport routes to lead to the town first when arriving from Stormreach.
-- Added regression checks for both quest stages and shared-map safety.
+- Corrected the cropped Feywild reference map offset using five player-confirmed entrance captures.
+- Corrected quest entrance and wilderness map estimates, including locations beyond the old crop bounds.
+- Kept live, cached and manually corrected coordinates unchanged. The Wynwood Hall gate remains unchanged.
+- Scoped calibration to the confirmed area, map, outdoor coordinate frame and scale. No other map or transport changes.
 
-Local Release build, 320 automated tests and metadata security preflight verified. Live DH5 testing remains pending. Map-based markers are estimates.
+Release compilation succeeded with zero warnings and errors; 330 automated tests and metadata security preflight passed. The five calibrated static markers are within 8 horizontal game units of supplied captures. Other destinations remain estimates. Live DH5 testing remains pending.

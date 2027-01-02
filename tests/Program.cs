@@ -563,7 +563,7 @@ Check(StaticMapCatalog.ConfirmedAreaPortal(StaticMapCatalog.WynwoodArea,4,42,tru
 var revels=Make(150006,5) with{Name="The Endless Revels",Npc="Windsor Gruff",Location="Wynwood Hall",Entrance="Cascading Springs Cottage",JournalAccepted=true};
 var revelsNav=new Navigation();revelsNav.Start(revels,new Options());var revelsReq=revelsNav.Request!;
 Check(Engine.AreaDestinations(revelsReq,"Wynwood Hall","Wynwood Hall").FirstOrDefault()=="The Feywild"&&Engine.AreaDestinations(revelsReq,"The Feywild","The Feywild").Length==0,"Revels advances from Wynwood gate to wilderness entrance stage");
-var feySheet=StaticMapCatalog.FindImage(0x410519A7)!;
+var feySheet=StaticMapCatalog.FindImage(StaticMapCatalog.FeywildImage,StaticMapCatalog.FeywildArea)!;
 Check(StaticMapCatalog.Entrance(feySheet,revelsReq)?.Name=="Cascading Springs Cottage","After zone transition Revels resolves its own exterior quest door");
 Check(Engine.BestAreaPortal(["The Feywild"],[new(confirmedGate!,115)])==confirmedGate,"Captured gate is a usable area arrow candidate");
 // 0.2.3: shared Three-Barrel image must be scoped to the town or wilderness area ID.
@@ -587,4 +587,30 @@ foreach(var pair in new[]{(Name:"The Stones Run Red",Npc:"Idas"),(Name:"Brood of
     Check(Engine.AreaDestinations(fireReq,"Barrel's Bottom","Barrel's Bottom").FirstOrDefault()=="Three-Barrel Cove"&&Engine.AreaDestinations(fireReq,"Three-Barrel Cove","Three-Barrel Cove").Length==0,pair.Name+": accepted quest routes to wilderness then door");
     Check(StaticMapCatalog.Entrance(barrelWild,fireReq) is {Name:"Fire Caves",Did:0x700028CE}&&StaticMapCatalog.Entrance(barrelTown,fireReq)==null&&StaticMapCatalog.QuestGiver(barrelTown,fireReq)==null,pair.Name+": shared Fire Caves door only on wilderness sheet after acceptance");
 }
+// 0.2.4: reference pixels are cropped relative to the player's actual map offsets.
+// Check all five in-game positions, including offsets beyond the old crop bounds.
+var feyCaptures=new[]{
+    (Door:"Viscount Xavier's Tower",X:1517,Y:1726,World:new Vector3(10013.876f,33819.277f,843.92993f)),
+    (Door:"Cascading Springs Cottage",X:1711,Y:1748,World:new Vector3(10168.887f,33801.113f,840.4639f)),
+    (Door:"Icemount Lodge",X:2397,Y:1031,World:new Vector3(10717.688f,34374.707f,907.6825f)),
+    (Door:"The Thornwright's Workshop",X:2056,Y:2246,World:new Vector3(10444.819f,33402.41f,800.76385f)),
+    (Door:"Fallmire Woods",X:2796,Y:2386,World:new Vector3(11037.291f,33290.94f,651.4772f))
+};
+Check(StaticMapCatalog.FindImage(StaticMapCatalog.FeywildImage)==null&&StaticMapCatalog.FindImage(StaticMapCatalog.FeywildImage,StaticMapCatalog.WynwoodArea)==null,"Feywild calibration is restricted to its exact area and map");
+foreach(var capture in feyCaptures){
+    var captureMarker=feySheet.Markers.Single(m=>m.Door&&m.Name==capture.Door);
+    var pin=StaticMapCatalog.Project(feySheet,captureMarker,feySheet.Image,1.25f,capture.X,capture.Y,capture.World,feySheet.AreaDid);
+    Check(pin.HasValue&&Engine.Distance(pin.Value,capture.World)<8,capture.Door+": calibrated static marker within 8 units of player capture");
+}
+var feyStart=feyCaptures[0];
+var distant=feyCaptures[4];
+var distantFeyDoor=feySheet.Markers.Single(m=>m.Name==distant.Door);
+var distantPin=StaticMapCatalog.Project(feySheet,distantFeyDoor,feySheet.Image,1.25f,feyStart.X,feyStart.Y,feyStart.World,feySheet.AreaDid);
+Check(distantPin.HasValue&&Vector2.Distance(new Vector2(distantPin.Value.X,distantPin.Value.Y),new Vector2(distant.World.X,distant.World.Y))<8,"Feywild distant door projects accurately from a different landblock");
+Check(StaticMapCatalog.Project(feySheet,distantFeyDoor,feySheet.Image,1.25f,10,10,feyStart.World,feySheet.AreaDid)==null&&StaticMapCatalog.Project(feySheet,distantFeyDoor,feySheet.Image,1.5f,feyStart.X,feyStart.Y,feyStart.World,feySheet.AreaDid)==null,"Feywild rejects incompatible map frame and scale");
+var feyWorld=stageWorld with{Area=feySheet.AreaDid,Region=4,OutdoorGrid=true,Player=distant.World,MapPoint=new MapPosition(feySheet.Image,1.25f,distant.X,distant.Y)};
+var feyExplorer=WildernessNavigation.Points.First(p=>p.Area==feySheet.AreaDid&&p.Image==feySheet.Image&&p.Type=="explorer");
+var expected=StaticMapCatalog.FeywildProject(new Vector2(feyExplorer.Width*feyExplorer.X/100,feyExplorer.Height*feyExplorer.Y/100),feySheet.Image,1.25f,distant.X,distant.Y,distant.World,feySheet.AreaDid);
+Check(expected.HasValue&&WildernessNavigation.Pin(feyWorld,feyExplorer)?.Position==expected,"Wilderness explorer navigation uses the same Feywild calibration");
+Check(WildernessNavigation.Pin(feyWorld with{OutdoorGrid=false},feyExplorer)==null&&WildernessNavigation.Pin(feyWorld with{Region=1},feyExplorer)==null,"Feywild explorer map cannot project from wrong region or indoor frame");
 Console.WriteLine($"{tests} tests passed.");

@@ -116,3 +116,9 @@ Automated C# model tests run with the Windows build/sign script. The offline sou
 - Accept either quest, verify arrow to wilderness exit, then Fire Caves entrance after transition.
 - Select an unaccepted quest while in Three-Barrel Cove wilderness; verify guidance back to town. Confirm Harbor and Deneith transport routes terminate in Barrel's Bottom.
 - Confirm the town and wilderness map markers do not appear in the wrong physical area even though the map image is shared.
+
+## v0.2.4 Feywild calibration smoke test
+- With no manual overrides in a test profile, select Make Believe, The Endless Revels, The Icemount Curse, The Thornwright and Witch Hunt from distant landblocks. Check map-estimated arrows and verify live door detection when approaching.
+- Confirm an accurate existing live or manually corrected door is unchanged.
+- Test a remaining uncaptured quest door and an optional explorer arrow; ensure the map estimate does not disappear beyond the old crop bounds.
+- Check Wynwood Hall gate is unchanged and no unrelated map receives the translation.

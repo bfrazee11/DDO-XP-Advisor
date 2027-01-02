@@ -1,4 +1,4 @@
-# DDO XP Advisor 0.2.3 – Dungeon Helper 5
+# DDO XP Advisor 0.2.4 – Dungeon Helper 5
 
 <!-- xp-advisor-release-docs -->
 **[Download signed plugin](https://github.com/bfrazee11/DDO-XP-Advisor/releases/latest)** | [Release notes](RELEASE-NOTES.md) | [Release history](release-notes/)
@@ -6,6 +6,7 @@
 DDO XP Advisor is a community plugin that helps find efficient quests, plan leveling guides, track session XP, and navigate to quest givers, public-area exits, and wilderness destinations.
 
 ## What's new
+- Recalibrated the Feywild reference map using five player-confirmed door captures. Corrects quest and optional wilderness map estimates without changing live, cached or saved coordinates.
 - Fixed Heroic Fire Caves navigation for The Stones Run Red and Brood of Flame: distinct town and wilderness map identities, named giver markers, and shared quest entrance.
 - Wynwood Hall east walkway: built-in confirmed gate to the Feywild, using an in-game coordinate capture scoped to the actual map.
 - Compact, resizable quest-guide window with expandable quest lists and mode drop-down: Recommended, Favor, Guide, and Wilderness. A separate independent navigation arrow.

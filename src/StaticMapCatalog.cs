@@ -13,8 +13,9 @@ internal static class StaticMapCatalog {
     public const uint SaltmarshArea=0x700357A5,SnappingLineInnArea=0x700357AB,SnappingLineInnImage=0x41053E81;
     // Observed in-game gate location, confirmed by the player while standing at the eastern exit.
     public const uint WynwoodArea=0x70034B9F,WynwoodImage=0x41051A40;
+    public const uint FeywildArea=0x70033BC9,FeywildImage=0x410519A7;
     public const uint BarrelsBottomArea=0x700251F3,ThreeBarrelArea=0x70002B01,ThreeBarrelImage=0x4100A072;
-    public static string KnownAreaName(uint area)=>area switch{BarrelsBottomArea=>"Barrel's Bottom",ThreeBarrelArea=>"Three-Barrel Cove",WynwoodArea=>"Wynwood Hall",CeruleanArea=>"The Cerulean Hills",SaltmarshArea=>"Saltmarsh",SnappingLineInnArea=>"The Snapping Line Inn",_=>""};
+    public static string KnownAreaName(uint area)=>area switch{FeywildArea=>"The Feywild",BarrelsBottomArea=>"Barrel's Bottom",ThreeBarrelArea=>"Three-Barrel Cove",WynwoodArea=>"Wynwood Hall",CeruleanArea=>"The Cerulean Hills",SaltmarshArea=>"Saltmarsh",SnappingLineInnArea=>"The Snapping Line Inn",_=>""};
     const string Source="DDO Nexus static";
     static readonly MapSheet[] Sheets=Read();
     static readonly Dictionary<string,(MapSheet Sheet,MapMarker Marker)[]> DoorLookup=Sheets
@@ -124,7 +125,21 @@ internal static class StaticMapCatalog {
         if(px< -5||px>sheet.Width+5||py< -5||py>sheet.Height+5)return null;
         return player+new Vector3(globalTarget.X-globalPlayer.X,globalTarget.Y-globalPlayer.Y,0);
     }
+    // Five player captures establish the offset of the cropped reference map.
+    // The live map has origin (-11000,44000) in pixel/world conversion, scale 1.25.
+    // The average translation is (835.443,987.782) pixels; do not apply it
+    // to saved, live entity or cache locations, only to cropped reference pixels.
+    public static Vector3? FeywildProject(Vector2 referencePixel,uint liveImage,float liveScale,int playerX,int playerY,Vector3 player,uint liveArea){
+        if(liveArea!=FeywildArea||liveImage!=FeywildImage||!float.IsFinite(liveScale)||Math.Abs(liveScale-1.25f)>.025f||
+           playerX<0||playerY<0||!Engine.Valid(player)||!float.IsFinite(referencePixel.X)||!float.IsFinite(referencePixel.Y))return null;
+        // Check the actual global coordinate frame instead of rejecting points outside
+        // the cropped bitmap's width/height. Live map offsets can be much larger.
+        if(Math.Abs(playerX-(player.X*liveScale-11000f))>3f||Math.Abs(playerY-(44000f-player.Y*liveScale))>3f)return null;
+        var destination=referencePixel+new Vector2(835.443f,987.782f);
+        return player+new Vector3((destination.X-playerX)/liveScale,(playerY-destination.Y)/liveScale,0);
+    }
     public static Vector3? Project(MapSheet sheet,MapMarker marker,uint liveImage,float liveScale,int playerX,int playerY,Vector3 player,uint liveArea=0){
+        if(sheet.Image==FeywildImage)return FeywildProject(Pixel(sheet,marker),liveImage,liveScale,playerX,playerY,player,liveArea);
         if(liveImage!=sheet.Image||(sheet.AreaDid!=0&&sheet.AreaDid!=liveArea)||!float.IsFinite(liveScale)||liveScale<=0||Math.Abs(liveScale-sheet.Scale)>sheet.Scale*.02f||
             playerX<0||playerY<0||playerX>sheet.Width||playerY>sheet.Height||!Engine.Valid(player))return null;
         var destination=Pixel(sheet,marker);
